@@ -66,7 +66,8 @@
 .home-search > svg { margin-inline-start: 12px; color: #7a1f3d; flex-shrink: 0; }
 .home-search input { min-width: 0; flex: 1 1 auto; width: 100%; min-height: 44px; border: 0; background: none; outline: 0; padding: 7px 4px; color: #241e21; font: inherit; font-size: 1rem; }
 .home-search:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
-.home-search button { min-height: 48px; max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 12px; background: var(--maroon); color: white; font-weight: 750; padding: 10px 19px; cursor: pointer; }
+.home-search button { flex: 0 0 auto; min-height: 48px; max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 12px; background: var(--maroon); color: white; font-weight: 750; padding: 10px 19px; cursor: pointer; }
+.home-search button > span { min-width: 0; overflow-wrap: normal; }
 .home-search button:hover { background: var(--maroon-dark); }
 .home-search button svg { flex: 0 0 auto; }
 [dir="rtl"] .search-back > svg, [dir="rtl"] .site-search-result h3 a > svg, [dir="rtl"] .search-load-more svg, [dir="rtl"] .search-suggestion-list button > svg:last-child { transform: scaleX(-1); }
@@ -94,6 +95,12 @@
   .home-search { width: 100%; }
   .home-search button { min-width: 48px; padding: 8px 12px; }
 }
+/* Keep the input usable and the submit label visible on narrow screens. */
+@media (max-width: 480px) {
+  .home-search { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; padding: 8px; }
+  .home-search > svg { margin-inline-start: 8px; }
+  .home-search button { grid-column: 1 / -1; width: 100%; }
+}
 @media (max-width: 390px) {
   .search-hero-inner,.search-body { padding-inline: 14px; }
   .site-search-form { flex-wrap: wrap; }
@@ -101,7 +108,6 @@
   .search-suggestion-list { flex-direction: column; }
   .search-suggestion-list button { width: 100%; }
   .search-sections-grid { grid-template-columns: minmax(0,1fr); }
-  .home-search button > span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-search-page *, .home-search * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
