@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BookOpen, Copyright, ExternalLink, Scale, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, Copyright, ExternalLink, ShieldCheck } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { additionalAboutCopy } from "../additional-page-copy";
 import { MobileNavigation } from "../mobile-navigation";
@@ -34,12 +34,7 @@ export default function AboutPage() {
           <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
           <span>{t.siteName}</span>
         </a>
-        <div className="nav-links">
-          <a className="nav-link" href="../resources/">{t.hub}</a>
-          <a className="nav-link" href="../fact-or-fiction/">{factNavLabel(language)}</a>
-          <a className="nav-link site-search-link" href="../search/"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a>
-          <a className="nav-link" href="../#official-guidance">{t.official}</a>
-        </div>
+        <div className="nav-links"><a className="nav-link" href="../resources/">{t.hub}</a><a className="nav-link" href="../#official-guidance">{t.official}</a><a className="nav-link" href="../fact-or-fiction/">{factNavLabel(language)}</a><a className="nav-link site-search-link" href="../search/"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href="./" aria-current="page">{t.about}</a></div>
         <LanguageControl language={language} setLanguage={setLanguage} label={t.language} />
         <MobileNavigation links={primarySiteLinks(language, "../", "about")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
       </header>
@@ -95,15 +90,6 @@ export default function AboutPage() {
           </div>
         </article>
 
-        <article className="about-card">
-          <Scale size={24} aria-hidden="true" />
-          <div>
-            <h2>{a.transparency}</h2><p>{a.transparency1}</p>
-            <a className="about-action" href={repositoryUrl} target="_blank" rel="noreferrer">
-              {a.repo} <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </article>
       </section>
 
       <footer className="site-footer about-footer">

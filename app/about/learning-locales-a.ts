@@ -3,7 +3,7 @@ import type { AboutLearningCopy } from "./learning-content";
 export const learningLocalesA = {
   ga: {
     navigation: "Fiosraigh an leathanach seo",
-    flowTitle: "Conas imirt agus foghlaim",
+    flowTitle: "Conas fiosrú agus foghlaim",
     flowIntro: "Déan cinneadh. Léigh cén fáth a bhfuil sé tábhachtach. Fiosraigh dearcadh eile.",
     choose: {
       title: "Roghnaigh duine",
@@ -49,13 +49,13 @@ export const learningLocalesA = {
     ],
     evidenceTitle: "An taighde taobh thiar den chur chuige",
     evidenceIntro: "Tugann taighde ar aiseolas mínitheach, ar chomparáid cásanna agus ar mheasúnú foinsí bunús do na gníomhaíochtaí teagaisc seo. Scrúdaigh na staidéir sin suíomhanna foghlama eile, seachas an suíomh gréasáin seo.",
-    evidenceLimit: "Níor bunaíodh fós éifeachtaí an tsuímh seo ar fhoghlaim, ar choinneáil eolais ná ar ionbhá nó ar dhearcthaí. Taifeadann an scór sa chluiche cleachtadh faoi threoir, ní measúnú iomlán ar an bhfoghlaim.",
+    evidenceLimit: "Níor bunaíodh fós éifeachtaí an tsuímh seo ar fhoghlaim, ar choinneáil eolais ná ar ionbhá nó ar dhearcthaí. Taifeadann scór an turais cleachtadh faoi threoir, ní measúnú iomlán ar an bhfoghlaim.",
     assessment: "Chun an tuiscint a fhiosrú tuilleadh, úsáid cás nach bhfuil aithne ag an bhfoghlaimeoir air agus iarr cúis, foinse ábhartha agus aon cheisteanna gan réiteach.",
     readMore: "Léigh an mhodheolaíocht iomlán, na samplaí agus an taighde",
   },
   ar: {
     navigation: "استكشف هذه الصفحة",
-    flowTitle: "كيف تلعب وتتعلّم",
+    flowTitle: "كيف تستكشف وتتعلّم",
     flowIntro: "اتخذ قرارًا. اقرأ لماذا يهمّ. استكشف منظورًا آخر.",
     choose: {
       title: "اختر شخصية",
@@ -101,13 +101,13 @@ export const learningLocalesA = {
     ],
     evidenceTitle: "البحث وراء هذا النهج",
     evidenceIntro: "يوفّر البحث في التغذية الراجعة التوضيحية، ومقارنة الحالات، وتقييم المصادر أساسًا لهذه الأنشطة التعليمية. تناولت هذه الدراسات بيئات تعلّم أخرى، ولم تدرس هذا الموقع.",
-    evidenceLimit: "لم تُثبت بعد آثار هذا الموقع على التعلّم أو الاحتفاظ بالمعرفة أو التغيّر في التعاطف والمواقف. تسجّل النتيجة داخل اللعبة أداءً في تدريب مدعوم بالإرشاد، وليست تقييمًا شاملًا للتعلّم.",
+    evidenceLimit: "لم تُثبت بعد آثار هذا الموقع على التعلّم أو الاحتفاظ بالمعرفة أو التغيّر في التعاطف والمواقف. تسجّل نتيجة الرحلة أداءً في تدريب مدعوم بالإرشاد، وليست تقييمًا شاملًا للتعلّم.",
     assessment: "لاستكشاف الفهم بصورة أعمق، استخدم حالة غير مألوفة واطلب سببًا ومصدرًا ذا صلة وأيّ أسئلة لم تُحسم بعد.",
     readMore: "اقرأ المنهجية والأمثلة والبحث بالتفصيل",
   },
   fa: {
     navigation: "بخش‌های این صفحه را بررسی کنید",
-    flowTitle: "چگونه بازی کنیم و یاد بگیریم",
+    flowTitle: "چگونه کاوش کنیم و یاد بگیریم",
     flowIntro: "تصمیم بگیرید. بخوانید چرا مهم است. دیدگاهی دیگر را بررسی کنید.",
     choose: {
       title: "یک شخصیت را انتخاب کنید",
@@ -153,13 +153,13 @@ export const learningLocalesA = {
     ],
     evidenceTitle: "پژوهش‌های پشت این رویکرد",
     evidenceIntro: "پژوهش دربارهٔ بازخورد توضیحی، مقایسهٔ موقعیت‌ها و ارزیابی منابع، مبنایی برای این فعالیت‌های آموزشی فراهم می‌کند. این مطالعات محیط‌های یادگیری دیگری را بررسی کرده‌اند، نه این وب‌سایت را.",
-    evidenceLimit: "اثرات این سایت بر یادگیری، ماندگاری آموخته‌ها یا تغییر در همدلی و نگرش‌ها هنوز اثبات نشده است. امتیاز بازی، عملکرد در تمرین همراه با راهنمایی را ثبت می‌کند و ارزیابی کامل یادگیری نیست.",
+    evidenceLimit: "اثرات این سایت بر یادگیری، ماندگاری آموخته‌ها یا تغییر در همدلی و نگرش‌ها هنوز اثبات نشده است. امتیاز مسیر، عملکرد در تمرین همراه با راهنمایی را ثبت می‌کند و ارزیابی کامل یادگیری نیست.",
     assessment: "برای بررسی بیشترِ فهم یادگیرنده، موقعیتی ناآشنا مطرح کنید و از او دلیل، منبع مرتبط و پرسش‌های حل‌نشده را بخواهید.",
     readMore: "روش آموزشی، مثال‌ها و پژوهش‌ها را به‌طور کامل بخوانید",
   },
   zh: {
     navigation: "浏览本页内容",
-    flowTitle: "如何游玩与学习",
+    flowTitle: "如何探索与学习",
     flowIntro: "作出决定，了解原因，再探索另一种视角。",
     choose: {
       title: "选择一位人物",
@@ -205,7 +205,7 @@ export const learningLocalesA = {
     ],
     evidenceTitle: "这一方法的研究依据",
     evidenceIntro: "关于解释性反馈、案例比较和来源评估的研究，为这些教学活动提供了依据。这些研究考察的是其他学习环境，并非本网站。",
-    evidenceLimit: "尚未通过对本网站的评估证实其学习效果、知识保持效果或对共情和态度的影响。游戏内的分数记录的是有指引的练习表现，并非对学习成效的全面评估。",
+    evidenceLimit: "尚未通过对本网站的评估证实其学习效果、知识保持效果或对共情和态度的影响。旅程中的分数记录的是有指引的练习表现，并非对学习成效的全面评估。",
     assessment: "要进一步了解学习者的理解程度，可以提供一个陌生案例，要求他们说明理由、提供相关来源，并指出尚未解决的问题。",
     readMore: "阅读完整的方法说明、示例与研究",
   },

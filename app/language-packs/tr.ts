@@ -611,7 +611,7 @@ const copy: LanguagePackCopy = {
   },
   "aboutLearning": {
     "navigation": "Bu sayfayı keşfet",
-    "flowTitle": "Nasıl oynanır ve öğrenilir?",
+    "flowTitle": "Nasıl keşfedilir ve öğrenilir?",
     "flowIntro": "Bir karar ver. Neden önemli olduğunu oku. Başka bir bakış açısını keşfet.",
     "choose": {
       "title": "Bir kişi seç",
@@ -684,7 +684,7 @@ const copy: LanguagePackCopy = {
     ],
     "evidenceTitle": "Yaklaşımın arkasındaki araştırmalar",
     "evidenceIntro": "Açıklayıcı geri bildirim, vaka karşılaştırması ve kaynak değerlendirmesi araştırmaları bu öğretim etkinliklerinin gerekçesini oluşturur. Bu çalışmalar bu web sitesini değil, başka öğrenme ortamlarını incelemiştir.",
-    "evidenceLimit": "Bu site için öğrenme, akılda tutma ve empati veya tutumlardaki değişimler ortaya konmuş değildir. Oyun içi puan, öğrenmenin kapsamlı bir değerlendirmesini değil, destekli alıştırmayı kaydeder.",
+    "evidenceLimit": "Bu site için öğrenme, akılda tutma ve empati veya tutumlardaki değişimler ortaya konmuş değildir. Yolculuk puanı, öğrenmenin kapsamlı bir değerlendirmesini değil, destekli alıştırmayı kaydeder.",
     "assessment": "Anlayışı daha ayrıntılı incelemek için tanıdık olmayan bir vaka kullan; bir gerekçe, ilgili bir kaynak ve yanıtlanmamış sorular iste.",
     "readMore": "Yöntemin tamamını, örnekleri ve araştırmaları oku"
   },

@@ -3,7 +3,7 @@ import type { AboutLearningCopy } from "./learning-content";
 export const learningLocalesB = {
   fr: {
     navigation: "Explorer cette page",
-    flowTitle: "Comment jouer et apprendre",
+    flowTitle: "Comment explorer et apprendre",
     flowIntro: "Prenez une décision. Découvrez pourquoi elle compte. Explorez un autre point de vue.",
     choose: {
       title: "Choisir une personne",
@@ -49,13 +49,13 @@ export const learningLocalesB = {
     ],
     evidenceTitle: "Les recherches qui éclairent l’approche",
     evidenceIntro: "Les recherches sur les retours explicatifs, la comparaison de cas et l’évaluation des sources apportent une justification à ces activités pédagogiques. Ces études portent sur d’autres contextes d’apprentissage, pas sur ce site.",
-    evidenceLimit: "Les effets de ce site sur l’apprentissage, la mémorisation, l’empathie ou les attitudes n’ont pas été établis. Le score du jeu reflète un exercice guidé, pas une évaluation complète des acquis.",
+    evidenceLimit: "Les effets de ce site sur l’apprentissage, la mémorisation, l’empathie ou les attitudes n’ont pas été établis. Le score du parcours reflète un exercice guidé, pas une évaluation complète des acquis.",
     assessment: "Pour examiner davantage la compréhension, proposez un cas nouveau et demandez une justification, une source pertinente et les questions encore sans réponse.",
     readMore: "Lire la méthodologie complète, les exemples et les recherches",
   },
   pt: {
     navigation: "Explorar esta página",
-    flowTitle: "Como jogar e aprender",
+    flowTitle: "Como explorar e aprender",
     flowIntro: "Tome uma decisão. Leia por que é importante. Explore outra perspetiva.",
     choose: {
       title: "Escolher uma pessoa",
@@ -101,13 +101,13 @@ export const learningLocalesB = {
     ],
     evidenceTitle: "A investigação que fundamenta a abordagem",
     evidenceIntro: "A investigação sobre comentários explicativos, comparação de casos e avaliação de fontes fornece uma base para estas atividades pedagógicas. Estes estudos analisaram outros contextos de aprendizagem, não este site.",
-    evidenceLimit: "Ainda não foram estabelecidos os efeitos deste site na aprendizagem, na retenção do conhecimento ou em mudanças de empatia ou atitudes. A pontuação do jogo regista uma prática orientada, não uma avaliação completa da aprendizagem.",
+    evidenceLimit: "Ainda não foram estabelecidos os efeitos deste site na aprendizagem, na retenção do conhecimento ou em mudanças de empatia ou atitudes. A pontuação do percurso regista uma prática orientada, não uma avaliação completa da aprendizagem.",
     assessment: "Para explorar melhor a compreensão, use um caso desconhecido e peça uma justificação, uma fonte relevante e as perguntas ainda sem resposta.",
     readMore: "Ler a metodologia completa, os exemplos e a investigação",
   },
   es: {
     navigation: "Explorar esta página",
-    flowTitle: "Cómo jugar y aprender",
+    flowTitle: "Cómo explorar y aprender",
     flowIntro: "Toma una decisión. Lee por qué importa. Explora otra perspectiva.",
     choose: {
       title: "Elegir una persona",
@@ -153,13 +153,13 @@ export const learningLocalesB = {
     ],
     evidenceTitle: "La investigación que respalda el enfoque",
     evidenceIntro: "La investigación sobre comentarios explicativos, comparación de casos y evaluación de fuentes ofrece una base para estas actividades educativas. Estos estudios examinaron otros contextos de aprendizaje, no este sitio web.",
-    evidenceLimit: "No se han establecido los efectos de este sitio en el aprendizaje, la retención de conocimientos ni en los cambios de empatía o actitudes. La puntuación del juego registra una práctica guiada, no una evaluación completa del aprendizaje.",
+    evidenceLimit: "No se han establecido los efectos de este sitio en el aprendizaje, la retención de conocimientos ni en los cambios de empatía o actitudes. La puntuación del recorrido registra una práctica guiada, no una evaluación completa del aprendizaje.",
     assessment: "Para explorar mejor la comprensión, usa un caso nuevo y pide una justificación, una fuente pertinente y las preguntas que aún no tienen respuesta.",
     readMore: "Leer la metodología completa, los ejemplos y la investigación",
   },
   nl: {
     navigation: "Verken deze pagina",
-    flowTitle: "Zo speel en leer je",
+    flowTitle: "Zo verken en leer je",
     flowIntro: "Neem een beslissing. Lees waarom die ertoe doet. Verken een ander perspectief.",
     choose: {
       title: "Kies een persoon",
@@ -205,13 +205,13 @@ export const learningLocalesB = {
     ],
     evidenceTitle: "Onderzoek achter de aanpak",
     evidenceIntro: "Onderzoek naar verklarende feedback, het vergelijken van situaties en bronbeoordeling biedt een onderbouwing voor deze leeractiviteiten. Deze studies onderzochten andere leeromgevingen, niet deze website.",
-    evidenceLimit: "De effecten van deze site op leren, het onthouden van kennis, empathie of houdingen zijn niet vastgesteld. De spelscore registreert begeleid oefenen, geen volledige beoordeling van het geleerde.",
+    evidenceLimit: "De effecten van deze site op leren, het onthouden van kennis, empathie of houdingen zijn niet vastgesteld. De trajectscore registreert begeleid oefenen, geen volledige beoordeling van het geleerde.",
     assessment: "Gebruik een onbekende situatie om het begrip verder te onderzoeken en vraag om een reden, een relevante bron en eventuele onbeantwoorde vragen.",
     readMore: "Lees de volledige methodologie, voorbeelden en onderzoeken",
   },
   xh: {
     navigation: "Hlola eli phepha",
-    flowTitle: "Indlela yokudlala nokufunda",
+    flowTitle: "Indlela yokuphonononga nokufunda",
     flowIntro: "Yenza isigqibo. Funda ukuba kutheni sibalulekile. Hlola enye indlela yokubona izinto.",
     choose: {
       title: "Khetha umntu",
@@ -257,7 +257,7 @@ export const learningLocalesB = {
     ],
     evidenceTitle: "Uphando oluxhasa le ndlela",
     evidenceIntro: "Uphando ngeengxelo ezicacisayo, uthelekiso lweemeko novavanyo lwemithombo lunika isiseko sale misebenzi yokufundisa. Olu phando lujonge ezinye iimeko zokufunda, hayi le webhusayithi.",
-    evidenceLimit: "Akukaqinisekiswa ukuba le webhusayithi ichaphazela njani ukufunda, ukukhumbula okufundiweyo, ukuvelana okanye izimo zengqondo. Amanqaku omdlalo abonisa ukuziqhelanisa ngoncedo, hayi uvavanyo olupheleleyo lokufunda.",
+    evidenceLimit: "Akukaqinisekiswa ukuba le webhusayithi ichaphazela njani ukufunda, ukukhumbula okufundiweyo, ukuvelana okanye izimo zengqondo. Amanqaku ohambo abonisa ukuziqhelanisa ngoncedo, hayi uvavanyo olupheleleyo lokufunda.",
     assessment: "Ukuhlola ukuqonda ngakumbi, sebenzisa imeko engaqhelekanga uze ucele isizathu, umthombo ofanelekileyo nayo nayiphi na imibuzo engekaphendulwa.",
     readMore: "Funda indlela yokufundisa epheleleyo, imizekelo nophando",
   },

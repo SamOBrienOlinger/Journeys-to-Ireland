@@ -611,7 +611,7 @@ const copy: LanguagePackCopy = {
   },
   "aboutLearning": {
     "navigation": "Ṣàyẹ̀wò ojú ìwé yìí",
-    "flowTitle": "Bí a ṣe ń ṣeré àti kọ́ ẹ̀kọ́",
+    "flowTitle": "Bí a ṣe ń ṣàwárí àti kọ́ ẹ̀kọ́",
     "flowIntro": "Ṣe ìpinnu. Ka ìdí tó fi ṣe pàtàkì. Ṣàyẹ̀wò ojú ìwòye mìíràn.",
     "choose": {
       "title": "Yan ènìyàn",
@@ -684,7 +684,7 @@ const copy: LanguagePackCopy = {
     ],
     "evidenceTitle": "Ìwádìí tó wà lẹ́yìn ọ̀nà yìí",
     "evidenceIntro": "Ìwádìí lórí àlàyé ìdáhùn, àfiwé ọ̀ràn àti àyẹ̀wò orísun pèsè ìdí fún àwọn iṣẹ́ ìkọ́ni wọ̀nyí. Àwọn ìwádìí yìí yẹ àwọn àyíká ẹ̀kọ́ mìíràn wò, kì í ṣe ojúlé yìí.",
-    "evidenceLimit": "A kò tíì fi ẹ̀kọ́, ìrántí àti àyípadà nínú ìbákẹ́dùn tàbí ìwà múlẹ̀ fún ojúlé yìí. Àmì inú eré ṣe àkọsílẹ̀ àdánwò pẹ̀lú ìrànwọ́, kì í ṣe àyẹ̀wò ẹ̀kọ́ tó pé.",
+    "evidenceLimit": "A kò tíì fi ẹ̀kọ́, ìrántí àti àyípadà nínú ìbákẹ́dùn tàbí ìwà múlẹ̀ fún ojúlé yìí. Àmì ìrìnàjò ṣe àkọsílẹ̀ àdánwò pẹ̀lú ìrànwọ́, kì í ṣe àyẹ̀wò ẹ̀kọ́ tó pé.",
     "assessment": "Láti ṣàyẹ̀wò òye sí i, lo ọ̀ràn àjèjì, kí o sì béèrè ìdí, orísun tó yẹ àti àwọn ìbéèrè tí a kò tíì yanjú.",
     "readMore": "Ka ọ̀nà ìṣiṣẹ́ kíkún, àwọn àpẹẹrẹ àti ìwádìí"
   },

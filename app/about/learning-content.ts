@@ -33,7 +33,7 @@ export type AboutLearningCopy = {
 
 export const englishLearningCopy: AboutLearningCopy = {
   navigation: "Explore this page",
-  flowTitle: "How to play and learn",
+  flowTitle: "How to explore and learn",
   flowIntro: "Make a decision. Read why it matters. Explore another perspective.",
   choose: {
     title: "Choose a person",
@@ -79,7 +79,7 @@ export const englishLearningCopy: AboutLearningCopy = {
   ],
   evidenceTitle: "Research behind the approach",
   evidenceIntro: "Research on explanatory feedback, case comparison and source evaluation provides a rationale for these teaching activities. These studies examined other learning settings, not this website.",
-  evidenceLimit: "Learning, retention and changes in empathy or attitudes have not been established for this site. The in-game score records supported practice, not a complete assessment of learning.",
+  evidenceLimit: "Learning, retention and changes in empathy or attitudes have not been established for this site. The journey score records supported practice, not a complete assessment of learning.",
   assessment: "To explore understanding further, use an unfamiliar case and ask for a reason, a relevant source and any unresolved questions.",
   readMore: "Read the full methodology, examples and research",
 };
