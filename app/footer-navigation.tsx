@@ -37,11 +37,11 @@ export function primarySiteLinks(language: Language, rootPrefix: string, current
   return [
     { id: "home", href: onHome ? "#top" : root, label: t.home },
     { id: "journeys", href: onHome ? "#route-finder" : root + "#route-finder", label: t.journeys },
-    { id: "about", href: rootPrefix + "about/", label: t.about },
     { id: "resources", href: rootPrefix + "resources/", label: t.hub },
+    { id: "official", href: onHome ? "#official-guidance" : root + "#official-guidance", label: t.official },
     { id: "facts", href: rootPrefix + "fact-or-fiction/", label: factNavLabel(language) },
     { id: "search", href: rootPrefix + "search/", label: searchText[language].nav },
-    { id: "official", href: onHome ? "#official-guidance" : root + "#official-guidance", label: t.official },
+    { id: "about", href: rootPrefix + "about/", label: t.about },
   ];
 }
 

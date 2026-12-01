@@ -82,13 +82,7 @@ export default function SiteSearchPage() {
         <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
         <span>{shared.siteName}</span>
       </a>
-      <div className="nav-links">
-        <a className="nav-link" href="../">{shared.journeys}</a>
-        <a className="nav-link" href="../resources/">{shared.hub}</a>
-        <a className="nav-link" href="../fact-or-fiction/">{factNavLabel(language)}</a>
-        <a className="nav-link" href="../about/">{shared.about}</a>
-        <a className="nav-link" href="./" aria-current="page"><Search size={16} aria-hidden="true" /> {t.nav}</a>
-      </div>
+      <div className="nav-links"><a className="nav-link" href="../">{shared.journeys}</a><a className="nav-link" href="../resources/">{shared.hub}</a><a className="nav-link" href="../#official-guidance">{shared.official}</a><a className="nav-link" href="../fact-or-fiction/">{factNavLabel(language)}</a><a className="nav-link site-search-link" href="./" aria-current="page"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href="../about/">{shared.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={shared.language} />
       <MobileNavigation links={primarySiteLinks(language, "../", "search")} language={language} setLanguage={setLanguage} languageLabel={shared.language}
       menuLabel={shared.menu} closeLabel={shared.closeMenu} />
