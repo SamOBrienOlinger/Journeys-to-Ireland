@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BookOpen, Copyright, ExternalLink, Scale, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, Copyright, ExternalLink, ShieldCheck } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { additionalAboutCopy } from "../additional-page-copy";
 import { MobileNavigation } from "../mobile-navigation";
@@ -95,15 +95,6 @@ export default function AboutPage() {
           </div>
         </article>
 
-        <article className="about-card">
-          <Scale size={24} aria-hidden="true" />
-          <div>
-            <h2>{a.transparency}</h2><p>{a.transparency1}</p>
-            <a className="about-action" href={repositoryUrl} target="_blank" rel="noreferrer">
-              {a.repo} <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </article>
       </section>
 
       <footer className="site-footer about-footer">
