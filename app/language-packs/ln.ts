@@ -611,7 +611,7 @@ const copy: LanguagePackCopy = {
   },
   "aboutLearning": {
     "navigation": "Talá lokasa oyo",
-    "flowTitle": "Ndenge ya kosakana mpe koyekola",
+    "flowTitle": "Ndenge ya kotala mpe koyekola",
     "flowIntro": "Zwá ekateli. Tángá mpo na nini ezali na ntina. Talá bomoi ya moto mosusu.",
     "choose": {
       "title": "Poná moto",
@@ -684,7 +684,7 @@ const copy: LanguagePackCopy = {
     ],
     "evidenceTitle": "Bolukiluki oyo ezali nsima ya lolenge oyo",
     "evidenceIntro": "Bolukiluki na bandimbola ya biyano, bokokanisi ya masolo mpe botali ya maziba epesaka ntina ya misala oyo ya koteya. Bolukiluki yango etalaki bisika mosusu ya boyekoli, site oyo te.",
-    "evidenceLimit": "Boyekoli, kobomba yango na makanisi mpe mbongwana na koyokela basusu mawa to bizaleli emonisami naino te mpo na site oyo. Bapwɛ́ ya lisano ekomaka komekameka na lisungi, ezali botali mobimba ya boyekoli te.",
+    "evidenceLimit": "Boyekoli, kobomba yango na makanisi mpe mbongwana na koyokela basusu mawa to bizaleli emonisami naino te mpo na site oyo. Bapwɛ́ ya mobembo ekomaka komekameka na lisungi, ezali botali mobimba ya boyekoli te.",
     "assessment": "Mpo na kotala lisusu bososoli, salelá lisolo oyo moto ayebi te mpe sɛngá ntina, liziba oyo ebongi mpe mituna oyo etikali kozanga eyano.",
     "readMore": "Tángá lolenge mobimba ya kosala, bandakisa mpe bolukiluki"
   },

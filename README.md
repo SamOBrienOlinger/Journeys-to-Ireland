@@ -499,7 +499,7 @@ Created by **Sam O'Brien-Olinger**.
 
 The project uses React, Next.js/Vinext, Vite, Tailwind CSS, shadcn UI primitives and Lucide icons. Third-party software retains its own terms; the repository's ownership statement below applies as written.
 
-The character portraits were generated with Create Image. The initial artwork used visual references from The Irish Times’ **New to the Parish** series; the current illustrations substantially redesign the faces, hair and distinguishing details, with bold ink lines and flat graphic novel shading to reduce resemblance to those references. The game’s characters and narratives are fictional. See [portrait references and production notes](public/images/characters/README.md).
+The character portraits were generated with Create Image. The initial artwork used visual references from The Irish Times’ **New to the Parish** series; the current illustrations substantially redesign the faces, hair and distinguishing details, with bold ink lines and flat graphic novel shading to reduce resemblance to those references. The site’s characters and narratives are fictional. See [portrait references and production notes](public/images/characters/README.md).
 
 Design decisions, original feature notes, historical testing evidence and detailed acknowledgements remain available in the preserved project record:
 

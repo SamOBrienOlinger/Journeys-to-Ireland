@@ -611,7 +611,7 @@ const copy: LanguagePackCopy = {
   },
   "aboutLearning": {
     "navigation": "Chunguza ukurasa huu",
-    "flowTitle": "Jinsi ya kucheza na kujifunza",
+    "flowTitle": "Jinsi ya kuchunguza na kujifunza",
     "flowIntro": "Fanya uamuzi. Soma kwa nini ni muhimu. Chunguza mtazamo mwingine.",
     "choose": {
       "title": "Chagua mtu",
@@ -684,7 +684,7 @@ const copy: LanguagePackCopy = {
     ],
     "evidenceTitle": "Utafiti unaounga mkono mbinu",
     "evidenceIntro": "Utafiti kuhusu mrejesho unaofafanua, ulinganisho wa kesi na tathmini ya vyanzo unatoa msingi wa shughuli hizi za kufundisha. Tafiti hizi zilichunguza mazingira mengine ya kujifunza, si tovuti hii.",
-    "evidenceLimit": "Kujifunza, kuhifadhi maarifa na mabadiliko ya uelewa wa hisia za wengine au mitazamo hayajathibitishwa kwa tovuti hii. Alama za mchezo zinarekodi mazoezi yenye msaada, si tathmini kamili ya kujifunza.",
+    "evidenceLimit": "Kujifunza, kuhifadhi maarifa na mabadiliko ya uelewa wa hisia za wengine au mitazamo hayajathibitishwa kwa tovuti hii. Alama za safari zinarekodi mazoezi yenye msaada, si tathmini kamili ya kujifunza.",
     "assessment": "Ili kuchunguza uelewa zaidi, tumia kesi isiyofahamika na uombe sababu, chanzo kinachohusika na maswali yoyote ambayo hayajatatuliwa.",
     "readMore": "Soma mbinu kamili, mifano na utafiti"
   },

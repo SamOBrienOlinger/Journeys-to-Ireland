@@ -52,7 +52,7 @@ const en = {
   sourceChecked: "Source consulted",
   sourceUndated: "Consultation date not recorded",
   sourceDateMeaning: "The consultation date records when the linked page was checked for this project. It is not the publisher's update date or a guarantee that a rule is unchanged.",
-  sourceMethod: "How we use and check sources",
+  sourceMethod: "How sources are used and checked",
   sourceMethodIntro: "Guidance is linked to the public body responsible for it or to an identified specialist organisation. The publisher, subject and consultation date appear beside each source where recorded. Open the source to check its current conditions and who it applies to.",
   sourceMethodContent: "Stories simplify a situation for learning. Feedback explains the decision in that scene; it cannot assess a real person's eligibility. A score reflects choices in the exercise, not readiness to immigrate or a likely application outcome.",
   sourceMethodTranslation: "Translations aim to preserve the same situations, answer meanings and source links. They are learning aids, not official translations of the linked guidance. The original publisher's current information remains the reference for real decisions.",
