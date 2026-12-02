@@ -96,7 +96,7 @@ export default function AboutPage() {
         <div className="site-footer-content">
           <FooterTagline siteName={t.siteName} text={t.tagline} />
           <FooterNavigation language={language} rootPrefix="../" currentPage="about" />
-          <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Sam Tim Solutions</a></p>
+          <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p>
           <p className="site-footer-copyright">{t.copyright}</p>
         </div>
       </footer>

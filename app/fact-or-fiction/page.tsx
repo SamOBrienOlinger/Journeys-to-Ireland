@@ -207,7 +207,7 @@ export default function FactOrFictionPage() {
     <footer className="site-footer"><div className="site-footer-content">
       <FooterTagline siteName={shared.siteName} text={shared.tagline} />
       <FooterNavigation language={language} rootPrefix="../" currentPage="facts" />
-      <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noopener noreferrer">Sam Tim Solutions</a></p>
+      <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noopener noreferrer">Social Fabric Software</a></p>
       <p className="site-footer-copyright">{shared.copyright}</p>
     </div></footer>
   </main>;
