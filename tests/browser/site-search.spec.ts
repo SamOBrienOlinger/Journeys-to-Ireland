@@ -6,7 +6,9 @@ test("home search returns site-wide results, supporting multi-word keywords and 
   await expect(form.getByRole("searchbox")).toBeVisible();
   await form.getByRole("searchbox").fill("employment permit");
   await form.getByRole("button", { name: /Search/i }).click();
-  await expect(page).toHaveURL(/\/search\/\?q=employment\+permit/);
+  await expect(page).toHaveURL((url) => url.pathname.endsWith("/search/")
+    && url.searchParams.get("q") === "employment permit"
+    && url.searchParams.get("lang") === "en");
   await expect(page.locator(".site-search-result").first()).toBeVisible();
   await expect(page.locator(".site-search-result mark").first()).toBeVisible();
   const resources = page.getByRole("button", { name: /Information Hub\s*\d+/ });

@@ -43,6 +43,11 @@ const learningLocales = { ...packedLanguageCopy("aboutLearning"), ...learningLoc
 export function buildSearchDocuments(language: Language): SearchDocument[] {
   const documents: SearchDocument[] = [];
   const learning = learningCopy(language);
+  const englishLearning = learningCopy("en");
+  const canonicalExtraTitles = new Map(
+    [...practicalResources(englishLearning), ...movingGuideResources(englishLearning)]
+      .map((resource) => [resource.href, resource.title]),
+  );
 
   for (const originalPerson of characters) {
     const person = localCharacter(originalPerson, language);
@@ -101,7 +106,9 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
       summary: description,
       text: [resource.title, resource.description, resource.organisation, resource.topic].join(" "),
       meta: resource.organisation,
-      href: languageHref("../resources/?q=" + encodeURIComponent(title) + "#resource-browser", language),
+      // The hub always indexes canonical English metadata. Keep the destination
+      // stable if a different language is requested before its pack finishes.
+      href: languageHref("../resources/?q=" + encodeURIComponent(resource.title) + "#resource-browser", language),
     });
   });
 
@@ -113,7 +120,7 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
       summary: resource.description,
       text: [resource.title, resource.description, resource.organisation, resource.topic].join(" "),
       meta: resource.organisation,
-      href: languageHref("../resources/?q=" + encodeURIComponent(resource.title) + "#resource-browser", language),
+      href: languageHref("../resources/?q=" + encodeURIComponent(canonicalExtraTitles.get(resource.href) ?? resource.organisation) + "#resource-browser", language),
     });
   });
 

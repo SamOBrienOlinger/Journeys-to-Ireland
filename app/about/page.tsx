@@ -25,7 +25,7 @@ export const aboutCopy = {
 } as const;
 
 export default function AboutPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const t = ui[language];
   const a = aboutCopy[language];
   const learning = learningCopy(language);
@@ -33,18 +33,18 @@ export default function AboutPage() {
     <main className="about-page" lang={language} dir={dir}>
       <SkipLink language={language} targetId="about-title" />
       <header className="about-topbar">
-        <a className="brand-button" href={languageHref("../", language)} aria-label={`${t.siteName}: ${t.home}`}>
+        <a className="brand-button" href={languageHref("../", navigationLanguage)} aria-label={`${t.siteName}: ${t.home}`}>
           <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
           <span>{t.siteName}</span>
         </a>
-        <div className="nav-links"><a className="nav-link" href={languageHref("../resources/", language)}>{t.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", language)}>{t.official}</a><a className="nav-link" href={languageHref("../fact-or-fiction/", language)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", language)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("./", language)} aria-current="page">{t.about}</a></div>
+        <div className="nav-links"><a className="nav-link" href={languageHref("../resources/", navigationLanguage)}>{t.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", navigationLanguage)}>{t.official}</a><a className="nav-link" href={languageHref("../fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("./", navigationLanguage)} aria-current="page">{t.about}</a></div>
         <LanguageControl language={language} setLanguage={setLanguage} label={t.language} />
-        <MobileNavigation links={primarySiteLinks(language, "../", "about")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
+        <MobileNavigation links={primarySiteLinks(language, "../", "about", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
       </header>
 
       <section className="about-hero utility-header">
         <div className="about-hero-inner">
-          <a className="about-back-link" href={languageHref("../", language)}>
+          <a className="about-back-link" href={languageHref("../", navigationLanguage)}>
             <ArrowLeft size={17} aria-hidden="true" /> {a.back}
           </a>
           <p className="eyebrow">{a.eyebrow}</p><h1 id="about-title" tabIndex={-1}>{a.title}</h1><p>{a.intro}</p>
@@ -60,13 +60,13 @@ export default function AboutPage() {
           </div>
         </article>
 
-        <AboutLearningSections language={language} />
+        <AboutLearningSections language={language} navigationLanguage={navigationLanguage} />
 
         <article className="about-card">
           <ShieldCheck size={24} aria-hidden="true" />
           <div>
             <h2>{a.limits}</h2><p>{a.limits1}</p><p>{a.limits2}</p>
-            <a className="about-action" href={languageHref("../resources/", language)}>
+            <a className="about-action" href={languageHref("../resources/", navigationLanguage)}>
               {a.open} <ExternalLink size={16} aria-hidden="true" />
             </a>
           </div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
             <p>{learning.sourceMethodIntro}</p><p>{learning.sourceDateMeaning}</p>
             <p>{learning.sourceMethodContent}</p><p>{learning.sourceMethodTranslation}</p>
             <p>{learning.sourceMethodReflection}</p>
-            <a className="about-action" href={languageHref("../resources/", language)}>{a.open}<ExternalLink size={16} aria-hidden="true" /></a>
+            <a className="about-action" href={languageHref("../resources/", navigationLanguage)}>{a.open}<ExternalLink size={16} aria-hidden="true" /></a>
           </div>
         </article>
 
@@ -98,7 +98,7 @@ export default function AboutPage() {
       <footer className="site-footer about-footer">
         <div className="site-footer-content">
           <FooterTagline siteName={t.siteName} text={t.tagline} />
-          <FooterNavigation language={language} rootPrefix="../" currentPage="about" />
+          <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="about" />
           <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p>
           <p className="site-footer-copyright">{t.copyright}</p>
         </div>

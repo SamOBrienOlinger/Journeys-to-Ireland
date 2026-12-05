@@ -47,10 +47,10 @@ function readGroup(): "all" | SearchGroup {
 }
 
 export default function SiteSearchPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const t = searchText[language];
   const shared = ui[language];
-  const href = (value: string) => languageHref(value, language);
+  const href = (value: string) => languageHref(value, navigationLanguage);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<"all" | SearchGroup>("all");
   const [visible, setVisible] = useState(resultPageSize);
@@ -113,7 +113,7 @@ export default function SiteSearchPage() {
       </a>
       <div className="nav-links"><a className="nav-link" href={href("../#choose-character")}>{shared.journeys}</a><a className="nav-link" href={href("../resources/")}>{shared.hub}</a><a className="nav-link" href={href("../#official-guidance")}>{shared.official}</a><a className="nav-link" href={href("../fact-or-fiction/")}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={href("./")} aria-current="page"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={href("../about/")}>{shared.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={shared.language} />
-      <MobileNavigation links={primarySiteLinks(language, "../", "search")} language={language} setLanguage={setLanguage} languageLabel={shared.language}
+      <MobileNavigation links={primarySiteLinks(language, "../", "search", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={shared.language}
       menuLabel={shared.menu} closeLabel={shared.closeMenu} />
     </nav>
 
@@ -171,9 +171,9 @@ export default function SiteSearchPage() {
                 const Icon = groupIcons[item.group];
                 return <article className="site-search-result" key={item.id}>
                   <div className="search-result-meta"><span className="search-result-group"><Icon size={15} aria-hidden="true" />{t.groups[item.group]}</span><span>{item.meta}</span></div>
-                  <h3><a href={item.href}><span className="search-result-title">{highlighted(item.title, query)}<span className="sr-only"> · {t.open}</span></span><ArrowRight size={18} aria-hidden="true" /></a></h3>
+                  <h3><a href={href(item.href)}><span className="search-result-title">{highlighted(item.title, query)}<span className="sr-only"> · {t.open}</span></span><ArrowRight size={18} aria-hidden="true" /></a></h3>
                   <p>{highlighted(searchExcerpt(item, query), query)}</p>
-                  {item.stage ? <a className="search-stage-note" href={item.href}><BookOpen size={15} aria-hidden="true" />{explanationCopy[language].readLink}<ArrowRight size={15} aria-hidden="true" /></a> : null}
+                  {item.stage ? <a className="search-stage-note" href={href(item.href)}><BookOpen size={15} aria-hidden="true" />{explanationCopy[language].readLink}<ArrowRight size={15} aria-hidden="true" /></a> : null}
                 </article>;
               })}
             </div>
@@ -190,7 +190,7 @@ export default function SiteSearchPage() {
     </section>
     <footer className="site-footer"><div className="site-footer-content">
       <FooterTagline siteName={shared.siteName} text={shared.tagline} />
-      <FooterNavigation language={language} rootPrefix="../" currentPage="search" />
+      <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="search" />
       <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software<ExternalLink size={15} aria-hidden="true" /></a></p>
       <p className="site-footer-copyright">{shared.copyright}</p>
     </div></footer>

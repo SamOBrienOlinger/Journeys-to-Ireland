@@ -25,6 +25,8 @@ const isRtl = (language: Language) => language === "ar" || language === "fa" || 
 
 export function useLanguage() {
   const [language, setLanguageState] = useState<Language>("en");
+  // Links carry the latest selection while the visible copy waits for its pack.
+  const [navigationLanguage, setNavigationLanguage] = useState<Language>("en");
   const requestRef = useRef(0);
 
   useEffect(() => {
@@ -39,6 +41,7 @@ export function useLanguage() {
           if (supportedLanguages.has(preference as Language)) next = preference as Language;
         } catch { /* Shared links and the selector work when storage is blocked. */ }
       }
+      setNavigationLanguage(next);
       void loadJourneyLanguage(next).then(() => {
         if (request !== requestRef.current) return;
         setLanguageState(next);
@@ -65,16 +68,17 @@ export function useLanguage() {
   const setLanguage = useCallback(async (next: Language) => {
     if (!supportedLanguages.has(next)) return;
     const request = ++requestRef.current;
+    setNavigationLanguage(next);
+    writeLanguageToUrl(next, "push");
     // Preserve the requested language even if navigation interrupts its download.
     try { window.localStorage.setItem(storageKey, next); } catch { /* Preference saving is optional. */ }
     // Do not display a language until its specific scenarios are ready.
     await loadJourneyLanguage(next);
     if (request !== requestRef.current) return;
     setLanguageState(next);
-    writeLanguageToUrl(next, "push");
   }, []);
 
-  return { language, setLanguage, dir: isRtl(language) ? "rtl" as const : "ltr" as const };
+  return { language, navigationLanguage, setLanguage, dir: isRtl(language) ? "rtl" as const : "ltr" as const };
 }
 
 const languageLoadErrors: Record<Language, string> = {

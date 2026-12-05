@@ -11,7 +11,12 @@ test("view all people is keyboard accessible and a card starts its journey direc
   await expect(page.locator(".character-gallery .character-card")).toHaveCount(12);
   await expect(page.locator(".character-carousel-controls")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.getByRole("link", { name: "Walk with Leila", exact: true }).press("Enter");
+  const start = page.getByRole("link", { name: "Walk with Leila", exact: true });
+  // Unlike click(), press() does not wait for saved progress to finish loading.
+  await expect(start).toBeEnabled();
+  await start.focus();
+  await expect(start).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page.locator("#decision-title")).toHaveText(stepsByRoute["family-safety"][0].title);
   await expect(page.locator("#decision-title")).toBeFocused();
   await page.getByRole("button", { name: "Change character", exact: true }).click();

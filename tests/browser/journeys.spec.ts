@@ -165,7 +165,13 @@ test("a language selection survives navigation before its translation finishes l
   });
   await page.locator(".journey-topbar select").selectOption("fr");
   expect(await page.evaluate(() => localStorage.getItem("mnli-language"))).toBe("fr");
-  await page.locator(".journey-topbar").getByRole("link", { name: "Information hub", exact: true }).click();
+  // Keep the content tagged with its displayed language while the link already
+  // carries the user's new choice to the destination.
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL((url) => url.searchParams.get("lang") === "fr");
+  const hub = page.locator(".journey-topbar").getByRole("link", { name: "Information hub", exact: true });
+  await expect(hub).toHaveAttribute("href", "resources/?lang=fr");
+  await hub.click();
   release();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");

@@ -35,9 +35,9 @@ export function JourneyInsight({ character, step, index, language }: { character
   </section>;
 }
 
-export function JourneyRecap({ character, steps, answers, checkedSteps, language, onRevisit, children }: {
+export function JourneyRecap({ character, steps, answers, checkedSteps, language, navigationLanguage = language, onRevisit, children }: {
   character: Character; steps: Step[]; answers: Record<number, string>; checkedSteps: number[];
-  language: Language; onRevisit: (index: number) => void;
+  language: Language; navigationLanguage?: Language; onRevisit: (index: number) => void;
   children?: ReactNode;
 }) {
   const copy = learningCopy(language);
@@ -90,7 +90,7 @@ export function JourneyRecap({ character, steps, answers, checkedSteps, language
         </article>)}
         {practical.map((resource) => <PracticalCard resource={resource} language={language} key={resource.href} />)}
       </div>
-      <p className="source-date-note">{copy.sourceDateMeaning} <a href={languageHref("about/#source-method", language)}>{copy.sourceMethodLink}</a></p>
+      <p className="source-date-note">{copy.sourceDateMeaning} <a href={languageHref("about/#source-method", navigationLanguage)}>{copy.sourceMethodLink}</a></p>
     </section>
 
 

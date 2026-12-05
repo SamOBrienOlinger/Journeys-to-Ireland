@@ -113,7 +113,7 @@ export const translatedTitles: Record<Exclude<Language,"en">, string[]> = {
 };
 
 export default function ResourcesPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const t = ui[language];
   const r = resourceCopy[language];
   const learning = learningCopy(language);
@@ -169,12 +169,12 @@ export default function ResourcesPage() {
   return <main className="resources-page" lang={language} dir={dir}>
     <SkipLink language={language} targetId="resources-title" />
     <nav className="home-nav resources-nav" aria-label={`${t.siteName}: ${t.menu}`}>
-      <a className="brand-button" href={languageHref("../", language)} aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a>
-      <div className="nav-links"><a className="nav-link" href={languageHref("../", language)}>{t.journeys}</a><a className="nav-link" href={languageHref("./", language)} aria-current="page">{t.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", language)}>{t.official}</a><a className="nav-link" href={languageHref("../fact-or-fiction/", language)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", language)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", language)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "../", "resources")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
+      <a className="brand-button" href={languageHref("../", navigationLanguage)} aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a>
+      <div className="nav-links"><a className="nav-link" href={languageHref("../", navigationLanguage)}>{t.journeys}</a><a className="nav-link" href={languageHref("./", navigationLanguage)} aria-current="page">{t.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", navigationLanguage)}>{t.official}</a><a className="nav-link" href={languageHref("../fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", navigationLanguage)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "../", "resources", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
     </nav>
 
     <header className="resources-hero utility-header">
-      <a className="back-link" href={languageHref("../", language)}><ArrowLeft size={16} aria-hidden="true" />{r.back}</a>
+      <a className="back-link" href={languageHref("../", navigationLanguage)}><ArrowLeft size={16} aria-hidden="true" />{r.back}</a>
       <p className="eyebrow">{r.eyebrow}</p><h1 id="resources-title" tabIndex={-1}>{r.title}</h1><p>{r.intro}</p>
     </header>
 
@@ -192,7 +192,7 @@ export default function ResourcesPage() {
         : <div className="resource-empty"><Search size={28} aria-hidden="true" /><h3>{r.none}</h3><p>{r.retry}</p><button type="button" className="quiet-button" onClick={clearFilters}>{r.clear}</button></div>}
       <details className="hub-source-method">
         <summary><ShieldCheck size={18} aria-hidden="true" /><span>{r.cautionTitle}</span><ChevronDown size={18} aria-hidden="true" /></summary>
-        <p>{r.caution}</p><p>{learning.sourceDateMeaning} <a href={languageHref("../about/#source-method", language)}>{learning.sourceMethodLink}</a></p>
+        <p>{r.caution}</p><p>{learning.sourceDateMeaning} <a href={languageHref("../about/#source-method", navigationLanguage)}>{learning.sourceMethodLink}</a></p>
       </details>
     </section>
 
@@ -211,7 +211,7 @@ export default function ResourcesPage() {
       <ImmigrationQuestionsPanel topic={topic} query={query} language={language} />
     </section>
 
-    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} rootPrefix="../" currentPage="resources" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="resources" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;
 }
 

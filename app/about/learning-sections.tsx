@@ -31,7 +31,7 @@ export function AboutLearningNavigation({ language }: { language: Language }) {
   );
 }
 
-export function AboutLearningSections({ language }: { language: Language }) {
+export function AboutLearningSections({ language, navigationLanguage = language }: { language: Language; navigationLanguage?: Language }) {
   const copy = copyFor(language);
   return (
     <>
@@ -90,8 +90,8 @@ export function AboutLearningSections({ language }: { language: Language }) {
           <div className="learning-explore">
             <h3>{copy.exploreTitle}</h3>
             <div className="learning-explore-branches">
-              <a href={languageHref("../#choose-character", language)}><GitCompareArrows size={22} aria-hidden="true" /><span>{copy.compare}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
-              <a href={languageHref("../resources/", language)}><Search size={22} aria-hidden="true" /><span>{copy.investigate}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
+              <a href={languageHref("../#choose-character", navigationLanguage)}><GitCompareArrows size={22} aria-hidden="true" /><span>{copy.compare}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
+              <a href={languageHref("../resources/", navigationLanguage)}><Search size={22} aria-hidden="true" /><span>{copy.investigate}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
             </div>
           </div>
           <figcaption>{copy.flowNote}</figcaption>

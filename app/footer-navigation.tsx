@@ -33,7 +33,7 @@ const footerCopy: Record<Language, { navigation: string; backToTop: string }> = 
  * relative to the existing GitHub Pages base directory on every route.
  * The active story is not exited by Back to top (the button only scrolls).
  */
-export function primarySiteLinks(language: Language, rootPrefix: string, currentPage: SitePage): NavItem[] {
+export function primarySiteLinks(language: Language, rootPrefix: string, currentPage: SitePage, navigationLanguage: Language = language): NavItem[] {
   const t = ui[language];
   const root = rootPrefix || "./";
   const onHome = currentPage === "home";
@@ -46,7 +46,7 @@ export function primarySiteLinks(language: Language, rootPrefix: string, current
     { id: "search", href: rootPrefix + "search/", label: searchText[language].nav },
     { id: "about", href: rootPrefix + "about/", label: t.about },
   ];
-  return links.map((item) => ({ ...item, href: languageHref(item.href, language) }));
+  return links.map((item) => ({ ...item, href: languageHref(item.href, navigationLanguage) }));
 }
 
 function backToTop() {
@@ -63,17 +63,19 @@ function backToTop() {
 
 export function FooterNavigation({
   language,
+  navigationLanguage = language,
   rootPrefix,
   currentPage,
   onHomeNavigation,
 }: {
   language: Language;
+  navigationLanguage?: Language;
   rootPrefix: string;
   currentPage: SitePage;
   onHomeNavigation?: (target: HomeSectionTarget) => void;
 }) {
   const labels = footerCopy[language];
-  const links = primarySiteLinks(language, rootPrefix, currentPage);
+  const links = primarySiteLinks(language, rootPrefix, currentPage, navigationLanguage);
   const footerTopButtonRef = useRef<HTMLButtonElement>(null);
   const [showFloating, setShowFloating] = useState(false);
 

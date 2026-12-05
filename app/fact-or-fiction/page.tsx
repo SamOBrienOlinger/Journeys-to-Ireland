@@ -41,7 +41,7 @@ function revealHashClaim() {
 }
 
 export default function FactOrFictionPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const shared = ui[language];
   const t = factUi[language];
   const learning = learningCopy(language);
@@ -68,14 +68,14 @@ export default function FactOrFictionPage() {
   return <main className="facts-page" lang={language} dir={dir}>
     <SkipLink language={language} targetId="facts-title" />
     <nav className="home-nav facts-nav" aria-label={shared.siteName + ": " + shared.menu}>
-      <a className="brand-button" href={languageHref("../", language)} aria-label={shared.siteName + ": " + shared.home}>
+      <a className="brand-button" href={languageHref("../", navigationLanguage)} aria-label={shared.siteName + ": " + shared.home}>
         <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
         <span>{shared.siteName}</span>
       </a>
-      <div className="nav-links"><a className="nav-link" href={languageHref("../", language)}>{shared.journeys}</a><a className="nav-link" href={languageHref("../resources/", language)}>{shared.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", language)}>{shared.official}</a><a className="nav-link facts-current" href={languageHref("./", language)} aria-current="page">{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", language)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", language)}>{shared.about}</a></div>
+      <div className="nav-links"><a className="nav-link" href={languageHref("../", navigationLanguage)}>{shared.journeys}</a><a className="nav-link" href={languageHref("../resources/", navigationLanguage)}>{shared.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", navigationLanguage)}>{shared.official}</a><a className="nav-link facts-current" href={languageHref("./", navigationLanguage)} aria-current="page">{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", navigationLanguage)}>{shared.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={shared.language} />
       <MobileNavigation
-        links={primarySiteLinks(language, "../", "facts")}
+        links={primarySiteLinks(language, "../", "facts", navigationLanguage)}
         language={language} setLanguage={setLanguage} languageLabel={shared.language}
         menuLabel={shared.menu} closeLabel={shared.closeMenu}
       />
@@ -83,7 +83,7 @@ export default function FactOrFictionPage() {
 
     <header className="facts-hero utility-header">
       <div className="facts-hero-inner utility-header-inner">
-        <a className="facts-back" href={languageHref("../", language)}><ArrowLeft size={17} aria-hidden="true" /> {t.back}</a>
+        <a className="facts-back" href={languageHref("../", navigationLanguage)}><ArrowLeft size={17} aria-hidden="true" /> {t.back}</a>
         <div className="facts-hero-intro">
           <p className="eyebrow"><Sparkles size={15} aria-hidden="true" />{t.eyebrow}</p>
           <h1 id="facts-title" tabIndex={-1}>{t.title}</h1>
@@ -201,7 +201,7 @@ export default function FactOrFictionPage() {
     </section>
     <footer className="site-footer"><div className="site-footer-content">
       <FooterTagline siteName={shared.siteName} text={shared.tagline} />
-      <FooterNavigation language={language} rootPrefix="../" currentPage="facts" />
+      <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="facts" />
       <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noopener noreferrer">Social Fabric Software</a></p>
       <p className="site-footer-copyright">{shared.copyright}</p>
     </div></footer>

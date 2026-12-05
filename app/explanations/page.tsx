@@ -22,14 +22,14 @@ import "./explanations.css";
 
 /** Reading a published explanation never loads, records or completes a journey. */
 export default function ExplanationPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const [route, setRoute] = useState<ExplanationRoute | null | undefined>(undefined);
   const t = ui[language];
   const copy = explanationCopy[language];
   const learning = learningCopy(language);
   const experience = engagementCopy(language);
   const controls = journeyControls(language);
-  const href = (value: string) => languageHref(value, language);
+  const href = (value: string) => languageHref(value, navigationLanguage);
 
   useEffect(() => {
     function readRoute() { setRoute(resolveExplanation(window.location.search)); }
@@ -49,7 +49,7 @@ export default function ExplanationPage() {
       <a className="brand-button" href={href("../")} aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a>
       <div className="nav-links"><a className="nav-link" href={href("../#choose-character")}>{t.journeys}</a><a className="nav-link" href={href("../resources/")}>{t.hub}</a><a className="nav-link" href={href("../#official-guidance")}>{t.official}</a><a className="nav-link" href={href("../fact-or-fiction/")}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={href("../search/")}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={href("../about/")}>{t.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={t.language} />
-      <MobileNavigation links={primarySiteLinks(language, "../", "journeys")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
+      <MobileNavigation links={primarySiteLinks(language, "../", "journeys", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
     </nav>
 
     <header className="utility-header explanation-header">
@@ -83,6 +83,6 @@ export default function ExplanationPage() {
       </article>
     </div> : route === null ? <section className="explanation-empty"><p>{copy.invalidBody}</p><div className="explanation-actions"><a className="primary-button" href={href("../search/")}>{searchText[language].nav}</a><a className="quiet-button" href={journeyHref}>{t.journeys}</a></div></section> : null}
 
-    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} rootPrefix="../" currentPage="journeys" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="journeys" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;
 }
