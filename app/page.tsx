@@ -29,7 +29,7 @@ import { JourneyInsight, JourneyRecap } from "./journey-learning-panels";
 import { resourceTopicForRoute } from "./journey-learning";
 import { usePageMotion } from "./use-page-motion";
 import { FooterTagline } from "./footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "./footer-navigation";
+import { FooterNavigation, primarySiteLinks, type HomeSectionTarget } from "./footer-navigation";
 import { factNavLabel, factUi } from "./fact-or-fiction/locales";
 import { searchText } from "./search/search-copy";
 import { engagementCopy } from "./engagement-copy";
@@ -38,10 +38,15 @@ import { JourneyChoiceComparison } from "./journey-choice-comparison";
 import { JourneyAudio } from "./journey-audio";
 import { JourneyGlossary } from "./journey-glossary";
 import { JourneyJournalEntry, JourneyJournalLibrary, useJourneyJournal } from "./journey-journal-panels";
+import { journalCopy } from "./journal-copy";
 import { JourneyComparison } from "./journey-comparison";
+import { journeyRefinementsCopy } from "./journey-refinements-copy";
+import { SkipLink } from "./site-accessibility";
+import { languageHref } from "./url-state";
 import "./engagement.css";
 import "./search/search.css";
 import "./fact-or-fiction/facts.css";
+import "./journey-refinements.css";
 
 const scrollBehavior = (): ScrollBehavior => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
@@ -84,6 +89,7 @@ export default function Home() {
   const decisionPanelRef = useRef<HTMLElement>(null);
   const stageHeadingRef = useRef<HTMLHeadingElement>(null);
   const completionHeadingRef = useRef<HTMLHeadingElement>(null);
+  const characterHeadingRef = useRef<HTMLHeadingElement>(null);
   const landingFocusRef = useRef<string | null>(null);
   const [savedJourneys, setSavedJourneys] = useState<SavedJourneys>({});
   const [storageReady, setStorageReady] = useState(false);
@@ -120,6 +126,7 @@ export default function Home() {
   const controls = journeyControls(language);
   const learning = learningCopy(language);
   const experience = engagementCopy(language);
+  const refinements = journeyRefinementsCopy(language);
   const baseCharacter = useMemo(() => characters.find((item) => item.id === selectedId), [selectedId]);
   const character = useMemo(() => baseCharacter ? localCharacter(baseCharacter, language) : undefined, [baseCharacter, language]);
   const visibleCharacters = useMemo(() => characters.filter((item) => filter === "all" || item.filter === filter).map((item) => localCharacter(item, language)), [filter, language]);
@@ -135,7 +142,6 @@ export default function Home() {
   const guidanceContext = `${selectedId}:${stepIndex}:${guidanceMode}`;
   const firstUnfinishedStep = steps.findIndex((item, index) => !checkedSteps.includes(index) || !item.choices.some((option) => option.id === answers[index]));
   const correctCount = steps.reduce((total, item, index) => total + (item.choices.find((option) => option.id === answers[index])?.correct ? 1 : 0), 0);
-  const selectedSavedJourney = character ? savedJourneys[character.id] : undefined;
   const recentJourney = Object.values(savedJourneys).sort((a, b) => b.updatedAt - a.updatedAt)[0];
   const recentCharacter = recentJourney ? characters.find((item) => item.id === recentJourney.characterId) : undefined;
 
@@ -158,7 +164,12 @@ export default function Home() {
       } else if (landingFocusRef.current) {
         const target = landingFocusRef.current;
         landingFocusRef.current = null;
-        const heading = document.getElementById(target === "#choose-character" ? "character-picker-title" : target === "#learning-journal" ? "learning-journal-title" : "home-title");
+        const headingIds: Record<string, string> = {
+          "#top": "home-title", "#choose-character": "character-picker-title",
+          "#learning-journal": "learning-journal-title", "#route-finder": "route-finder-title",
+          "#official-guidance": "official-guidance-title",
+        };
+        const heading = document.getElementById(headingIds[target] ?? "home-title");
         heading?.focus({ preventScroll: true });
         document.querySelector(target)?.scrollIntoView({ block: "start", behavior: "instant" });
       }
@@ -242,15 +253,10 @@ export default function Home() {
     persistJourneys({ ...savedJourneys, [saved.characterId]: { ...saved, updatedAt: Date.now() } });
   }
 
-  function beginJourney() {
-    if (!baseCharacter || !storageReady) return;
-    resumeJourney(savedJourneys[baseCharacter.id] ?? createSavedJourney(baseCharacter));
-  }
-
   function startCharacter(id: string) {
     const nextCharacter = characters.find((item) => item.id === id);
     if (!nextCharacter || !storageReady) return;
-    window.history.replaceState(null, "", `#character-${id}`);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#character-${id}`);
     resumeJourney(savedJourneys[id] ?? createSavedJourney(nextCharacter));
   }
 
@@ -339,17 +345,25 @@ export default function Home() {
     setStarted(false); setCompleted(false); setReviewing(false); setStepIndex(0); setAnswers({}); setCheckedSteps([]); setChoiceOrder({}); setSelectedId("");
   }
 
+  function navigateHomeSection(target: HomeSectionTarget) {
+    // The active story and landing sections share a route, but only one is
+    // mounted at a time. Restore the landing screen before focusing its target.
+    window.history.pushState(window.history.state, "", `${window.location.pathname}${window.location.search}${target}`);
+    resetJourney(target);
+  }
+
   if (started && character) {
     return (
       <main className="journey-shell story-journey" ref={pageRef} lang={language} dir={dir}>
+        <SkipLink language={language} targetId={completed ? "completion-title" : "decision-title"} />
         <header className="journey-topbar">
           <button className="brand-button" type="button" aria-label={`${t.siteName}: ${controls.returnHome}`} onClick={() => resetJourney()}>
             <img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span>
           </button>
           <div className="journey-tools">
             <LanguageControl language={language} setLanguage={setLanguage} label={t.language} />
-            <a className="quiet-button compact-button" href="resources/" aria-label={t.hub}><BookOpen size={17} aria-hidden="true" />{t.hub}</a>
-            <a className="quiet-button compact-button" href="search/" aria-label={searchText[language].nav}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a>
+            <a className="quiet-button compact-button" href={languageHref("resources/", language)} aria-label={t.hub}><BookOpen size={17} aria-hidden="true" />{t.hub}</a>
+            <a className="quiet-button compact-button" href={languageHref("search/", language)} aria-label={searchText[language].nav}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a>
             <a className="quiet-button compact-button journal-nav-link" href="#learning-journal" aria-label={experience.journal} onClick={(event) => { event.preventDefault(); resetJourney("#learning-journal"); }}><NotebookPen size={17} aria-hidden="true" />{experience.journal}</a>
             <button className="quiet-button compact-button" type="button" aria-label={t.change} onClick={() => resetJourney("#choose-character")}><Users size={17} aria-hidden="true" /> {t.change}</button>
           </div>
@@ -367,19 +381,26 @@ export default function Home() {
                 <div className="decision-kicker"><p className="eyebrow">{step.eyebrow}</p><span>{step.stage}</span></div>
                 <h2 id="decision-title" ref={stageHeadingRef} tabIndex={-1} aria-describedby="stage-progress">{step.title}</h2><p className="scene" data-stage-copy>{step.scene}</p>
               </div>
-              <div className="learning-tools">
-                <JourneyAudio language={language} title={step.title} scene={step.scene}
-                  guidance={guidanceMode === "guided" || checked || revealedGuidance === guidanceContext ? (plainLanguage ? step.plainLaw : step.law) : ""}
-                  question={step.question} choices={step.choices} feedback={checked && choice ? `${choice.feedback} ${choice.consequence}` : undefined}
-                  contextKey={`${character.id}:${stepIndex}`} />
-                <button className="tool-button" type="button" onClick={togglePlainLanguage}><Languages size={17} aria-hidden="true" />{plainLanguage ? t.detailed : t.plain}</button>
-              </div>
-              <fieldset className="learning-mode"><legend>{experience.learningMode}</legend>
-                <div className="learning-mode-controls">
-                  <button type="button" aria-pressed={guidanceMode === "guided"} onClick={() => changeGuidanceMode("guided")}>{experience.guided}</button>
-                  <button type="button" aria-pressed={guidanceMode === "practice"} onClick={() => changeGuidanceMode("practice")}>{experience.practice}</button>
-                </div><p>{guidanceMode === "guided" ? experience.guidedHint : experience.practiceHint}</p>
-              </fieldset>
+              <details className="journey-reading-options">
+                <summary><Languages size={18} aria-hidden="true" /><span>{refinements.readingOptions}</span><small>{guidanceMode === "guided" ? experience.guided : experience.practice}</small><ChevronDown size={17} aria-hidden="true" /></summary>
+                <div className="journey-reading-options-content">
+                  <div className="learning-tools">
+                    <JourneyAudio language={language} title={step.title} scene={step.scene}
+                      guidance={guidanceMode === "guided" || checked || revealedGuidance === guidanceContext ? (plainLanguage ? step.plainLaw : step.law) : ""}
+                      question={step.question} choices={step.choices} feedback={checked && choice ? `${choice.feedback} ${choice.consequence}` : undefined}
+                      contextKey={`${character.id}:${stepIndex}`} />
+                    <button className="tool-button" type="button" onClick={togglePlainLanguage}><Languages size={17} aria-hidden="true" />{plainLanguage ? t.detailed : t.plain}</button>
+                  </div>
+                  <fieldset className="learning-mode"><legend>{experience.learningMode}</legend>
+                    <div className="learning-mode-controls">
+                      <button type="button" aria-pressed={guidanceMode === "guided"} onClick={() => changeGuidanceMode("guided")}>{experience.guided}</button>
+                      <button type="button" aria-pressed={guidanceMode === "practice"} onClick={() => changeGuidanceMode("practice")}>{experience.practice}</button>
+                    </div><p>{guidanceMode === "guided" ? experience.guidedHint : experience.practiceHint}</p>
+                  </fieldset>
+                  <JourneyGlossary language={language} />
+                  <button className="quiet-button restart-button" type="button" disabled={!storageReady} onClick={restartJourney}><RotateCcw size={16} aria-hidden="true" />{controls.restart}</button>
+                </div>
+              </details>
               <details className="story-guidance" key={guidanceContext} open={guidanceMode === "guided"}
                 onToggle={(event) => setRevealedGuidance(event.currentTarget.open ? guidanceContext : "")}>
                 <summary><Scale size={19} aria-hidden="true" /><span>{t.rule}</span><ChevronDown size={17} aria-hidden="true" /></summary>
@@ -403,37 +424,39 @@ export default function Home() {
                 <div><strong>{choice.correct ? t.safer : t.risk}</strong><span className="feedback-meaning">{experience.whatMeans}</span><p>{choice.feedback}</p><div className="consequence"><span>{t.changes}</span>{choice.consequence}</div></div>
               </div> : null}</div>
               {checked && choice ? <JourneyInsight character={character} step={step} index={stepIndex} language={language} /> : null}
-              {checked && choice ? <JourneyChoiceComparison key={`${character.id}:${stepIndex}:${choice.id}`} step={step} choice={choice} language={language} /> : null}
-              <JourneyGlossary language={language} />
               {!storageAvailable ? <p className="storage-notice" role="status">{controls.saveUnavailable}</p> : null}
               <div className="decision-actions">
                 <button className="quiet-button" type="button" aria-label={t.back} onClick={previousStep} disabled={stepIndex === 0}><ArrowLeft size={17} aria-hidden="true" /> {t.back}</button>
                 {!checked ? <button className="primary-button" type="button" disabled={!choiceId} onClick={checkAnswer}>{t.check} <ArrowRight size={17} aria-hidden="true" /></button>
                   : <button className="primary-button" type="button" onClick={nextStep}>{stepIndex === steps.length - 1 ? firstUnfinishedStep >= 0 ? `${experience.review}: ${steps[firstUnfinishedStep].stage}` : t.complete : t.next}<ArrowRight size={17} aria-hidden="true" /></button>}
               </div>
+              {checked && choice ? <JourneyChoiceComparison key={`${character.id}:${stepIndex}:${choice.id}`} step={step} choice={choice} language={language} /> : null}
               {storageAvailable ? <p className="story-save-status"><BookmarkCheck size={14} aria-hidden="true" />{experience.saved}</p> : null}
               {reviewing ? <button className="quiet-button recap-return" type="button" onClick={completeJourney} disabled={!steps.every((item, index) => checkedSteps.includes(index) && item.choices.some((option) => option.id === answers[index]))}><BookOpen size={17} aria-hidden="true" />{learning.returnToRecap}</button> : null}
             </> : <div className="completion-card completion-card-expanded">
               <div className="completion-icon"><CheckCircle2 size={34} aria-hidden="true" /></div><p className="eyebrow">{t.done}</p>
               <h2 id="completion-title" ref={completionHeadingRef} tabIndex={-1}>{learning.recapTitle.replace("{name}", character.name)}</h2>
               <p>{learning.recapIntro}</p>
-              <JourneyJournalEntry characterId={character.id} journal={journal} language={language} />
-              <JourneyComparison characterId={character.id} completedIds={completedCharacters} language={language} onExplore={startCharacter} />
+              {!journal.available ? <p className="storage-notice" role="status">{journalCopy(language).unavailable}</p> : null}
               <p className="completion-score">{t.scoreBefore} <strong>{correctCount} {t.of} {steps.length}</strong> {t.scoreAfter}</p>
               <div className="readiness-meter" aria-label={`${correctCount} ${t.of} ${steps.length} ${t.decisions}`}>{steps.map((_, index) => <span className={index < correctCount ? "filled" : ""} key={index} />)}</div>
-              <JourneyRecap character={character} steps={steps} answers={answers} checkedSteps={checkedSteps} language={language} onRevisit={(index) => revisitDecision(index)} />
-              <div className="completion-actions"><button className="primary-button" type="button" onClick={() => resetJourney("#choose-character")}><RotateCcw size={17} aria-hidden="true" /> {t.chooseAnother}</button><a className="quiet-button" href={`resources/?topic=${resourceTopicForRoute(character.route)}#resource-browser`}><BookOpen size={17} aria-hidden="true" />{t.openIrelandHub}</a></div>
+              <JourneyRecap character={character} steps={steps} answers={answers} checkedSteps={checkedSteps} language={language} onRevisit={(index) => revisitDecision(index)}>
+                <JourneyJournalEntry characterId={character.id} journal={journal} language={language} showDecisions={false} />
+              </JourneyRecap>
+              <JourneyComparison characterId={character.id} completedIds={completedCharacters} language={language} onExplore={startCharacter} />
+              <div className="completion-actions"><button className="primary-button" type="button" onClick={() => resetJourney("#choose-character")}><RotateCcw size={17} aria-hidden="true" /> {t.chooseAnother}</button><a className="quiet-button" href={languageHref(`resources/?topic=${resourceTopicForRoute(character.route)}#resource-browser`, language)}><BookOpen size={17} aria-hidden="true" />{t.openIrelandHub}</a></div>
             </div>}
           </section>
         </div>
-        <footer className="site-footer journey-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} rootPrefix="" currentPage="journeys" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+        <footer className="site-footer journey-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} rootPrefix="" currentPage="journeys" onHomeNavigation={navigateHomeSection} /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
       </main>
     );
   }
 
   return <main ref={pageRef} lang={language} dir={dir}>
+    <SkipLink language={language} targetId="home-title" />
     <section className="hero-section hero-section-expanded" id="top">
-      <nav className="home-nav" aria-label={`${t.siteName}: ${t.menu}`}><a className="brand-button" href="#top" aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a><div className="nav-links"><a className="nav-link" href="resources/">{t.hub}</a><a className="nav-link" href="#official-guidance">{t.official}</a><a className="nav-link" href="fact-or-fiction/">{factNavLabel(language)}</a><a className="nav-link site-search-link" href="search/"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href="about/">{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "", "home")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} /></nav>
+      <nav className="home-nav" aria-label={`${t.siteName}: ${t.menu}`}><a className="brand-button" href="#top" aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a><div className="nav-links"><a className="nav-link" href={languageHref("resources/", language)}>{t.hub}</a><a className="nav-link" href="#official-guidance">{t.official}</a><a className="nav-link" href={languageHref("fact-or-fiction/", language)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("search/", language)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("about/", language)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "", "home")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} /></nav>
       <div className="hero-content hero-content-expanded">
         <p className="eyebrow">{t.heroEyebrow}</p>
         <div className="hero-heading">
@@ -453,8 +476,9 @@ export default function Home() {
           <div><span className="mini-label">{controls.savedJourney}</span><strong>{recentCharacter.name}</strong><span>{controls.stage} {recentJourney.stepIndex + 1} {t.of} {stepsByRoute[recentCharacter.route].length} · {localStep(stepsByRoute[recentCharacter.route][recentJourney.stepIndex], recentCharacter.route, language).stage}</span></div>
           <button className="primary-button" type="button" disabled={!storageReady} onClick={() => resumeJourney(recentJourney)}>{controls.resumeJourney.replace("{name}", recentCharacter.name.split(" ")[0])}<ArrowRight size={18} aria-hidden="true" /></button>
         </div> : null}
-        <div className="hero-actions"><a className="primary-button hero-button" href="#route-finder">{t.findJourney} <ArrowRight size={18} aria-hidden="true" /></a><a className="quiet-button hero-secondary" href="resources/"><BookOpen size={18} aria-hidden="true" /><span>{t.exploreInfo}</span><ArrowRight className="action-arrow" size={18} aria-hidden="true" /></a></div>
+        <div className="hero-actions"><a className="primary-button hero-button" href="#route-finder">{t.findJourney} <ArrowRight size={18} aria-hidden="true" /></a><a className="quiet-button hero-secondary" href={languageHref("resources/", language)}><BookOpen size={18} aria-hidden="true" /><span>{t.exploreInfo}</span><ArrowRight className="action-arrow" size={18} aria-hidden="true" /></a></div>
         <form className="home-search" method="get" action="search/" role="search" aria-label={searchText[language].title}>
+          <input type="hidden" name="lang" value={language} />
           <Search size={19} aria-hidden="true" /><label className="sr-only" htmlFor="home-keyword-search">{searchText[language].title}</label>
           <input id="home-keyword-search" name="q" type="search" autoComplete="off" enterKeyHint="search" placeholder={searchText[language].placeholder} />
           <button type="submit"><span>{searchText[language].submit}</span><ArrowRight size={17} aria-hidden="true" /></button>
@@ -472,12 +496,25 @@ export default function Home() {
       </ol>
     </section>
 
-    <section className="route-finder" id="route-finder" aria-labelledby="route-finder-title"><div className="route-finder-copy" data-reveal="route-finder-copy"><p className="eyebrow">{t.routeEyebrow}</p><h2 id="route-finder-title">{t.routeTitle}</h2><p>{t.routeNote}</p></div><div className="route-filter-grid" role="group" aria-label={t.routeTitle}>{routeFilters.map((item) => { const local = localFilter(item.id, language); const selected = filter === item.id; return <button type="button" className={"route-filter " + (selected ? "selected" : "")} aria-pressed={selected} onClick={() => { setFilter(item.id); if (selectedId && item.id !== "all" && character?.filter !== item.id) setSelectedId(""); window.setTimeout(() => document.querySelector("#choose-character")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }), 0); }} key={item.id}><span className="route-filter-heading"><span>{local.label}</span><span className="selection-indicator" aria-hidden="true">{selected ? <Check size={14} /> : null}</span></span><small>{local.description}</small></button>; })}</div></section>
+    <section className="route-finder" id="route-finder" aria-labelledby="route-finder-title">
+      <div className="route-finder-copy" data-reveal="route-finder-copy"><p className="eyebrow">{t.routeEyebrow}</p><h2 id="route-finder-title" tabIndex={-1}>{t.routeTitle}</h2><p>{t.routeNote}</p></div>
+      <div className="route-filter-grid" role="group" aria-label={t.routeTitle}>{routeFilters.map((item) => {
+        const local = localFilter(item.id, language);
+        const selected = filter === item.id;
+        return <button type="button" className={"route-filter " + (selected ? "selected" : "")} aria-pressed={selected} key={item.id} onClick={() => {
+          setFilter(item.id);
+          if (selectedId && item.id !== "all" && character?.filter !== item.id) setSelectedId("");
+          window.requestAnimationFrame(() => {
+            characterHeadingRef.current?.focus({ preventScroll: true });
+            document.querySelector("#choose-character")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+          });
+        }}><span className="route-filter-heading"><span>{local.label}</span><span className="selection-indicator" aria-hidden="true">{selected ? <Check size={14} /> : null}</span></span><small>{local.description}</small></button>;
+      })}</div>
+    </section>
 
     <section className="character-section character-section-expanded" id="choose-character">
-      <div className="section-heading" data-reveal="character-heading"><div><p className="eyebrow">{t.chooseEyebrow}</p><h2 id="character-picker-title" tabIndex={-1}>{t.chooseTitle}</h2></div><div className="learning-progress-card"><Sparkles size={20} aria-hidden="true" /><div><strong>{completedCharacters.length} {t.of} 12 {t.explored}</strong><span>{storageAvailable ? t.saved : controls.saveUnavailable}</span></div></div></div>
-      <div className="character-view-tools"><button className="quiet-button" type="button" aria-pressed={showAllPeople} onClick={() => setShowAllPeople(!showAllPeople)}>{showAllPeople ? <GalleryHorizontal size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}{showAllPeople ? experience.carousel : experience.allPeople}</button></div>
-      <div className="start-bar" aria-live="polite">{character ? <><div><span className="mini-label">{t.selected}</span><strong>{character.name} · {localRoute(character.route, language).label}</strong>{selectedSavedJourney ? <span>{controls.stage} {selectedSavedJourney.stepIndex + 1} {t.of} {steps.length}</span> : null}</div><div className="start-actions"><button className="primary-button" type="button" disabled={!storageReady} onClick={beginJourney}>{selectedSavedJourney ? controls.resumeJourney.replace("{name}", character.name.split(" ")[0]) : t.begin}<ArrowRight size={18} aria-hidden="true" /></button>{selectedSavedJourney ? <button className="quiet-button restart-button" type="button" disabled={!storageReady} onClick={restartJourney}>{controls.restart}</button> : null}</div></> : <p>{visibleCharacters.length ? t.selectPrompt : t.emptyPrompt}</p>}</div>
+      <div className="section-heading" data-reveal="character-heading"><div><p className="eyebrow">{t.chooseEyebrow}</p><h2 id="character-picker-title" ref={characterHeadingRef} tabIndex={-1} aria-describedby="character-result-count">{t.chooseTitle}</h2></div><div className="learning-progress-card"><Sparkles size={20} aria-hidden="true" /><div><strong>{completedCharacters.length} {t.of} 12 {t.explored}</strong><span>{storageAvailable ? t.saved : controls.saveUnavailable}</span></div></div></div>
+      <div className="character-view-tools"><p id="character-result-count" role="status" aria-atomic="true">{refinements.journeysShown.replace("{count}", String(visibleCharacters.length))}<span> · {localFilter(filter, language).label}</span></p><button className="quiet-button" type="button" aria-pressed={showAllPeople} onClick={() => setShowAllPeople(!showAllPeople)}>{showAllPeople ? <GalleryHorizontal size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}{showAllPeople ? experience.carousel : experience.allPeople}</button></div>
       <CharacterCarousel
         itemIds={visibleCharacters.map((item) => item.id)}
         selectedId={selectedId}
@@ -486,13 +523,13 @@ export default function Home() {
         copy={characterCarouselCopy(language)}
         expanded={showAllPeople}
       >
-        <RadioGroup value={selectedId} onValueChange={setSelectedId} className="character-grid character-carousel-track" aria-label={t.choose} dir={dir}>
+        <div className="character-grid character-carousel-track" dir={dir}>
           {visibleCharacters.map((item) => {
             const Icon = routeIcons[item.route];
             const finished = completedCharacters.includes(item.id);
+            const savedJourney = savedJourneys[item.id];
             return (
-              <label id={`character-${item.id}`} data-reveal={`character-${item.id}`} className={"character-card " + (selectedId === item.id ? "selected" : "")} key={item.id}>
-                <RadioGroupItem value={item.id} id={item.id} className="sr-only" aria-labelledby={`character-name-${item.id}`} aria-describedby={`character-summary-${item.id}`} />
+              <article id={`character-${item.id}`} data-reveal={`character-${item.id}`} className="character-card" key={item.id} aria-labelledby={`character-name-${item.id}`}>
                 <div className="card-topline">
                   <CharacterPortrait character={item} />
                   <span className="route-tag"><Icon size={14} aria-hidden="true" />{localRoute(item.route, language).short}</span>
@@ -502,18 +539,19 @@ export default function Home() {
                 <p className="character-meta">{item.pronouns} · {item.origin}</p>
                 <p className="character-role">{item.role}</p>
                 <p className="character-summary" id={`character-summary-${item.id}`}>{item.summary}</p>
-                <a className="card-action" href={`#character-${item.id}`} onClick={(event) => {
+                {savedJourney ? <p className="character-saved-stage"><BookmarkCheck size={14} aria-hidden="true" />{controls.stage} {savedJourney.stepIndex + 1} {t.of} {stepsByRoute[item.route].length}</p> : null}
+                <a className="card-action" id={`start-${item.id}`} aria-describedby={`character-summary-${item.id}`} aria-disabled={!storageReady} href={`#character-${item.id}`} onClick={(event) => {
                   if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
                     event.preventDefault();
                     startCharacter(item.id);
                   }
                 }}>
-                  {t.walkWith} {item.name.split(" ")[0]} <ArrowRight size={16} aria-hidden="true" />
+                  {savedJourney ? controls.resumeJourney.replace("{name}", item.name.split(" ")[0]) : `${t.walkWith} ${item.name.split(" ")[0]}`} <ArrowRight size={16} aria-hidden="true" />
                 </a>
-              </label>
+              </article>
             );
           })}
-        </RadioGroup>
+        </div>
       </CharacterCarousel>
     </section>
 
@@ -521,12 +559,12 @@ export default function Home() {
 
     <section className="fact-home-teaser" aria-labelledby="fact-home-teaser-title">
       <div><p className="eyebrow">{factUi[language].eyebrow}</p><h2 id="fact-home-teaser-title">{factNavLabel(language)}</h2><p>{factUi[language].intro}</p></div>
-      <a className="primary-button" href="fact-or-fiction/">{factNavLabel(language)} <ArrowRight size={18} aria-hidden="true" /></a>
+      <a className="primary-button" href={languageHref("fact-or-fiction/", language)}>{factNavLabel(language)} <ArrowRight size={18} aria-hidden="true" /></a>
     </section>
 
-    <section className="hub-preview" id="information-hub-topics" aria-labelledby="hub-title"><div data-reveal="hub-introduction"><p className="eyebrow">{t.afterStory}</p><h2 id="hub-title">{t.practicalTitle}</h2><p>{t.practicalText}</p><a className="primary-button" href="resources/">{t.openHub} <ArrowRight size={18} aria-hidden="true" /></a></div><nav className="hub-topic-grid" data-reveal="hub-topics" aria-label={t.hub}><a href="resources/?topic=work#resource-browser"><BriefcaseBusiness aria-hidden="true" /><span>{t.workPermits}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href="resources/?topic=protection#resource-browser"><ShieldCheck aria-hidden="true" /><span>{t.protectionSafety}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href="resources/?topic=study#resource-browser"><GraduationCap aria-hidden="true" /><span>{t.studyEducation}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href="resources/?topic=family#resource-browser"><HeartHandshake aria-hidden="true" /><span>{t.familyCommunity}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href="resources/?topic=arrival#resource-browser"><MapPin aria-hidden="true" /><span>{t.arrivalRegistration}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href="resources/?topic=rights#resource-browser"><Scale aria-hidden="true" /><span>{t.rightsAdvice}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a></nav></section>
+    <section className="hub-preview" id="information-hub-topics" aria-labelledby="hub-title"><div data-reveal="hub-introduction"><p className="eyebrow">{t.afterStory}</p><h2 id="hub-title">{t.practicalTitle}</h2><p>{t.practicalText}</p><a className="primary-button" href={languageHref("resources/", language)}>{t.openHub} <ArrowRight size={18} aria-hidden="true" /></a></div><nav className="hub-topic-grid" data-reveal="hub-topics" aria-label={t.hub}><a href={languageHref("resources/?topic=work#resource-browser", language)}><BriefcaseBusiness aria-hidden="true" /><span>{t.workPermits}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=protection#resource-browser", language)}><ShieldCheck aria-hidden="true" /><span>{t.protectionSafety}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=study#resource-browser", language)}><GraduationCap aria-hidden="true" /><span>{t.studyEducation}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=family#resource-browser", language)}><HeartHandshake aria-hidden="true" /><span>{t.familyCommunity}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=arrival#resource-browser", language)}><MapPin aria-hidden="true" /><span>{t.arrivalRegistration}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=rights#resource-browser", language)}><Scale aria-hidden="true" /><span>{t.rightsAdvice}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a></nav></section>
 
-    <section className="guidance-section" id="official-guidance"><div className="guidance-intro" data-reveal="guidance-introduction"><p className="eyebrow">{t.checkEyebrow}</p><h2>{t.checkTitle}</h2><p>{t.checkText}</p><a className="source-method-link" href="about/#source-method">{learning.sourceMethodLink}</a></div><div className="source-list source-list-detailed">{officialSources.map(([label, description, href], index) => <a href={href} target="_blank" rel="noreferrer" key={href}><span><strong>{label}</strong><small>{language === "en" ? description : officialSourceDescriptions[language][index]}</small></span><ExternalLink size={17} aria-hidden="true" /></a>)}</div></section>
+    <section className="guidance-section" id="official-guidance"><div className="guidance-intro" data-reveal="guidance-introduction"><p className="eyebrow">{t.checkEyebrow}</p><h2 id="official-guidance-title" tabIndex={-1}>{t.checkTitle}</h2><p>{t.checkText}</p><a className="source-method-link" href={languageHref("about/#source-method", language)}>{learning.sourceMethodLink}</a></div><div className="source-list source-list-detailed">{officialSources.map(([label, description, href], index) => <a href={href} target="_blank" rel="noreferrer" key={href}><span><strong>{label}</strong><small>{language === "en" ? description : officialSourceDescriptions[language][index]}</small></span><ExternalLink size={17} aria-hidden="true" /></a>)}</div></section>
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} rootPrefix="" currentPage="home" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;
 }

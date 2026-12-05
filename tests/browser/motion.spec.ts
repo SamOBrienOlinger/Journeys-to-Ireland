@@ -66,8 +66,8 @@ test("normal motion preserves narrow RTL keyboard choices, stage focus and saved
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./#character-kwame");
-  await expect(page.getByRole("radio", { name: "Kwame Mensah", exact: true })).toHaveAttribute("aria-checked", "true");
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).press("Enter");
+  await expect(page.locator("#start-kwame")).toHaveAccessibleName("Walk with Kwame");
+  await page.locator("#start-kwame").press("Enter");
   await expectStageFocus(page, stepsByRoute.critical[0].title);
 
   const language = page.locator(".journey-topbar select");

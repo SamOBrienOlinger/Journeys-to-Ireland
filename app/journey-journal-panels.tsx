@@ -142,7 +142,7 @@ function downloadEntry(entry: JournalEntry, language: Language) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function JournalEntryContent({ entry, journal, language }: { entry: JournalEntry; journal: JourneyJournalController; language: Language }) {
+function JournalEntryContent({ entry, journal, language, showDecisions = true }: { entry: JournalEntry; journal: JourneyJournalController; language: Language; showDecisions?: boolean }) {
   const base = characters.find((item) => item.id === entry.characterId)!;
   const character = localCharacter(base, language);
   const copy = journalCopy(language);
@@ -163,7 +163,7 @@ function JournalEntryContent({ entry, journal, language }: { entry: JournalEntry
       <div><p className="journal-kicker">{copy.title}</p><h3 id={`${id}-title`}>{copy.entryTitle.replace("{name}", character.name.split(" ")[0])}</h3></div>
     </div>
     <p className="journal-save-state" role="status">{journal.available ? copy.saved : copy.unavailable}</p>
-    {entry.needsReview ? <p className="journal-stale-notice">{copy.stale}</p> : <>
+    {entry.needsReview ? <p className="journal-stale-notice">{copy.stale}</p> : showDecisions ? <>
     <div className="journal-topic-strip" aria-label={t.stages}>
       {steps.map((step) => <span key={step.stage}><Check size={14} aria-hidden="true" />{step.stage}</span>)}
     </div>
@@ -181,7 +181,7 @@ function JournalEntryContent({ entry, journal, language }: { entry: JournalEntry
         </li>;
       })}</ol>
     </details>
-    </>}
+    </> : null}
     <form className="journal-note" onSubmit={(event) => {
       event.preventDefault();
       setSavedMessage(journal.saveNote(entry.characterId, note));
@@ -210,10 +210,10 @@ function JournalEntryContent({ entry, journal, language }: { entry: JournalEntry
   </section>;
 }
 
-export function JourneyJournalEntry({ characterId, journal, language }: { characterId: string; journal: JourneyJournalController; language: Language }) {
+export function JourneyJournalEntry({ characterId, journal, language, showDecisions = true }: { characterId: string; journal: JourneyJournalController; language: Language; showDecisions?: boolean }) {
   const entry = journal.entries[characterId];
   if (!entry) return null;
-  return <JournalEntryContent key={`${entry.characterId}:${entry.completedAt}`} entry={entry} journal={journal} language={language} />;
+  return <JournalEntryContent key={`${entry.characterId}:${entry.completedAt}`} entry={entry} journal={journal} language={language} showDecisions={showDecisions} />;
 }
 
 export function JourneyJournalLibrary({ journal, language, onExplore }: { journal: JourneyJournalController; language: Language; onExplore: (characterId: string) => void }) {

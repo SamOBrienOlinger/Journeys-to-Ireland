@@ -1,9 +1,12 @@
-import { BookOpen, ExternalLink, MessageCircle, RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
+import { BookOpen, ChevronDown, ExternalLink, MessageCircle, RotateCcw } from "lucide-react";
 import type { Character, Step } from "./journey-data";
 import type { Language } from "./i18n";
 import { learningCopy } from "./learning-copy";
 import { SourceDetails } from "./source-details";
 import { movingGuideForRoute } from "./moving-guide";
+import { journeyRefinementsCopy } from "./journey-refinements-copy";
+import { languageHref } from "./url-state";
 import {
   buildJourneyRecap, guidanceForRecap, insightKeysByRoute,
   practicalResourcesForCharacter, type LearningResource,
@@ -32,17 +35,29 @@ export function JourneyInsight({ character, step, index, language }: { character
   </section>;
 }
 
-export function JourneyRecap({ character, steps, answers, checkedSteps, language, onRevisit }: {
+export function JourneyRecap({ character, steps, answers, checkedSteps, language, onRevisit, children }: {
   character: Character; steps: Step[]; answers: Record<number, string>; checkedSteps: number[];
   language: Language; onRevisit: (index: number) => void;
+  children?: ReactNode;
 }) {
   const copy = learningCopy(language);
+  const refinements = journeyRefinementsCopy(language);
   const decisions = buildJourneyRecap(steps, answers, checkedSteps);
   const reviewCount = decisions.filter((item) => item.needsReview).length;
   const practical = practicalResourcesForCharacter(character, copy);
   const movingGuide = movingGuideForRoute(character.route, copy);
   const guidance = guidanceForRecap(decisions).slice(0, Math.max(1, 3 - practical.length));
+  const takeaways = guidanceForRecap(decisions);
+  const revisit = decisions.find((item) => item.needsReview);
   return <div className="journey-recap">
+    <section className="recap-takeaways" aria-labelledby="recap-takeaways-title">
+      <h3 id="recap-takeaways-title">{refinements.takeaways}</h3>
+      <ul>{takeaways.map(({ index, step }) => <li key={index}><strong>{step.stage}</strong><p>{copy.insights[insightKeysByRoute[character.route][index]].action}</p></li>)}</ul>
+    </section>
+    {revisit ? <section className="recap-revisit" aria-label={copy.worthRevisiting}>
+      <div><p className="mini-label">{copy.worthRevisiting}</p><h3>{revisit.step.title}</h3><p>{copy.revisitCount.replace("{count}", String(reviewCount))}</p></div>
+      <button type="button" className="primary-button" onClick={() => onRevisit(revisit.index)} aria-label={`${copy.revisitDecision}: ${revisit.step.stage} · ${revisit.step.title}`}><RotateCcw size={16} aria-hidden="true" />{copy.revisitDecision}</button>
+    </section> : null}
     <section className="recap-decisions" data-reveal={`recap-decisions-${character.id}`} aria-labelledby="recap-decisions-title">
       <div className="recap-section-heading"><h3 id="recap-decisions-title">{copy.decisionsTitle}</h3>
         <p>{reviewCount ? copy.revisitCount.replace("{count}", String(reviewCount)) : copy.allConsidered}</p>
@@ -64,13 +79,6 @@ export function JourneyRecap({ character, steps, answers, checkedSteps, language
       </li>)}</ol>
     </section>
 
-    <section className="recap-reflection" data-reveal={`recap-reflection-${character.id}`} aria-labelledby="reflection-title">
-      <div className="insight-heading"><MessageCircle size={21} aria-hidden="true" /><h3 id="reflection-title">{copy.reflectTitle}</h3></div>
-      <p>{copy.reflectIntro}</p>
-      <div className="reflection-context"><h4>{copy.livedContext}</h4><p>{character.identity}</p><p>{character.stakes}</p></div>
-      <ul><li>{copy.reflections[character.route]}</li><li>{copy.controlPrompt}</li><li>{copy.supportPrompt}</li></ul>
-    </section>
-
     <section className="recap-resources" data-reveal={`recap-resources-${character.id}`} aria-labelledby="recap-resources-title">
       <div className="recap-section-heading"><h3 id="recap-resources-title">{copy.relatedResources}</h3><p>{copy.relatedIntro}</p></div>
       <div className="learning-resource-grid">
@@ -82,13 +90,23 @@ export function JourneyRecap({ character, steps, answers, checkedSteps, language
         </article>)}
         {practical.map((resource) => <PracticalCard resource={resource} language={language} key={resource.href} />)}
       </div>
-      <p className="source-date-note">{copy.sourceDateMeaning} <a href="about/#source-method">{copy.sourceMethodLink}</a></p>
+      <p className="source-date-note">{copy.sourceDateMeaning} <a href={languageHref("about/#source-method", language)}>{copy.sourceMethodLink}</a></p>
     </section>
+
 
     <section className="recap-moving-guidance" aria-labelledby="recap-moving-title">
       <div className="recap-section-heading"><h3 id="recap-moving-title">{copy.movingGuide.relatedTitle}</h3><p>{copy.movingGuide.relatedIntro}</p></div>
       <div className="learning-resource-grid"><PracticalCard resource={movingGuide} language={language} /></div>
     </section>
+    <details className="recap-reflection completion-disclosure" data-reveal={`recap-reflection-${character.id}`}>
+      <summary><MessageCircle size={20} aria-hidden="true" /><span>{refinements.reflectionTools}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+      <div className="completion-disclosure-content">
+        <h3 id="reflection-title">{copy.reflectTitle}</h3><p>{copy.reflectIntro}</p>
+        <div className="reflection-context"><h4>{copy.livedContext}</h4><p>{character.identity}</p><p>{character.stakes}</p></div>
+        <ul><li>{copy.reflections[character.route]}</li><li>{copy.controlPrompt}</li><li>{copy.supportPrompt}</li></ul>
+        {children}
+      </div>
+    </details>
   </div>;
 }
 

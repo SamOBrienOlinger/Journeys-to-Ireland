@@ -35,8 +35,7 @@ async function finishJourney(
   const answers: Record<number, string> = {};
   const order: Record<number, string[]> = {};
   await page.goto(`./#character-${character.id}`);
-  await expect(page.getByRole("radio", { name: character.name, exact: true })).toHaveAttribute("aria-checked", "true");
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+  await page.locator(`#start-${character.id}`).click();
   for (const [index, step] of steps.entries()) {
     await expectStageFocus(page, step.title);
     order[index] = await choiceOrder(page);
@@ -80,6 +79,12 @@ test("a mixed journey explains all five selected answers and identifies what nee
       await expect(decision.getByRole("heading", { name: en.saferOption, exact: true })).toHaveCount(0);
     }
   }
+  await expect(page.locator(".recap-reflection")).not.toHaveAttribute("open");
+  await expect(page.locator(".comparison-disclosure")).not.toHaveAttribute("open");
+  await expect(page.locator(".completion-card .journal-decisions")).toHaveCount(0);
+  await expect(page.locator(".recap-takeaways li")).toHaveCount(3);
+  await expect(page.locator(".recap-revisit button")).toBeVisible();
+  await page.locator(".recap-reflection > summary").click();
   await expect(page.locator(".recap-reflection")).toContainText(en.reflectIntro);
   const sources = await page.locator(".recap-resources .learning-resource-card > a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   expect(new Set(sources).size).toBe(sources.length);
@@ -135,7 +140,7 @@ test("Priya keeps professional and tax guidance while moving guides join the tra
   await expect(moving.getByRole("heading", { name: en.movingGuide.resources.work.title, exact: true })).toBeVisible();
   await expect(moving.getByRole("link")).toHaveAttribute("href", "https://www.citizensinformation.ie/en/moving-country/working-in-ireland/migrant-workers/coming-to-work-in-ireland/");
   await page.locator(".completion-actions a").click();
-  await expect(page).toHaveURL(/\/resources\/\?topic=work#resource-browser$/);
+  await expect(page).toHaveURL((url) => url.pathname.endsWith("/resources/") && url.searchParams.get("topic") === "work" && url.searchParams.get("lang") === "en" && url.hash === "#resource-browser");
   await expect(page.locator(".topic-tabs").getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".resource-card")).toHaveCount(7);
   await page.locator(".topic-tabs").getByRole("button", { name: "Study", exact: true }).click();
@@ -197,7 +202,18 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     await expect(openGuide).toBeFocused();
     await expect(page.locator(".topic-tabs").getByRole("button", { name: copy.movingGuide.arrivalTopic, exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".resource-card")).toHaveCount(6);
-    await expectReadableWidth(page, width, ".moving-guide-intro, .moving-guide-actions, .moving-guide-actions a, .resource-card, .source-details");
+    const firstWeek = page.locator(".first-week-checklist");
+    await expect(firstWeek).not.toHaveAttribute("open", "");
+    await firstWeek.locator(":scope > summary").click();
+    await expect(firstWeek.locator(".first-week-content")).toBeVisible();
+    await expect(firstWeek.locator("li")).toHaveCount(5);
+    // Measure optional metadata in its expanded state, rather than letting a
+    // hidden disclosure silently remove it from the previous reflow coverage.
+    for (const metadata of await page.locator(".resource-card .source-review-details").all()) {
+      await metadata.locator(":scope > summary").click();
+      await expect(metadata.locator(".source-details")).toBeVisible();
+    }
+    await expectReadableWidth(page, width, ".moving-guide-intro, .moving-guide-actions, .moving-guide-actions a, .first-week-checklist, .first-week-checklist li, .resource-card, .source-details");
 
     await page.getByRole("searchbox").fill(copy.movingGuide.resources.registration.title);
     const card = page.locator(".resource-card");
@@ -205,6 +221,9 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     await expect(card.getByRole("heading", { name: copy.movingGuide.resources.registration.title, exact: true })).toBeVisible();
     await expect(card).toContainText(copy.movingGuide.resources.registration.description);
     await expect(card.getByRole("link")).toHaveAttribute("href", "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/rights-of-residence-in-ireland/registration-of-non-eea-nationals-in-ireland/");
+    const metadata = card.locator(".source-review-details");
+    if (await metadata.getAttribute("open") === null) await metadata.locator(":scope > summary").click();
+    await expect(card.locator(".source-details")).toBeVisible();
     await expect(card.locator(".source-details")).toContainText(copy.sourceUndated);
     await expect(card.locator("time")).toHaveCount(0);
     await expectReadableWidth(page, width, ".resource-card, .resource-card h3, .source-details");

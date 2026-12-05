@@ -59,7 +59,7 @@ test("footer offers keyboard-accessible links with 44px targets and an accessibl
   await page.keyboard.press("Enter");
   await expect(page.locator("main").first()).toBeFocused();
   await nav.getByRole("link", { name: "Search", exact: true }).click();
-  await expect(page).toHaveURL(/\/search\/$/);
+  await expect(page).toHaveURL(/\/search\/\?lang=en$/);
   await expect(page.getByRole("heading", { name: "Search the entire site" })).toBeVisible();
 });
 
@@ -75,6 +75,40 @@ test("Back to the top on an active character journey does not restart the story"
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(2);
   await expect(page.locator("#decision-title")).toHaveText(title);
   await expect(page.locator("main")).toBeFocused();
+});
+
+test("active-journey footer links restore and focus home sections while preserving the saved answer and language", async ({ page }) => {
+  await page.goto("./?lang=fr&from=footer-review");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await page.locator("#start-kwame").click();
+  await page.locator('[id="0-verify"]').click();
+  await page.locator(".decision-actions .primary-button").click();
+  await expect(page.locator(".feedback-card.correct")).toBeVisible();
+
+  for (const destination of [
+    { index: 1, hash: "#route-finder", heading: "#route-finder-title" },
+    { index: 3, hash: "#official-guidance", heading: "#official-guidance-title" },
+    { index: 0, hash: "#top", heading: "#home-title" },
+  ]) await test.step(destination.hash, async () => {
+    const savedBefore = await page.evaluate(() => JSON.parse(localStorage.getItem("mnli-journey-progress")!).journeys.kwame);
+    const link = page.locator(".journey-footer .footer-nav-link").nth(destination.index);
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".journey-shell")).toHaveCount(0);
+    await expect(page.locator(destination.heading)).toBeFocused();
+    await expect(page.locator(destination.hash)).toBeVisible();
+    const location = new URL(page.url());
+    expect(location.hash).toBe(destination.hash);
+    expect(location.searchParams.get("lang")).toBe("fr");
+    expect(location.searchParams.get("from")).toBe("footer-review");
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("mnli-journey-progress")!).journeys.kwame)).toEqual(savedBefore);
+
+    await page.locator("#start-kwame").click();
+    await expect(page.locator("#decision-title")).toBeFocused();
+    await expect(page.locator('[id="0-verify"]')).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".feedback-card.correct")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  });
 });
 
 test("Arabic RTL footer is responsive and back-to-top uses the chosen language", async ({ page }) => {

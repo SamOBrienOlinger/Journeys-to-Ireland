@@ -1,0 +1,10 @@
+.source-summary { min-width: 0; margin-block-start: auto; text-align: start; }
+.source-summary .source-summary-publisher { margin-block: 0 .25rem; font-size: .875rem; line-height: 1.5; color: var(--muted-ink); overflow-wrap: anywhere; }
+.source-summary-publisher bdi { font-weight: 700; }
+.source-review-details { min-width: 0; color: var(--muted-ink); font-size: .875rem; line-height: 1.5; }
+.source-review-details > summary { min-height: 44px; padding-block: .6rem; cursor: pointer; overflow-wrap: anywhere; }
+.source-review-details > summary::marker { color: var(--teal-dark); }
+.source-review-details > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.source-review-details .source-details { margin-block: .25rem .6rem; font-size: .875rem; }
+.source-review-details .source-review-meaning { margin: 0 0 .5rem; font-size: .875rem; line-height: 1.55; }
+.source-review-details[open] { margin-block-end: .5rem; }

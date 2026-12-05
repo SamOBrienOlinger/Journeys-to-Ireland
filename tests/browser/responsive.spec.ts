@@ -26,8 +26,8 @@ const viewports = [
 const publicPages = [
   {
     name: "home", path: "./", ready: "#home-title",
-    content: ".home-nav, .nav-links, .brand-button, #home-title, .hero-copy, .hero-actions, .route-filter, .route-filter-grid, .character-gallery, .character-card, .character-card h3, .start-bar, .hub-topic-grid, .guidance-section, .site-footer",
-    controls: ".mobile-menu-button, .route-filter, .character-view-tools button, .card-action, .start-bar .primary-button",
+    content: ".home-nav, .nav-links, .brand-button, #home-title, .hero-copy, .hero-actions, .route-filter, .route-filter-grid, .character-gallery, .character-card, .character-card h3, .hub-topic-grid, .guidance-section, .site-footer",
+    controls: ".mobile-menu-button, .route-filter, .character-view-tools button, .card-action",
   },
   {
     name: "about", path: "./about/", ready: ".about-hero h1",
@@ -46,10 +46,10 @@ const publicPages = [
   },
 ] as const;
 
-const decisionContent = ".journey-topbar, .journey-tools, .story-character, .story-context, .story-person-heading, .chapter-navigation, .chapter-banner, .decision-panel, #decision-title, .scene, .learning-tools, .reading-audio, .reading-audio__controls, .reading-audio__settings, .learning-mode, .story-guidance, .story-source, .law-card, .choice-card, .choice-text, .feedback-card, .journey-insight, .choice-comparison, .choice-comparison-grid article, .reading-glossary, .reading-glossary__term, .reading-glossary__definition, .decision-actions, .story-save-status";
-const decisionControls = ".journey-tools button, .chapter-trail button, .reading-audio__button, .reading-audio__options > summary, .learning-mode button, .story-guidance > summary, .story-source > summary, .choice-card, .choice-comparison > summary, .choice-comparison select, .reading-glossary > summary, .reading-glossary__term > summary, .decision-actions button";
-const completionContent = ".completion-card, .completion-actions, .journal-entry, .journal-entry-header, .journal-topic-strip, .journal-decisions, .journal-note, .journal-note-actions, .journal-entry-actions, .journey-comparison, .comparison-picker, .comparison-person, .comparison-reveal-actions, .comparison-explanation, .comparison-explanation-grid, .decision-recap, .recap-answer-actions, .learning-resource-card, .source-details";
-const completionControls = ".completion-actions button, .journal-decisions > summary, .journal-note-actions button, .journal-entry-actions button, .comparison-picker select, .comparison-person button, .comparison-reveal-actions button, .decision-recap > summary, .recap-answer-actions button";
+const decisionContent = ".journey-reading-options, .journey-topbar, .journey-tools, .story-character, .story-context, .story-person-heading, .chapter-navigation, .chapter-banner, .decision-panel, #decision-title, .scene, .learning-tools, .reading-audio, .reading-audio__controls, .reading-audio__settings, .learning-mode, .story-guidance, .story-source, .law-card, .choice-card, .choice-text, .feedback-card, .journey-insight, .choice-comparison, .choice-comparison-grid article, .reading-glossary, .reading-glossary__term, .reading-glossary__definition, .decision-actions, .story-save-status";
+const decisionControls = ".journey-reading-options > summary, .journey-tools button, .chapter-trail button, .reading-audio__button, .reading-audio__options > summary, .learning-mode button, .story-guidance > summary, .story-source > summary, .choice-card, .choice-comparison > summary, .choice-comparison select, .reading-glossary > summary, .reading-glossary__term > summary, .decision-actions button";
+const completionContent = ".recap-takeaways, .recap-revisit, .completion-disclosure, .completion-card, .completion-actions, .journal-entry, .journal-entry-header, .journal-topic-strip, .journal-decisions, .journal-note, .journal-note-actions, .journal-entry-actions, .journey-comparison, .comparison-picker, .comparison-person, .comparison-reveal-actions, .comparison-explanation, .comparison-explanation-grid, .decision-recap, .recap-answer-actions, .learning-resource-card, .source-details";
+const completionControls = ".completion-disclosure > summary, .recap-revisit button, .completion-actions button, .journal-decisions > summary, .journal-note-actions button, .journal-entry-actions button, .comparison-picker select, .comparison-person button, .comparison-reveal-actions button, .decision-recap > summary, .recap-answer-actions button";
 
 async function settleLayout(page: Page) {
   // Browser drivers may acknowledge setViewportSize before Safari has painted
@@ -177,17 +177,17 @@ async function seedJourney(page: Page, { complete = false, language = "en" } = {
   // ended on the home page; a hash-only change would skip the storage fixture.
   await page.goto(`./?responsive-fixture=${complete ? "complete" : "decision"}-${language}#character-kwame`);
   await expect(page.locator("html")).toHaveAttribute("lang", language);
-  await page.locator(".start-bar .primary-button").click();
+  await page.locator("#start-kwame").click();
   await expect(page.locator("#decision-title")).toBeFocused();
   if (complete) {
     await page.locator(".decision-actions .primary-button").click();
     await expect(page.locator("#completion-title")).toBeVisible();
-    await expect(page.locator(".journal-entry")).toBeVisible();
+    await expect(page.locator(".recap-reflection > summary")).toBeVisible();
   }
 }
 
 async function openDecisionTools(page: Page) {
-  for (const selector of [".story-context", ".reading-audio__options", ".story-guidance", ".story-source", ".choice-comparison", ".reading-glossary"]) {
+  for (const selector of [".story-context", ".journey-reading-options", ".reading-audio__options", ".story-guidance", ".story-source", ".choice-comparison", ".reading-glossary"]) {
     const details = page.locator(selector);
     if (await details.isVisible() && !(await details.evaluate((element) => (element as HTMLDetailsElement).open))) {
       await details.locator(":scope > summary").click();
@@ -203,7 +203,8 @@ async function openDecisionTools(page: Page) {
 }
 
 async function openCompletionDetails(page: Page) {
-  await page.locator(".journal-decisions > summary").click();
+  await page.locator(".recap-reflection > summary").click();
+  await page.locator(".comparison-disclosure > summary").click();
   await page.locator(".comparison-reveal-actions button").click();
   for (const summary of await page.locator(".decision-recap > summary").all()) {
     if (!(await summary.evaluate((element) => (element.parentElement as HTMLDetailsElement).open))) await summary.click();
@@ -364,7 +365,7 @@ test("a short landscape menu scrolls to its language control and closes safely o
   await expect(page.locator(".home-nav .brand-button")).toBeFocused();
 });
 
-test("carousel browsing survives orientation, direction, and grid changes without changing the selected person", async ({ page }) => {
+test("carousel browsing survives orientation, direction, and grid changes without starting a journey", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./#character-kwame");
   await page.getByRole("button", { name: "Next characters", exact: true }).click();
@@ -374,13 +375,13 @@ test("carousel browsing survives orientation, direction, and grid changes withou
       const card = element.querySelector("#character-mateo")!.getBoundingClientRect();
       return card.left >= viewport.left - 2 && card.right <= viewport.right + 2;
     })).toBe(true);
-    await expect(page.locator("#kwame")).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".journey-shell")).toHaveCount(0);
   };
   await expectMateoVisible();
   for (const viewport of [{ width: 820, height: 1180 }, { width: 390, height: 844 }, { width: 667, height: 320 }]) {
     await page.setViewportSize(viewport);
     await expectMateoVisible();
-    await expectReadableLayout(page, ".character-carousel-viewport, .character-carousel-controls, .start-bar", "carousel orientation");
+    await expectReadableLayout(page, ".character-carousel-viewport, .character-carousel-controls", "carousel orientation");
   }
   await page.getByRole("button", { name: "View all people", exact: true }).click();
   await expect(page.locator(".character-gallery")).toBeVisible();
@@ -416,7 +417,7 @@ test.describe("touch interaction", () => {
     await menu.tap();
     await expect(page.locator(".mobile-navigation-panel")).not.toBeVisible();
     await page.getByRole("button", { name: "Next characters", exact: true }).tap();
-    await expect(page.locator("#kwame")).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".journey-shell")).toHaveCount(0);
     await page.getByRole("link", { name: "Walk with Mateo", exact: true }).tap();
     const character = characters.find((person) => person.id === "mateo")!;
     const steps = stepsByRoute[character.route];

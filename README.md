@@ -73,11 +73,13 @@ The same seven navigation links now appear in the mobile menu and every page foo
 | **[Fact or Fiction](https://samobrienolinger.github.io/My-New-Life-in-Ireland/fact-or-fiction/)** | Reveal answers to ten commonly repeated claims; search by topic and check the original Irish sources. |
 | **[Search the site](https://samobrienolinger.github.io/My-New-Life-in-Ireland/search/)** | Find a character, decision-stage explanation, myth-buster, Information Hub resource or learning topic with keywords. |
 
-### Site-wide keyword search
+### Search and direct explanations
 
-The [Search page](https://samobrienolinger.github.io/My-New-Life-in-Ireland/search/) uses a compact, browser-local index generated from the site's actual characters, stage content, decision feedback, Fact or Fiction summaries, practical resource catalogue and About/learning sections. It supports multi-word terms, Unicode scripts, case and accent differences, result excerpts, highlighted matches, filters for the four sections and shareable `?q=` URLs. The homepage also offers a search field and every page links to Search in desktop and mobile navigation, including during a journey.
+The [Search page](https://samobrienolinger.github.io/My-New-Life-in-Ireland/search/) uses a compact, browser-local index generated from the site's actual characters, stage content, decision feedback, Fact or Fiction summaries, practical resource catalogue and About/learning sections. It supports multi-word terms, Unicode scripts, case and accent differences, result excerpts, highlighted matches and section filters. Common English question words and useful aliases allow searches such as **“How do I get a PPS number?”**, **“PPSN”** and **“work permit”**. Matching title terms rank ahead of incidental mentions in story content. The same matching helpers support the hub and fact-check filters. No claim is made that every natural-language question is understood.
 
-Results link to the relevant site content. Decision-stage matches open their character, with a clear note that the five stages must be completed in order; Fact or Fiction links expand the relevant evidence card, and Information Hub links open a filtered resource listing. The index does not send queries to any third-party service or read personal progress, answers or reflections. Results are from the site's own published content, not a general web search. Search interface copy is available in all fifteen site languages. Add `tests/browser/site-search.spec.ts` to browser regression coverage.
+Decision-stage matches open a **read-only explanation** at `explanations/?character=elena&stage=3&lang=en`. This view includes fictional context, the stage's guidance, choices, explanations and sources, with an action to explore the full journey. Reading it does not read or change saved answers, progress or journal notes; stages in the interactive journey remain sequential. Fact or Fiction links expand the relevant evidence card, and Information Hub links open a filtered resource listing.
+
+Search query (`q`), section (`group`) and language (`lang`) are shareable and restored through browser history. The information hub similarly preserves `q`, `topic` and `lang`, and places results before optional orientation and learning guides. The homepage offers a search field; all pages include Search in navigation. The index does not send queries to a third-party service or read personal progress, answers or reflections. Results cover the site's own published content. Interface copy is available in all fifteen site languages. Regression coverage includes `site-search.spec.ts`, `explanations.spec.ts`, `resource-discovery.spec.ts` and `language-navigation.spec.ts`.
 
 ### Fact or Fiction: the evidence hub
 
@@ -89,12 +91,12 @@ Static GitHub Pages entry: `github-pages/fact-or-fiction/`; Next route: `app/fac
 
 **Plan → Prepare → Travel → Arrive → Build a life**
 
-1. **Choose a person.** Browse the carousel or select **View all people**, then use **Walk with [name]** to start or resume directly. Selecting a profile also exposes the existing start, continue and restart controls.
-2. **Read the situation.** Each chapter has an illustration and the character's circumstances. Choose **With guidance** to read the explanation first, or **Try first** to make a decision before opening it. The plain-language and detailed versions remain available.
+1. **Choose a person.** Browse the carousel or select **View all people**, then use the card's single **Walk with [name]** or **Continue with [name]** action. Filtering announces the matching count and moves focus to the results heading.
+2. **Read the situation.** Each chapter has a compact illustration and the character's circumstances. Essential guidance stays beside the decision. **Reading and learning options** contains audio, reading mode, **With guidance / Try first**, useful words and restart. Choose **Try first** to make a decision before opening the guidance.
 3. **Make and check a decision.** Select a response, then choose **Check decision** to reveal the feedback and stated consequences.
 4. **Learn why it matters.** Read the learning point, common misunderstanding, practical next step and supporting sources. **What if I chose differently?** compares another answer's explanation without changing your saved choice. **Useful words** provides a small glossary with source links.
 5. **Continue through the five stages.** Select **Continue** after checking each decision. At the last stage, select **Complete journey**.
-6. **Reflect and explore further.** The completed journey enters your local learning journal. Add a reflection, download a text summary, review the recap or revisit a decision. Guided comparisons pair Kwame with Elena and Mariam with Adama, using the existing story explanations and sources.
+6. **Reflect and explore further.** Completion leads with takeaways and a decision to revisit, followed by one decision history and relevant sources. Open **Reflection and download** to add a note or export a summary. Optional comparisons pair Kwame with Elena and Mariam with Adama. The completed journey remains available in the local journal.
 
 > [!TIP]
 > **You can learn by reconsidering.** The chapter navigation and recap let you revisit explored decisions without resetting the attempt. Check a changed answer before completing the journey again. On a phone, open **About [name]** to revisit the character's circumstances and chapters. The five stages stay in sequence; your choices change the feedback and stated consequences.
@@ -151,6 +153,8 @@ The **Information Hub contains 40 resources**, including 14 Citizens Information
 
 Choose a language using the site's language control. Scenario text, answers and learning explanations are available in **fifteen languages**.
 
+The current language appears in `?lang=` and is retained in internal page links. An explicit link language takes precedence over the device preference, so a helper can share the intended version. Language changes preserve the current query, topic, anchor and saved answers; browser Back/Forward restores the language. The selector still works when preference storage is unavailable.
+
 | Support | Available options |
 | --- | --- |
 | **Language** | English · Gaeilge · Arabic · Mandarin Chinese · French · Portuguese · Spanish · Dutch · Farsi/Persian · isiXhosa · Lingala · Yorùbá · Kiswahili · Türkçe · پښتو |
@@ -163,6 +167,8 @@ Arabic, Farsi and Pashto use right-to-left layouts. Changing language keeps your
 Lingala (`ln`), Yoruba (`yo`), Swahili (`sw`), Turkish (`tr`) and Pashto (`ps`) have interface packs in `app/language-packs/`, with separate journey and learning catalogs loaded when selected. Coverage includes navigation, all 40 decision stages, answer feedback, the journal, reading tools, the information hub, Fact or Fiction, Search and About. The new translations were prepared with AI assistance and have not been independently reviewed by fluent speakers. Automated checks verify completeness, placeholders and behaviour; they do not certify linguistic or legal accuracy. No visitor text is sent to a translation service.
 
 The interface includes keyboard controls, visible focus, stage-heading focus and feedback announcements. Motion effects respect reduced-motion preferences. Automated checks do not replace fluent-speaker review or manual accessibility testing, and do not certify the experience for every person or device.
+
+Each public page has a **Skip to content** link. Its footer also includes **About translations**, with review limitations, documentation and a correction route. New interface translations in this refinement were AI-assisted and await independent fluent-speaker review; no source consultation dates have been advanced as part of the interface work.
 
 ## Save and return
 

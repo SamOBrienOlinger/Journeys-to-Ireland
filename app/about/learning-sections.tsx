@@ -5,6 +5,7 @@ import {
   Search, UserRound,
 } from "lucide-react";
 import type { Language } from "../i18n";
+import { languageHref } from "../url-state";
 import { englishLearningCopy, pedagogyReferences } from "./learning-content";
 import { learningLocalesA } from "./learning-locales-a";
 import { learningLocalesB } from "./learning-locales-b";
@@ -89,8 +90,8 @@ export function AboutLearningSections({ language }: { language: Language }) {
           <div className="learning-explore">
             <h3>{copy.exploreTitle}</h3>
             <div className="learning-explore-branches">
-              <a href="../#choose-character"><GitCompareArrows size={22} aria-hidden="true" /><span>{copy.compare}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
-              <a href="../resources/"><Search size={22} aria-hidden="true" /><span>{copy.investigate}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
+              <a href={languageHref("../#choose-character", language)}><GitCompareArrows size={22} aria-hidden="true" /><span>{copy.compare}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
+              <a href={languageHref("../resources/", language)}><Search size={22} aria-hidden="true" /><span>{copy.investigate}</span><ArrowRight className="learning-link-arrow" size={18} aria-hidden="true" /></a>
             </div>
           </div>
           <figcaption>{copy.flowNote}</figcaption>

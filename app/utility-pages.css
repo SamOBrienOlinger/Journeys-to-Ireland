@@ -1,0 +1,97 @@
+/* Shared task-page rhythm: recognisable identity with useful content close by. */
+.resources-page .resources-hero.utility-header,
+.about-page .about-hero.utility-header {
+  padding: clamp(24px, 4vw, 42px) max(24px, calc((100vw - 1120px) / 2));
+}
+.facts-page .facts-hero .utility-header-inner,
+.site-search-page .search-hero .utility-header-inner,
+.explanation-page .utility-header-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 22px 30px 32px;
+}
+main .utility-header :is(h1) {
+  max-width: 850px;
+  margin-block: 10px 14px;
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+main .utility-header :is(.facts-hero-intro) { max-width: 850px; padding-top: 12px; }
+main .utility-header :is(.facts-hero-description, .search-intro),
+.resources-page .resources-hero.utility-header > p:not(.eyebrow),
+.about-page .about-hero.utility-header p:last-child {
+  max-width: 760px;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-block: 0 8px;
+}
+main .utility-header :is(.search-back, .facts-back, .about-back-link, .back-link) {
+  margin-bottom: 10px;
+  min-height: 44px;
+  font-size: .9rem;
+}
+.site-search-page .search-hero.utility-header .site-search-form { margin-top: 22px; }
+.site-search-page .search-body { padding-top: 30px; }
+.facts-page .facts-content { padding-top: 30px; padding-bottom: 48px; }
+.about-page .about-content { padding-top: 36px; }
+
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  inset-block-start: 12px;
+  inset-inline-start: 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border: 2px solid var(--maroon-dark);
+  border-radius: 10px;
+  background: white;
+  color: var(--maroon-dark);
+  font-weight: 750;
+  transform: translateY(calc(-100% - 24px));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.skip-link:focus { transform: none; outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+:is(#home-title, #decision-title, #completion-title, #resources-title, #facts-title, #search-title, #about-title, #explanation-title) { scroll-margin-block-start: 24px; }
+
+.translation-review {
+  width: min(100%, 860px);
+  margin: 20px auto 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-align: start;
+}
+.translation-review > summary {
+  min-height: 44px;
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--maroon-dark);
+  font-size: .9rem;
+  font-weight: 750;
+}
+.translation-review > summary:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+.translation-review-content { padding: 0 16px 16px; }
+.translation-review-content p { margin: 0 0 10px; font-size: .9rem; line-height: 1.65; }
+.translation-review-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.translation-review-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--maroon-dark); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .resources-page .resources-hero.utility-header,
+  .about-page .about-hero.utility-header { padding: 20px 20px 26px; }
+  .facts-page .facts-hero .utility-header-inner,
+  .site-search-page .search-hero .utility-header-inner,
+  .explanation-page .utility-header-inner { padding: 16px 20px 26px; }
+  main .utility-header h1 { font-size: clamp(1.9rem, 7.5vw, 2.6rem); line-height: 1.14; }
+  .site-search-page .search-body, .facts-page .facts-content { padding-top: 24px; }
+  .about-page .about-content { padding-top: 24px; }
+  .translation-review-content p, .translation-review-links a { font-size: .95rem; }
+  .resources-page .source-details, .site-search-page .source-details { font-size: .875rem; }
+  main :is(input[type="search"], input[type="text"], textarea, select) { font-size: 1rem; }
+}

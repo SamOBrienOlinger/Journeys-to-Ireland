@@ -64,7 +64,7 @@ for (const language of languages) {
 
     await page.goto("./#character-kwame");
     await expect(page.locator("html")).toHaveAttribute("lang", language);
-    await page.getByRole("button", { name: ui[language].begin, exact: true }).click();
+    await page.locator("#start-kwame").click();
     const translatedTitle = await page.locator("#decision-title").innerText();
     expect(translatedTitle).toBe(expectedTitle);
     expect(translatedTitle).not.toBe(stepsByRoute.critical[0].title);

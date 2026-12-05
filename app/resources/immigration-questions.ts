@@ -1,3 +1,5 @@
+import { matchesSearchQuery } from "../search/query-matching.ts";
+
 /** Editorial learning guide, not a prevalence ranking or an eligibility assessment. */
 export const immigrationQuestionsReviewed = "2026-11-02";
 export const integrationResearchUrl = "https://www.esri.ie/publications/monitoring-report-on-integration-2024";
@@ -163,12 +165,11 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
 
 /** Use the hub's existing topic and query controls without altering its source-card count. */
 export function filterImmigrationQuestions(topic = "all", query = ""): readonly ImmigrationQuestion[] {
-  const terms = query.trim().toLocaleLowerCase("en").split(/\s+/).filter(Boolean);
   return immigrationQuestions.filter((question) => {
     if (topic !== "all" && !question.topics.some((value) => value === topic)) return false;
     const text = [question.title, question.keywords, question.explanation, question.forNewcomers,
       question.forOthers, question.nextStep, ...question.topics,
-      ...question.sources.map((source) => `${source.title} ${source.publisher}`)].join(" ").toLocaleLowerCase("en");
-    return terms.every((term) => text.includes(term));
+      ...question.sources.map((source) => `${source.title} ${source.publisher}`)];
+    return matchesSearchQuery(query, text);
   });
 }

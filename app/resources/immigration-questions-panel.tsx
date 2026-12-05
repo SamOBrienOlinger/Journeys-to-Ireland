@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect } from "react";
 import {
   filterImmigrationQuestions, immigrationQuestions,
   immigrationQuestionsReviewed, integrationResearchUrl,
@@ -8,11 +11,28 @@ type Props = { topic: string; query: string; language: string };
 
 export function ImmigrationQuestionsPanel({ topic, query, language }: Props) {
   const questions = filterImmigrationQuestions(topic, query);
+  useEffect(() => {
+    const revealLinkedQuestion = () => {
+      let anchor: string;
+      try { anchor = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      if (anchor !== "understanding-immigration" && !anchor.startsWith("question-")) return;
+      const target = document.getElementById(anchor);
+      const guide = document.getElementById("understanding-immigration");
+      if (!target || !(guide instanceof HTMLDetailsElement)) return;
+      guide.open = true;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    const frame = window.requestAnimationFrame(revealLinkedQuestion);
+    window.addEventListener("hashchange", revealLinkedQuestion);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("hashchange", revealLinkedQuestion); };
+  }, [topic, query]);
   return (
-    <section className="immigration-questions" id="understanding-immigration" lang="en" dir="ltr" aria-labelledby="immigration-questions-title">
+    <details className="immigration-questions" id="understanding-immigration" lang="en" dir="ltr">
+      <summary className="immigration-questions-summary"><span>10 questions worth clarifying</span><small>Optional learning and discussion · English</small></summary>
+      <div className="immigration-questions-content">
       <header>
         <p className="eyebrow">Understanding immigration and inclusion</p>
-        <h2 id="immigration-questions-title">10 questions worth clarifying</h2>
         <p>A practical guide for people who have moved to Ireland, neighbours, employers, community groups and service providers. Open a question for an explanation, both perspectives and original sources.</p>
         <p className="immigration-questions-scope">These are selected learning themes, not a statistical ranking of the most common misunderstandings. This guide covers the Republic of Ireland, not Northern Ireland, and is not an eligibility assessment or legal advice.</p>
         <p className="immigration-questions-meta">Content reviewed: <time dateTime={immigrationQuestionsReviewed}>2 November 2026</time>. Rules can change; check the linked guidance for a real situation.</p>
@@ -38,8 +58,9 @@ export function ImmigrationQuestionsPanel({ topic, query, language }: Props) {
           </details>
         ))}
       </div>
-      {questions.length === 0 && <p>No learning questions match these filters. Try a broader search or choose “All information” above. Source-card results are shown separately below.</p>}
+      {questions.length === 0 && <p>No learning questions match these filters. Try a broader search or choose “All information” above. Source-card results are shown separately above.</p>}
       <p className="immigration-questions-research">Wider research context: <a href={integrationResearchUrl}>ESRI&apos;s Monitoring Report on Integration 2024</a>, published in March 2025, examines employment, education, social inclusion and active citizenship. It does not rank these ten questions.</p>
-    </section>
+      </div>
+    </details>
   );
 }

@@ -1,0 +1,90 @@
+/* Focus the first screen on choosing a story, then keep reading aids available
+   without placing every setting before the decision. */
+.character-view-tools { justify-content: space-between; align-items: center; gap: 16px; }
+#character-result-count { margin: 0; color: var(--muted-ink); font-size: .9rem; line-height: 1.5; }
+#character-result-count span { color: var(--maroon-dark); }
+.character-section .character-card { cursor: default; }
+.character-section .character-card:focus-within { border-color: var(--maroon); box-shadow: 0 0 0 2px #7f29431a; }
+.character-section .card-action { margin-block-start: auto; }
+.character-section .card-action[aria-disabled="true"] { opacity: .6; }
+.character-saved-stage { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; color: var(--muted-ink); font-size: .8rem; }
+.character-saved-stage svg { flex: 0 0 auto; }
+.story-journey .chapter-banner { margin: 14px 0 18px; }
+.story-journey .chapter-banner img { height: 100px; }
+.story-journey .chapter-banner figcaption { inset-block-end: 8px; padding-block: 5px; }
+.journey-reading-options { margin-block: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: #fcfaf7; }
+.journey-reading-options > summary,
+.completion-disclosure > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 15px; color: var(--maroon-dark); cursor: pointer; list-style: none; text-align: start; font-size: .85rem; font-weight: 700; }
+.journey-reading-options > summary::-webkit-details-marker,
+.completion-disclosure > summary::-webkit-details-marker { display: none; }
+.journey-reading-options > summary > span,
+.completion-disclosure > summary > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.journey-reading-options > summary > small { color: var(--muted-ink); font-size: .74rem; font-weight: 500; }
+.journey-reading-options > summary svg,
+.completion-disclosure > summary svg { flex: 0 0 auto; }
+.journey-reading-options[open] > summary,
+.completion-disclosure[open] > summary { border-bottom: 1px solid var(--line); }
+.journey-reading-options[open] > summary > svg:last-child,
+.completion-disclosure[open] > summary > svg:last-child { transform: rotate(180deg); }
+.journey-reading-options-content { padding: 16px; }
+.story-journey .journey-reading-options .learning-tools { margin-block-end: 18px; }
+.journey-reading-options .learning-mode { margin-block-end: 16px; }
+.journey-reading-options .reading-glossary { margin-block: 12px; }
+.journey-reading-options .restart-button { min-height: 44px; margin-block-start: 4px; font-size: .8rem; }
+.journey-reading-options .reading-audio:not([data-audio-availability="available"]) { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.journey-reading-options .reading-audio:not([data-audio-availability="available"]) .reading-audio__status { flex: 1 1 12rem; margin: 0; }
+.journey-reading-options .reading-audio:not([data-audio-availability="available"]) .reading-audio__retry { margin: 0; }
+.story-journey .choice-comparison { margin-block-start: 20px; }
+.journey-recap .recap-takeaways { padding: 22px; background: #f7f3eb; border: 1px solid #e6dac8; border-radius: 16px; text-align: start; }
+.recap-takeaways h3 { margin: 0 0 16px; color: var(--maroon-dark); font-size: 1.2rem; }
+.recap-takeaways ul { display: grid; gap: 14px; padding-inline-start: 21px; margin: 0; }
+.recap-takeaways li::marker { color: var(--maroon); }
+.recap-takeaways strong { font-size: .78rem; color: var(--maroon-dark); }
+.recap-takeaways p { margin: 4px 0 0; font-size: .91rem; line-height: 1.65; }
+.recap-revisit { display: flex; align-items: center; gap: 20px; margin-block: 20px 28px; padding: 20px; border: 1px solid #d6bd91; border-radius: 14px; text-align: start; }
+.recap-revisit > div { flex: 1; min-width: 0; }
+.recap-revisit .mini-label { margin: 0 0 6px; }
+.recap-revisit h3 { margin: 0; font-size: 1.06rem; color: var(--maroon-dark); }
+.recap-revisit p:not(.mini-label) { margin: 8px 0 0; font-size: .85rem; line-height: 1.5; }
+.recap-revisit button { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; }
+.recap-revisit button svg { flex: 0 0 auto; }
+.completion-disclosure { margin-block: 20px; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #fcfaf7; text-align: start; }
+.completion-disclosure > summary { font-size: .95rem; padding: 15px 18px; }
+.completion-disclosure-content { padding: 20px; }
+.completion-disclosure-content > h3 { margin-block: 0 12px; }
+.completion-disclosure-content > p,
+.completion-disclosure-content > ul { font-size: .92rem; line-height: 1.7; }
+.completion-disclosure-content > .journal-entry { margin-block: 24px 0; }
+.comparison-disclosure > .journey-comparison { margin: 0; padding: 22px; border: 0; border-radius: 0 0 14px 14px; background: transparent; }
+.comparison-disclosure .comparison-heading .journal-kicker { display: none; }
+.story-journey .completion-actions { margin-block-start: 24px; }
+
+/* Space is recovered from repeated controls and artwork, not from small copy. */
+.story-journey .choice-card,
+.story-journey .scene,
+.story-journey .law-card p,
+.story-journey .recap-takeaways p,
+.story-journey .recap-revisit p:not(.mini-label),
+.story-journey .completion-disclosure-content > p,
+.story-journey .completion-disclosure-content > ul { font-size: 1rem; line-height: 1.65; }
+.story-journey .journey-reading-options > summary,
+.story-journey .law-card a { font-size: .9rem; }
+.story-journey .source-details,
+.story-journey .recap-takeaways strong,
+.story-journey .reading-audio__status,
+.story-journey .reading-audio__retry { font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .character-view-tools { align-items: flex-start; flex-wrap: wrap; }
+  #character-result-count { flex: 1 1 12rem; }
+  .story-journey .chapter-banner img { height: 76px; }
+  .story-journey .chapter-banner { margin-block: 12px 16px; }
+  .journey-reading-options > summary { gap: 8px; padding-inline: 12px; }
+  .journey-reading-options > summary > small { display: none; }
+  .journey-reading-options-content { padding: 12px; }
+  .journey-recap .recap-takeaways { padding: 17px; }
+  .recap-revisit { flex-direction: column; align-items: stretch; padding: 17px; gap: 14px; }
+  .recap-revisit button { align-self: flex-start; }
+  .completion-disclosure-content,
+  .comparison-disclosure > .journey-comparison { padding: 16px; }
+}

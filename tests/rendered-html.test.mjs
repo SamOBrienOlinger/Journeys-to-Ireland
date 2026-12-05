@@ -33,16 +33,16 @@ test("renders the public experience with ownership and About links", async () =>
   const html = await render("/");
 
   assert.match(html, /<title>Journeys to Ireland<\/title>/);
-  assert.match(html, /href="about\/"/);
-  assert.match(html, /href="resources\/"/);
-  assert.match(html, /href="fact-or-fiction\/"/);
-  assert.match(html, /href="search\/"/);
-  assert.match(html, /href="resources\/\?topic=work#resource-browser"/);
-  assert.match(html, /href="resources\/\?topic=protection#resource-browser"/);
-  assert.match(html, /href="resources\/\?topic=study#resource-browser"/);
-  assert.match(html, /href="resources\/\?topic=family#resource-browser"/);
-  assert.match(html, /href="resources\/\?topic=arrival#resource-browser"/);
-  assert.match(html, /href="resources\/\?topic=rights#resource-browser"/);
+  assert.match(html, /href="about\/\?lang=en"/);
+  assert.match(html, /href="resources\/\?lang=en"/);
+  assert.match(html, /href="fact-or-fiction\/\?lang=en"/);
+  assert.match(html, /href="search\/\?lang=en"/);
+  assert.match(html, /href="resources\/\?topic=work(?:&amp;|&)lang=en#resource-browser"/);
+  assert.match(html, /href="resources\/\?topic=protection(?:&amp;|&)lang=en#resource-browser"/);
+  assert.match(html, /href="resources\/\?topic=study(?:&amp;|&)lang=en#resource-browser"/);
+  assert.match(html, /href="resources\/\?topic=family(?:&amp;|&)lang=en#resource-browser"/);
+  assert.match(html, /href="resources\/\?topic=arrival(?:&amp;|&)lang=en#resource-browser"/);
+  assert.match(html, /href="resources\/\?topic=rights(?:&amp;|&)lang=en#resource-browser"/);
   assert.equal((html.match(/href="#choose-character"/g) || []).length, 0);
   assert.match(html, /Walk with/);
   assert.match(html, /Postgraduate student/);
@@ -71,9 +71,9 @@ test("all four lower homepage sections include readable content and links before
   const html = await render("/");
   const sections = [
     ["learning-journal", /<section\b[^>]*id="learning-journal"[^>]*>([\s\S]*?)<\/section>/, /Return to the decisions, ideas and questions you explored\./],
-    ["facts", /<section\b[^>]*class="fact-home-teaser"[^>]*>([\s\S]*?)<\/section>/, /href="fact-or-fiction\/"/],
-    ["hub", /<section\b[^>]*id="information-hub-topics"[^>]*>([\s\S]*?)<\/section>/, /href="resources\/"/],
-    ["guidance", /<section\b[^>]*id="official-guidance"[^>]*>([\s\S]*?)<\/section>/, /href="about\/#source-method"/],
+    ["facts", /<section\b[^>]*class="fact-home-teaser"[^>]*>([\s\S]*?)<\/section>/, /href="fact-or-fiction\/\?lang=en"/],
+    ["hub", /<section\b[^>]*id="information-hub-topics"[^>]*>([\s\S]*?)<\/section>/, /href="resources\/\?lang=en"/],
+    ["guidance", /<section\b[^>]*id="official-guidance"[^>]*>([\s\S]*?)<\/section>/, /href="about\/\?lang=en#source-method"/],
   ];
   for (const [name, pattern, content] of sections) {
     const section = html.match(pattern)?.[0];

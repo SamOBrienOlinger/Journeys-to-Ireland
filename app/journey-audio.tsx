@@ -170,12 +170,12 @@ function AudioPlayer({ language, title, scene, guidance, question, choices, feed
   const StatusIcon = playback === "speaking" ? Pause : playback === "paused" ? Play : Volume2;
   const status = availability === "available" ? copy[playback] : copy[availability];
 
-  return <div className="reading-audio" role="group" aria-label={copy.listen} data-audio-state={playback}>
+  return <div className="reading-audio" role="group" aria-label={copy.listen} data-audio-state={playback} data-audio-availability={availability}>
     <div className="reading-audio__controls">
       <button className="reading-audio__button" type="button" onClick={play} disabled={availability !== "available" || playback === "starting"}>
         <StatusIcon size={17} aria-hidden="true" /><span>{actionLabel}</span>
       </button>
-      <button className="reading-audio__button reading-audio__stop" type="button" onClick={stop} disabled={!active}>
+      {availability === "available" || active ? <><button className="reading-audio__button reading-audio__stop" type="button" onClick={stop} disabled={!active}>
         <Square size={14} aria-hidden="true" /><span>{copy.stop}</span>
       </button>
       <details className="reading-audio__options">
@@ -190,6 +190,7 @@ function AudioPlayer({ language, title, scene, guidance, question, choices, feed
           <label className="reading-audio__check"><input type="checkbox" checked={includeFeedback} onChange={(event) => { stop(); setIncludeFeedback(event.target.checked); }} /><span>{copy.includeFeedback}</span></label>
         </div>
       </details>
+      </> : null}
     </div>
     <p className={`reading-audio__status${availability === "available" && playback === "ready" ? " sr-only" : ""}`} role="status" aria-live="polite" aria-atomic="true">{status}</p>
     {availability === "unavailable" ? <button className="reading-audio__retry" type="button" onClick={retryVoices}><RotateCcw size={14} aria-hidden="true" />{copy.retry}</button> : null}

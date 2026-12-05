@@ -4,7 +4,7 @@ import { stepsByRoute } from "../../app/journey-data";
 
 async function completeKwame(page: Page) {
   await page.goto("./#character-kwame");
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+  await page.locator("#start-kwame").click();
   for (const [index, step] of stepsByRoute.critical.entries()) {
     await expect(page.locator("#decision-title")).toHaveText(step.title);
     const answer = step.choices.find((choice) => choice.correct)!;
@@ -13,6 +13,8 @@ async function completeKwame(page: Page) {
     await page.locator(".decision-actions .primary-button").click();
   }
   await expect(page.locator("#completion-title")).toBeVisible();
+  await expect(page.locator(".journal-entry")).toBeHidden();
+  await page.locator(".recap-reflection > summary").click();
   await expect(page.locator(".journal-entry")).toBeVisible();
 }
 
@@ -59,6 +61,7 @@ test("completed decisions and a saved reflection survive reload; export includes
 
 test("removing a journal requires a clear action and preserves another unfinished journey", async ({ page }) => {
   await completeKwame(page);
+  await page.locator(".comparison-disclosure > summary").click();
   await page.locator(".journey-comparison").getByRole("button", { name: "Walk with Elena", exact: true }).click();
   await expect(page.locator("#decision-title")).toHaveText(stepsByRoute["eu-mobility"][0].title);
   const answer = stepsByRoute["eu-mobility"][0].choices.find((choice) => choice.correct)!;
@@ -90,6 +93,7 @@ test("removing a journal requires a clear action and preserves another unfinishe
 
 test("comparison reveals reviewed guidance for both pairs and starts the chosen partner", async ({ page }) => {
   await completeKwame(page);
+  await page.locator(".comparison-disclosure > summary").click();
   const comparison = page.locator(".journey-comparison");
   await expect(comparison.getByRole("heading", { name: "Kwame Mensah", exact: true })).toBeVisible();
   await expect(comparison.getByRole("heading", { name: "Elena Petrova", exact: true })).toBeVisible();
@@ -122,6 +126,7 @@ test("a blocked journal write retains the current visit and reports that it was 
   });
   await completeKwame(page);
   const entry = page.locator(".journal-entry");
+  await expect(page.locator(".completion-card > .storage-notice")).toHaveText("Saving is unavailable. This journal is available only during this visit.");
   await expect(entry.locator(".journal-save-state")).toHaveText("Saving is unavailable. This journal is available only during this visit.");
   await entry.getByLabel("My reflection", { exact: true }).fill("A reflection kept for this visit.");
   await entry.getByRole("button", { name: "Save reflection", exact: true }).click();

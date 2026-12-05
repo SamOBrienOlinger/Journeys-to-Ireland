@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft, BookOpen, BriefcaseBusiness, ExternalLink, GraduationCap,
-  HeartHandshake, Home, MapPin, Search, ShieldCheck, Stethoscope,
+  ChevronDown, HeartHandshake, Home, MapPin, Search, ShieldCheck, Stethoscope, X,
 } from "lucide-react";
 import { LanguageControl, ui, useLanguage, type Language } from "../i18n";
 import {
@@ -22,8 +22,13 @@ import { practicalResources } from "../journey-learning";
 import { SourceDetails } from "../source-details";
 import { movingGuideDefinitions, movingGuideResources } from "../moving-guide";
 import { ImmigrationQuestionsPanel } from "./immigration-questions-panel";
+import { matchesSearchQuery } from "../search/query-matching";
+import { SkipLink } from "../site-accessibility";
+import { languageHref } from "../url-state";
+import { readResourceFilters, resourceFiltersUrl, type ResourceFilters, type ResourceTopic } from "./query-state";
+import "./resources.css";
 
-type Topic = "all" | "arrival" | "immigration" | "protection" | "work" | "study" | "daily-life" | "family" | "rights";
+type Topic = ResourceTopic;
 
 const topics: { id: Topic; label: string }[] = [
   { id: "all", label: "All information" }, { id: "arrival", label: "First days" },
@@ -101,10 +106,6 @@ const topicCopy: Record<Language, Record<Topic, string>> = {
   ...additionalTopicCopy,
 };
 
-function isTopic(value: string | null): value is Topic {
-  return topics.some((item) => item.id === value);
-}
-
 export const translatedTitles: Record<Exclude<Language,"en">, string[]> = {
   ga:["Cead inimirce a chlárú","Uimhir Phearsanta Seirbhíse Poiblí","Roghnaigh cuspóir inimirce","Stampaí ceada inimirce","Iarratas ar chosaint idirnáisiúnta","Iarratais tar éis 12 Meitheamh 2026","Cóiríocht agus tacaíochtaí glactha","Riachtanais leochaileachta agus chóiríochta","Tacaíocht neamhspleách dlí agus phraiticiúil","Cineálacha ceada fostaíochta","Cearta agus tú ag obair in Éirinn","Tacaíocht d’fhostaíocht imirceach agus dúshaothrú","Saoránaigh AE ag teacht chun oibre","Cearta cónaithe AE","Teacht chun staidéir in Éirinn","Oideachas in Éirinn","Seirbhísí cúraim sláinte","Teach a aimsiú agus a fháil ar cíos","Eolas poiblí neamhspleách","Cearta comhionannais an Lucht Siúil agus na Romach","Teacht le teaghlach","Comhairle speisialtóra d’imircigh agus dídeanaithe","Stádas neamhspleách tar éis foréigin teaghlaigh","Sábháilteacht agus tacaíocht i gcás foréigin teaghlaigh"],
   ar:["تسجيل إذن الهجرة","رقم الخدمة العامة الشخصية","اختر غرض الهجرة","أختام إذن الهجرة","التقدم للحماية الدولية","الطلبات المقدمة بعد 12 يونيو 2026","السكن ودعم الاستقبال","احتياجات الضعف والسكن","دعم قانوني وعملي مستقل","أنواع تصاريح العمل","الحقوق عند العمل في أيرلندا","دعم العمال المهاجرين والاستغلال","مواطنو الاتحاد الأوروبي القادمون للعمل","حقوق الإقامة الأوروبية","القدوم للدراسة في أيرلندا","التعليم في أيرلندا","خدمات الرعاية الصحية","العثور على منزل واستئجاره","معلومات عامة مستقلة","حقوق المساواة للرحّل والروما","القدوم للانضمام إلى الأسرة","مشورة متخصصة للمهاجرين واللاجئين","وضع مستقل بعد العنف الأسري","السلامة والدعم في حالات العنف الأسري"],
@@ -119,67 +120,96 @@ export default function ResourcesPage() {
   const topicLabels = useMemo(() => ({
     ...topicCopy[language], arrival: learning.movingGuide.arrivalTopic,
   }), [language, learning]);
-  const [topic, setTopic] = useState<Topic>("all");
-  const [query, setQuery] = useState("");
+  const [{ topic, query }, setFilters] = useState<ResourceFilters>({ topic: "all", query: "" });
+  const queryEditing = useRef(false);
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const params = new URLSearchParams(window.location.search);
-      const requestedTopic = params.get("topic");
-      const requestedQuery = params.get("q");
-      if (isTopic(requestedTopic)) setTopic(requestedTopic);
-      if (requestedQuery) setQuery(requestedQuery);
-    });
-    return () => window.cancelAnimationFrame(frame);
+    const restoreFilters = () => {
+      setFilters(readResourceFilters(window.location.search));
+      queryEditing.current = false;
+    };
+    const frame = window.requestAnimationFrame(restoreFilters);
+    window.addEventListener("popstate", restoreFilters);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", restoreFilters);
+    };
   }, []);
+  const updateFilters = (next: ResourceFilters, replace = false) => {
+    setFilters(next);
+    const href = resourceFiltersUrl(window.location.href, next);
+    const currentHref = window.location.pathname + window.location.search + window.location.hash;
+    if (href !== currentHref) window.history[replace ? "replaceState" : "pushState"](window.history.state, "", href);
+  };
+  const updateQuery = (value: string) => {
+    // Keep one history entry per editing session, rather than one per character.
+    updateFilters({ topic, query: value }, queryEditing.current);
+    queryEditing.current = true;
+  };
+  const clearFilters = () => {
+    queryEditing.current = false;
+    updateFilters({ topic: "all", query: "" });
+  };
   const filtered = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase(language);
     return resources.filter((item, index) => {
       const title = language === "en" ? item.title : translatedTitles[language][index];
       const description = resourceDescription(item.title, item.description, language);
-      const searchable = `${title} ${description} ${item.organisation} ${topicLabels[item.topic]}`.toLocaleLowerCase(language);
-      return (topic === "all" || item.topic === topic || (topic === "rights" && rightsAndAdviceTitles.has(item.title))) && (!term || searchable.includes(term));
+      const searchable = [title, description, item.title, item.description, item.organisation, topicLabels[item.topic]];
+      return (topic === "all" || item.topic === topic || (topic === "rights" && rightsAndAdviceTitles.has(item.title))) && matchesSearchQuery(query, searchable);
     });
   }, [topic, query, language, topicLabels]);
+  const englishLearning = learningCopy("en");
+  const englishExtraResources = [...practicalResources(englishLearning), ...movingGuideResources(englishLearning)];
   const extraResources = [...practicalResources(learning), ...movingGuideResources(learning)].filter((item) => {
-    const term = query.trim().toLocaleLowerCase(language);
-    const searchable = `${item.title} ${item.description} ${item.organisation} ${topicLabels[item.topic]}`.toLocaleLowerCase(language);
-    return (topic === "all" || topic === item.topic || (topic === "rights" && "rightsAndAdvice" in item && item.rightsAndAdvice)) && (!term || searchable.includes(term));
+    const english = englishExtraResources.find((entry) => entry.href === item.href);
+    const searchable = [item.title, item.description, item.organisation, topicLabels[item.topic], english?.title ?? "", english?.description ?? ""];
+    return (topic === "all" || topic === item.topic || (topic === "rights" && "rightsAndAdvice" in item && item.rightsAndAdvice)) && matchesSearchQuery(query, searchable);
   });
   const resultCount = filtered.length + extraResources.length;
 
   return <main className="resources-page" lang={language} dir={dir}>
+    <SkipLink language={language} targetId="resources-title" />
     <nav className="home-nav resources-nav" aria-label={`${t.siteName}: ${t.menu}`}>
-      <a className="brand-button" href="../" aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a>
-      <div className="nav-links"><a className="nav-link" href="../">{t.journeys}</a><a className="nav-link" href="./" aria-current="page">{t.hub}</a><a className="nav-link" href="../#official-guidance">{t.official}</a><a className="nav-link" href="../fact-or-fiction/">{factNavLabel(language)}</a><a className="nav-link site-search-link" href="../search/"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href="../about/">{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "../", "resources")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
+      <a className="brand-button" href={languageHref("../", language)} aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a>
+      <div className="nav-links"><a className="nav-link" href={languageHref("../", language)}>{t.journeys}</a><a className="nav-link" href={languageHref("./", language)} aria-current="page">{t.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", language)}>{t.official}</a><a className="nav-link" href={languageHref("../fact-or-fiction/", language)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", language)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", language)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "../", "resources")} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />
     </nav>
 
-    <header className="resources-hero">
-      <a className="back-link" href="../"><ArrowLeft size={16} aria-hidden="true" />{r.back}</a>
-      <p className="eyebrow">{r.eyebrow}</p><h1>{r.title}</h1><p>{r.intro}</p>
-      <div className="hub-caution"><ShieldCheck size={21} aria-hidden="true" /><span><strong>{r.cautionTitle}</strong> {r.caution}</span></div>
-      <p className="source-date-note">{learning.sourceDateMeaning} <a href="../about/#source-method">{learning.sourceMethodLink}</a></p>
+    <header className="resources-hero utility-header">
+      <a className="back-link" href={languageHref("../", language)}><ArrowLeft size={16} aria-hidden="true" />{r.back}</a>
+      <p className="eyebrow">{r.eyebrow}</p><h1 id="resources-title" tabIndex={-1}>{r.title}</h1><p>{r.intro}</p>
     </header>
 
     <section className="resource-browser" id="resource-browser" aria-labelledby="resource-browser-title">
-      <section className="moving-guide-intro" id="moving-to-ireland" aria-labelledby="moving-guide-title">
+      <div className="resource-controls">
+        <h2 className="sr-only" id="resource-browser-title">{r.trusted}</h2>
+        <label className="resource-search"><Search size={18} aria-hidden="true" /><span className="sr-only">{r.search}</span><input type="search" value={query} onChange={(event) => updateQuery(event.target.value)} onBlur={() => { queryEditing.current = false; }} placeholder={r.placeholder} /></label>
+      </div>
+      <div className="topic-tabs" role="group" aria-label={r.browse}>{topics.map((item) => <button type="button" aria-pressed={topic === item.id} className={topic === item.id ? "active" : ""} onClick={() => { queryEditing.current = false; updateFilters({ topic: item.id, query }); }} key={item.id}>{topicLabels[item.id]}</button>)}</div>
+      <div className="resource-result-heading">
+        <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
+        {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
+      </div>
+      {resultCount ? <div className="resource-grid">{filtered.map((item) => { const Icon = item.icon; const index=resources.findIndex((entry)=>entry.href===item.href); const title=language === "en" ? item.title : translatedTitles[language][index]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{title}</h3><p>{resourceDescription(item.title, item.description, language)}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}{extraResources.map((item) => { const Icon = topicIcons[item.topic]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{item.title}</h3><p>{item.description}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}</div>
+        : <div className="resource-empty"><Search size={28} aria-hidden="true" /><h3>{r.none}</h3><p>{r.retry}</p><button type="button" className="quiet-button" onClick={clearFilters}>{r.clear}</button></div>}
+      <details className="hub-source-method">
+        <summary><ShieldCheck size={18} aria-hidden="true" /><span>{r.cautionTitle}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+        <p>{r.caution}</p><p>{learning.sourceDateMeaning} <a href={languageHref("../about/#source-method", language)}>{learning.sourceMethodLink}</a></p>
+      </details>
+    </section>
+
+    <section className="hub-orientation" aria-labelledby="moving-guide-title">
+      <div className="moving-guide-intro" id="moving-to-ireland">
         <div><p className="eyebrow"><bdi>Citizens Information</bdi></p><h2 id="moving-guide-title">{learning.movingGuide.title}</h2><p>{learning.movingGuide.intro}</p></div>
         <div className="moving-guide-actions">
           <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
           <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
         </div>
-      </section>
-      <div className="resource-controls">
-        <div><p className="eyebrow">{r.browse}</p><h2 id="resource-browser-title">{r.trusted}</h2></div>
-        <label className="resource-search"><Search size={18} aria-hidden="true" /><span className="sr-only">{r.search}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={r.placeholder} /></label>
       </div>
-      <div className="topic-tabs" role="group" aria-label={r.browse}>{topics.map((item) => <button type="button" aria-pressed={topic === item.id} className={topic === item.id ? "active" : ""} onClick={() => setTopic(item.id)} key={item.id}>{topicLabels[item.id]}</button>)}</div>
+      <details className="first-week-checklist">
+        <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+        <div className="first-week-content"><p>{r.weekIntro}</p><ul>{r.questions.map((question)=><li key={question}>{question}</li>)}</ul></div>
+      </details>
       <ImmigrationQuestionsPanel topic={topic} query={query} language={language} />
-      <p className="result-count" aria-live="polite">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
-      {resultCount ? <div className="resource-grid">{filtered.map((item) => { const Icon = item.icon; const index=resources.findIndex((entry)=>entry.href===item.href); const title=language === "en" ? item.title : translatedTitles[language][index]; return <article className="resource-card" key={item.href}><div className="resource-icon"><Icon size={22} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span><h3>{title}</h3><p>{resourceDescription(item.title, item.description, language)}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}{extraResources.map((item) => { const Icon = topicIcons[item.topic]; return <article className="resource-card" key={item.href}><div className="resource-icon"><Icon size={22} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span><h3>{item.title}</h3><p>{item.description}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}</div>
-        : <div className="resource-empty"><Search size={28} aria-hidden="true" /><h3>{r.none}</h3><p>{r.retry}</p><button type="button" className="quiet-button" onClick={() => { setQuery(""); setTopic("all"); }}>{r.clear}</button></div>}
     </section>
-
-    <section className="first-week-checklist" aria-labelledby="first-week-title"><div><p className="eyebrow">{r.arrival}</p><h2 id="first-week-title">{r.week}</h2><p>{r.weekIntro}</p></div><ul>{r.questions.map((question)=><li key={question}>{question}</li>)}</ul></section>
 
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} rootPrefix="../" currentPage="resources" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;
