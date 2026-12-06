@@ -60,10 +60,11 @@ test("renders the About route with launch information", async () => {
   const html = await render("/about");
 
   assert.match(html, /<title>About \| Journeys to Ireland<\/title>/);
-  assert.match(html, /Creator, copyright and ownership/);
+  assert.doesNotMatch(html, /Creator, copyright and ownership/);
   assert.match(html, /twelve fictional characters/);
   assert.match(html, /intersectional barriers/);
-  assert.match(html, /does not make the project open source/);
+  assert.doesNotMatch(html, /does not make the project open source/);
+  assert.doesNotMatch(html, /Read the complete licence terms/);
   assert.match(html, /href="https:\/\/samobrienolinger\.github\.io\/SamOBrienOlinger\/"/);
 });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BookOpen, Copyright, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, ShieldCheck } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { additionalAboutCopy } from "../additional-page-copy";
 import { MobileNavigation } from "../mobile-navigation";
@@ -13,9 +13,6 @@ import { Search } from "lucide-react";
 import { AboutLearningNavigation, AboutLearningSections } from "./learning-sections";
 import { SkipLink } from "../site-accessibility";
 import { languageHref } from "../url-state";
-
-const repositoryUrl =
-  "https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland";
 
 export const aboutCopy = {
   en:{back:"Return to the experience",eyebrow:"About the project",title:"Understanding the choices behind a new life in Ireland.",intro:"Journeys to Ireland is an interactive educational project. It helps people explore work, study, family, international protection and EU free-movement pathways through the decisions faced by twelve fictional characters.",how:"How the experience works",how1:"Each character is a fictional composite created for learning. Each five-stage journey moves from planning and preparation to travel, arrival and building a life. Choices introduce employment permits, visas, study, family reunification, immigration registration, international protection, IPAS accommodation, workplace rights and independent support.",how2:"Three journeys focus especially on intersectional barriers. They show how disability, parenting, ethnicity, age, gender, sexual identity, language, financial control and immigration dependency can overlap. Identity does not determine an outcome; the choices show how Irish immigration, reception, equality, safety and support systems may need to be used together.",how3:"The characters do not represent real people or promise a particular legal outcome. Every real application depends on the person’s individual facts and the rules in force at the time.",limits:"Information and limitations",limits1:"The project links to official Irish sources so visitors can check current requirements before acting. Its content is general educational information, not legal advice, and it cannot decide eligibility, immigration status or the outcome of an application.",limits2:"Immigration rules, salary thresholds, occupation lists, procedures and personal circumstances can change. For a real case, use the official sources and seek suitably qualified advice where needed.",open:"Open the Ireland information hub",creator:"Creator, copyright and ownership",creator1:"Journeys to Ireland was created and is owned by Sam O’Brien-Olinger. Copyright © 2026 Sam O’Brien-Olinger. All rights reserved.",creator2:"The original source code, written content, fictional characters, narratives, decision pathways, educational materials, artwork, visual identity and interface designs are protected, except where third-party material is separately identified. Public access to the repository does not make the project open source or grant permission to reuse, reproduce, adapt, deploy or create derivative works from it.",licence:"Read the complete licence terms",transparency:"Source transparency",transparency1:"The public repository records the project’s code, documentation, ownership terms and deployment configuration. Third-party libraries and linked official publications remain subject to their own licences and terms.",repo:"View the repository",footer:"General educational information only. This project does not provide legal advice."},
@@ -68,16 +65,6 @@ export default function AboutPage() {
             <h2>{a.limits}</h2><p>{a.limits1}</p><p>{a.limits2}</p>
             <a className="about-action" href={languageHref("../resources/", navigationLanguage)}>
               {a.open} <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </article>
-
-        <article className="about-card">
-          <Copyright size={24} aria-hidden="true" />
-          <div>
-            <h2>{a.creator}</h2><p>{a.creator1}</p><p>{a.creator2}</p>
-            <a className="about-action" href={`${repositoryUrl}/blob/dev-1/LICENSE.md`} target="_blank" rel="noreferrer">
-              {a.licence} <ExternalLink size={16} aria-hidden="true" />
             </a>
           </div>
         </article>
