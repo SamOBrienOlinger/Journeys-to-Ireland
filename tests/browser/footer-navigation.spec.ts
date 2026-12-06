@@ -17,6 +17,23 @@ async function footerLinkData(page: Page, selector: string) {
   );
 }
 
+async function scrollBeforeFooter(page: Page) {
+  const footerButton = page.locator(".footer-back-to-top");
+  const position = await footerButton.evaluate((button) => {
+    const minimum = Math.max(480, window.innerHeight * 0.75);
+    const footerTop = button.getBoundingClientRect().top + window.scrollY;
+    const lastPositionBeforeFooter = footerTop - window.innerHeight - 24;
+    return { minimum, target: Math.min(minimum + 128, lastPositionBeforeFooter) };
+  });
+  // Compact layouts can already expose the footer at an absolute 900px scroll.
+  // Exercise the shortcut only where it is needed, and fail if this fixture
+  // has no room to cover that state rather than silently skipping the check.
+  expect(position.target, "The page has a scrolled position before the footer enters view").toBeGreaterThan(position.minimum);
+  await page.evaluate((top) => window.scrollTo(0, top), position.target);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(position.minimum);
+  await expect(footerButton).not.toBeInViewport();
+}
+
 test("footer navigation matches the mobile menu on every public page and Back to the top preserves the route", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const item of pages) await test.step(item.url, async () => {
@@ -59,7 +76,7 @@ test("footer offers keyboard-accessible links with 44px targets and an accessibl
   await page.keyboard.press("Enter");
   await expect(page.locator("main").first()).toBeFocused();
   await nav.getByRole("link", { name: "Search", exact: true }).click();
-  await expect(page).toHaveURL(/\/search\/$/);
+  await expect(page).toHaveURL(/\/search\/\?lang=en$/);
   await expect(page.getByRole("heading", { name: "Search the entire site" })).toBeVisible();
 });
 
@@ -75,6 +92,40 @@ test("Back to the top on an active character journey does not restart the story"
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(2);
   await expect(page.locator("#decision-title")).toHaveText(title);
   await expect(page.locator("main")).toBeFocused();
+});
+
+test("active-journey footer links restore and focus home sections while preserving the saved answer and language", async ({ page }) => {
+  await page.goto("./?lang=fr&from=footer-review");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await page.locator("#start-kwame").click();
+  await page.locator('[id="0-verify"]').click();
+  await page.locator(".decision-actions .primary-button").click();
+  await expect(page.locator(".feedback-card.correct")).toBeVisible();
+
+  for (const destination of [
+    { index: 1, hash: "#route-finder", heading: "#route-finder-title" },
+    { index: 3, hash: "#official-guidance", heading: "#official-guidance-title" },
+    { index: 0, hash: "#top", heading: "#home-title" },
+  ]) await test.step(destination.hash, async () => {
+    const savedBefore = await page.evaluate(() => JSON.parse(localStorage.getItem("mnli-journey-progress")!).journeys.kwame);
+    const link = page.locator(".journey-footer .footer-nav-link").nth(destination.index);
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".journey-shell")).toHaveCount(0);
+    await expect(page.locator(destination.heading)).toBeFocused();
+    await expect(page.locator(destination.hash)).toBeVisible();
+    const location = new URL(page.url());
+    expect(location.hash).toBe(destination.hash);
+    expect(location.searchParams.get("lang")).toBe("fr");
+    expect(location.searchParams.get("from")).toBe("footer-review");
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("mnli-journey-progress")!).journeys.kwame)).toEqual(savedBefore);
+
+    await page.locator("#start-kwame").click();
+    await expect(page.locator("#decision-title")).toBeFocused();
+    await expect(page.locator('[id="0-verify"]')).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".feedback-card.correct")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  });
 });
 
 test("Arabic RTL footer is responsive and back-to-top uses the chosen language", async ({ page }) => {
@@ -116,7 +167,7 @@ test("a visible floating Back to the top shortcut is available after scrolling, 
       await page.goto(location);
       const floating = page.locator(".floating-back-to-top");
       await expect(floating).toBeHidden();
-      await page.evaluate(() => window.scrollTo(0, 900));
+      await scrollBeforeFooter(page);
       await expect(floating).toBeVisible();
       await expect(floating).toHaveText("Back to the top");
       const size = await floating.boundingBox();
@@ -137,8 +188,12 @@ test("a visible floating Back to the top shortcut is available after scrolling, 
 test("the floating shortcut preserves an active journey and works with a keyboard", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("link", { name: "Walk with Kwame", exact: true }).first().click();
+  await page.locator('[id="0-verify"]').click();
+  await page.locator(".decision-actions .primary-button").click();
+  await expect(page.locator(".feedback-card.correct")).toBeVisible();
   const previous = await page.locator("#decision-title").innerText();
-  await page.evaluate(() => window.scrollTo(0, 900));
+  const saved = await page.evaluate(() => localStorage.getItem("mnli-journey-progress"));
+  await scrollBeforeFooter(page);
   const floating = page.locator(".floating-back-to-top");
   await expect(floating).toBeVisible();
   await floating.focus();
@@ -146,4 +201,10 @@ test("the floating shortcut preserves an active journey and works with a keyboar
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(2);
   await expect(page.locator("main")).toBeFocused();
   await expect(page.locator("#decision-title")).toHaveText(previous);
+  await expect(page.locator('[id="0-verify"]')).toHaveAttribute("aria-checked", "true");
+  await expect(page.locator(".feedback-card.correct")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("mnli-journey-progress"))).toBe(saved);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator(".footer-back-to-top")).toBeInViewport();
+  await expect(floating).toBeHidden();
 });

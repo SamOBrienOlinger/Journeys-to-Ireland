@@ -3,7 +3,7 @@ import test from "node:test";
 import { characters, stepsByRoute } from "../app/journey-data.ts";
 import {
   buildJourneyRecap, guidanceForRecap, insightKeysByRoute,
-  practicalResourceUrls, practicalResourcesForCharacter,
+  practicalResourceUrls, practicalResourcesForCharacter, takeawaysForRecap,
 } from "../app/journey-learning.ts";
 import { createChoiceOrder } from "../app/journey-progress.ts";
 import { loadJourneyLanguage } from "../app/journey-translations/index.ts";
@@ -11,6 +11,7 @@ import en from "../app/learning-copy/en.ts";
 import { learningCopy, loadLearningLanguage } from "../app/learning-copy/index.ts";
 import { sourceInfo, sourceVerificationLog } from "../app/source-info.ts";
 import { movingGuideForRoute, movingGuideResources } from "../app/moving-guide.ts";
+import { journeyRefinementsCopy } from "../app/journey-refinements-copy.ts";
 
 const languages = ["en", "ga", "ar", "zh", "fr", "pt", "es", "nl", "fa", "xh", "ln", "yo", "sw", "tr", "ps"];
 
@@ -71,6 +72,47 @@ test("next sources prioritise decisions to revisit and never repeat a URL", () =
   assert.equal(new Set(guidance.map(({ step }) => step.sourceUrl)).size, guidance.length);
   assert.deepEqual(decisions.map(({ index }) => index), [0, 1, 2, 3, 4], "Prioritising sources must not reorder the decision recap.");
   assert.deepEqual(guidanceForRecap([]), []);
+});
+
+test("takeaways cover distinct lessons for Elena, Leila and the protection journeys", () => {
+  for (const [route, reviewIndices, expectedIndices] of [
+    ["eu-mobility", [], [4, 2, 1]],
+    ["family-safety", [2], [2, 4, 3]],
+    ["protection", [0], [0, 4, 3]],
+    ["critical", [0, 1, 2, 3, 4], [0, 1, 2]],
+  ]) {
+    const steps = stepsByRoute[route];
+    const decisions = buildJourneyRecap(steps, answersFor(steps, reviewIndices), [0, 1, 2, 3, 4]);
+    const takeaways = takeawaysForRecap(route, decisions);
+    assert.deepEqual(takeaways.map(({ index }) => index), expectedIndices, route);
+    assert.equal(new Set(takeaways.map(({ index }) => insightKeysByRoute[route][index])).size, takeaways.length, route);
+    assert.deepEqual(decisions.map(({ index }) => index), [0, 1, 2, 3, 4], "Choosing takeaways must not reorder the complete history.");
+  }
+  assert.deepEqual(takeawaysForRecap("critical", []), []);
+});
+
+test("takeaways fill up to three distinct available lessons across every answer pattern", () => {
+  for (const [route, steps] of Object.entries(stepsByRoute)) {
+    const expectedCount = Math.min(3, new Set(insightKeysByRoute[route]).size);
+    for (let mask = 0; mask < 2 ** steps.length; mask += 1) {
+      const reviewIndices = steps.flatMap((_, index) => mask & (1 << index) ? [index] : []);
+      const decisions = buildJourneyRecap(steps, answersFor(steps, reviewIndices), [0, 1, 2, 3, 4]);
+      const takeaways = takeawaysForRecap(route, decisions);
+      assert.equal(takeaways.length, expectedCount, `${route}: ${mask}`);
+      assert.equal(new Set(takeaways.map(({ index }) => insightKeysByRoute[route][index])).size, expectedCount, `${route}: ${mask}`);
+      if (reviewIndices.length) assert.equal(takeaways[0].index, reviewIndices[0], "The first decision needing another look keeps priority.");
+    }
+  }
+});
+
+test("exercise counts include a localized explanation of their limits in every language", () => {
+  for (const language of languages) {
+    const copy = journeyRefinementsCopy(language);
+    assert.ok(copy.exerciseCount.includes("{count}") && copy.exerciseCount.includes("{total}"), language);
+    assert.ok(copy.exerciseCountNote.trim(), language);
+    if (language !== "en") assert.notEqual(copy.exerciseCountNote, journeyRefinementsCopy("en").exerciseCountNote, language);
+  }
+  assert.match(journeyRefinementsCopy("en").exerciseCountNote, /fictional exercise.*does not measure learning or readiness to immigrate/);
 });
 
 test("all 40 stages have a specific misunderstanding and a useful next action", () => {

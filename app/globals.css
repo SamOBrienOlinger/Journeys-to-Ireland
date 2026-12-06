@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
+@import "./utility-pages.css";
 
 :root {
   --ink: #2b2023;
@@ -1013,9 +1014,6 @@ label:has([role="radio"]:focus-visible),
 .law-card a { width: fit-content; min-height: 44px; margin-top: 9px; display: inline-flex; align-items: center; gap: 5px; color: var(--teal-dark); font-size: .78rem; font-weight: 800; text-underline-offset: 3px; }
 .consequence { margin-top: 12px; padding-top: 10px; border-top: 1px solid currentColor; font-size: .86rem; line-height: 1.55; }
 .consequence span { display: block; margin-bottom: 3px; font-size: .69rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
-.readiness-meter { max-width: 420px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.readiness-meter span { height: 9px; border-radius: 999px; background: var(--paper-deep); }
-.readiness-meter .filled { background: var(--teal-dark); }
 
 /* Learning support follows the same reading order in LTR and RTL layouts. */
 .source-details { margin: 13px 0 0; color: var(--muted-ink); font-size: .76rem; line-height: 1.55; text-align: start; }

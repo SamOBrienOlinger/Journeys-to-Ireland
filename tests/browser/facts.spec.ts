@@ -22,12 +22,19 @@ test("Fact or Fiction hub opens from the homepage and can be searched and filter
 test("evidence reveals by keyboard and offers original sources with dates", async ({ page }) => {
   await page.goto("./fact-or-fiction/");
   const card = page.locator("#check-benefit-comparison");
+  await expect(card.locator("summary")).toContainText("Reveal the answer");
   await card.locator("summary").press("Enter");
   await expect(card).toHaveAttribute("open");
+  await expect(card.locator(".fact-hide-label")).toBeVisible();
+  await expect(card.locator(".fact-show-label")).toBeHidden();
   await expect(card).toContainText("Needs context");
   await expect(card).toContainText("9%");
   await expect(card.getByRole("link", { name: /Open source:/ })).toHaveAttribute("href", "https://www.esri.ie/publications/social-transfers-utilisation-among-migrants-and-irish-born-in-ireland");
   await expect(card).toContainText("2026-06-10");
+  await card.locator("summary").press("Enter");
+  await expect(card).not.toHaveAttribute("open");
+  await expect(card.locator(".fact-show-label")).toBeVisible();
+  await expect(card.locator(".fact-hide-label")).toBeHidden();
 });
 
 test("shared claim links reveal their answer without changing search preferences", async ({ page }) => {

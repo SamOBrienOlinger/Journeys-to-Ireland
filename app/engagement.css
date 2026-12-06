@@ -118,9 +118,6 @@
 .story-journey :is(.journal-entry, .journey-comparison) { text-align: start; }
 .story-journey .completion-icon { width: 54px; height: 54px; margin-bottom: 14px; }
 .story-journey .completion-card h2 { font-size: clamp(1.85rem, 3vw, 2.65rem); }
-.story-journey .completion-card > .completion-score { max-width: none; margin: 18px 0 10px; font-size: .84rem; text-align: start; }
-.story-journey .readiness-meter { max-width: 230px; margin-inline: 0; margin-bottom: 25px; }
-.story-journey .readiness-meter span { height: 5px; }
 .story-journey summary:focus-visible, .character-view-tools button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .story-journey .story-guidance > summary:focus-visible { outline-offset: -4px; border-radius: 12px; }
 [dir="rtl"] .chapter-banner figcaption { direction: rtl; }

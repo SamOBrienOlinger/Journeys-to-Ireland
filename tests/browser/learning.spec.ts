@@ -8,6 +8,7 @@ import farsi from "../../app/learning-copy/fa";
 import arabicJourney from "../../app/journey-translations/ar";
 import farsiJourney from "../../app/journey-translations/fa";
 import type { JourneyTranslationCatalog } from "../../app/journey-translations/types";
+import { journeyRefinementsCopy } from "../../app/journey-refinements-copy";
 
 const heading = (page: Page) => page.locator("#decision-title");
 const nextAction = (page: Page) => page.locator(".decision-actions .primary-button");
@@ -35,8 +36,7 @@ async function finishJourney(
   const answers: Record<number, string> = {};
   const order: Record<number, string[]> = {};
   await page.goto(`./#character-${character.id}`);
-  await expect(page.getByRole("radio", { name: character.name, exact: true })).toHaveAttribute("aria-checked", "true");
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+  await page.locator(`#start-${character.id}`).click();
   for (const [index, step] of steps.entries()) {
     await expectStageFocus(page, step.title);
     order[index] = await choiceOrder(page);
@@ -53,12 +53,45 @@ async function finishJourney(
   return { steps, answers, order };
 }
 
+async function openDecisionHistory(page: Page, keyboard = false) {
+  const history = page.locator(".recap-decisions");
+  if (!(await history.evaluate((node) => (node as HTMLDetailsElement).open))) {
+    const summary = history.locator(":scope > summary");
+    if (keyboard) {
+      // Enter after programmatic focus does not establish keyboard focus
+      // visibility in every browser. Follow the actual tab order instead.
+      await page.locator("#completion-title").focus();
+      const revisit = page.locator(".recap-revisit button");
+      if (await revisit.count()) {
+        await page.keyboard.press("Tab");
+        await expect(revisit).toBeFocused();
+      }
+      await page.keyboard.press("Tab");
+      await expect(summary).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(summary).toBeFocused();
+    } else await summary.click();
+  }
+  await expect(history).toHaveJSProperty("open", true);
+  return history;
+}
+
+function exerciseCount(language: Parameters<typeof journeyRefinementsCopy>[0], count: number) {
+  return journeyRefinementsCopy(language).exerciseCount.replace("{count}", String(count)).replace("{total}", "5");
+}
+
 test("a mixed journey explains all five selected answers and identifies what needs another look", async ({ page }) => {
   const { steps, answers } = await finishJourney(page);
+  await expect(page.locator(".recap-decisions")).toHaveJSProperty("open", false);
+  await expect(page.locator(".recap-exercise-count")).toBeHidden();
+  await expect(page.locator(".recap-takeaways")).toBeVisible();
+  await expect(page.locator(".completion-score, .readiness-meter")).toHaveCount(0);
+  await openDecisionHistory(page, true);
   const decisions = page.locator(".decision-recap");
   await expect(decisions).toHaveCount(5);
   await expect(page.locator(".decision-recap.needs-review")).toHaveCount(2);
-  await expect(page.locator(".readiness-meter")).toHaveAttribute("aria-label", /^3 of 5\b/);
+  await expect(page.locator(".recap-exercise-count")).toHaveText(exerciseCount("en", 3));
+  await expect(page.locator(".recap-count-note")).toHaveText(journeyRefinementsCopy("en").exerciseCountNote);
   await expect(page.locator(".recap-decisions")).toContainText(en.revisitCount.replace("{count}", "2"));
 
   for (const [index, step] of steps.entries()) {
@@ -67,8 +100,8 @@ test("a mixed journey explains all five selected answers and identifies what nee
     const needsReview = !chosen.correct;
     await expect(decision.locator(".recap-step-title")).toHaveText(step.title);
     await expect(decision.locator(".recap-outcome")).toHaveText(needsReview ? en.worthRevisiting : en.informedChoice);
-    await expect(decision).toHaveJSProperty("open", needsReview);
-    if (!needsReview) await decision.locator("summary").click();
+    await expect(decision).toHaveJSProperty("open", false);
+    await decision.locator("summary").click();
     await expect(decision.getByText(chosen.label, { exact: true })).toBeVisible();
     await expect(decision.getByText(chosen.feedback, { exact: true })).toBeVisible();
     await expect(decision.locator(".recap-consequence")).toHaveText(chosen.consequence);
@@ -80,6 +113,12 @@ test("a mixed journey explains all five selected answers and identifies what nee
       await expect(decision.getByRole("heading", { name: en.saferOption, exact: true })).toHaveCount(0);
     }
   }
+  await expect(page.locator(".recap-reflection")).not.toHaveAttribute("open");
+  await expect(page.locator(".comparison-disclosure")).not.toHaveAttribute("open");
+  await expect(page.locator(".completion-card .journal-decisions")).toHaveCount(0);
+  await expect(page.locator(".recap-takeaways li")).toHaveCount(3);
+  await expect(page.locator(".recap-revisit button")).toBeVisible();
+  await page.locator(".recap-reflection > summary").click();
   await expect(page.locator(".recap-reflection")).toContainText(en.reflectIntro);
   const sources = await page.locator(".recap-resources .learning-resource-card > a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   expect(new Set(sources).size).toBe(sources.length);
@@ -87,7 +126,9 @@ test("a mixed journey explains all five selected answers and identifies what nee
 
 test("revisiting restores choice, focus and order and requires a changed answer to be checked", async ({ page }) => {
   const { steps, answers, order } = await finishJourney(page, "kwame", [1]);
-  await expect(page.locator(".readiness-meter")).toHaveAttribute("aria-label", /^4 of 5\b/);
+  await openDecisionHistory(page);
+  await expect(page.locator(".recap-exercise-count")).toHaveText(exerciseCount("en", 4));
+  await page.locator(".decision-recap").nth(1).locator("summary").click();
   await page.locator(".decision-recap").nth(1).locator(".recap-answer-actions button").click();
   await expectStageFocus(page, steps[1].title);
   await expect(radio(page, 1, answers[1])).toHaveAttribute("aria-checked", "true");
@@ -105,7 +146,8 @@ test("revisiting restores choice, focus and order and requires a changed answer 
   await expect(returnToRecap).toBeEnabled();
   await returnToRecap.click();
   await expect(page.locator("#completion-title")).toBeFocused();
-  await expect(page.locator(".readiness-meter")).toHaveAttribute("aria-label", /^5 of 5\b/);
+  await openDecisionHistory(page);
+  await expect(page.locator(".recap-exercise-count")).toHaveText(exerciseCount("en", 5));
   await expect(page.locator(".decision-recap.needs-review")).toHaveCount(0);
   await expect(page.locator(".recap-decisions")).toContainText(en.allConsidered);
   const updated = page.locator(".decision-recap").nth(1);
@@ -113,6 +155,42 @@ test("revisiting restores choice, focus and order and requires a changed answer 
   await expect(updated.getByText(corrected.label, { exact: true })).toBeVisible();
   await expect(updated.getByText(corrected.feedback, { exact: true })).toBeVisible();
   await expect(updated.getByText(steps[1].choices.find((choice) => choice.id === answers[1])!.label, { exact: true })).toHaveCount(0);
+});
+
+test("an all-risk recap keeps history compact and reveals the exercise count and answers by keyboard", async ({ page }) => {
+  const { steps, answers } = await finishJourney(page, "kwame", [0, 1, 2, 3, 4]);
+  await expect(page.locator(".recap-decisions")).toHaveJSProperty("open", false);
+  await expect(page.locator(".decision-recap[open]")).toHaveCount(0);
+  await expect(page.locator(".recap-takeaways li")).toHaveCount(3);
+  const takeaways = await page.locator(".recap-takeaways li p").allTextContents();
+  expect(new Set(takeaways).size).toBe(3);
+  await expect(page.locator(".recap-exercise-count")).toBeHidden();
+
+  // The prominent revisit action works without opening the full history.
+  await page.locator(".recap-revisit button").click();
+  await expectStageFocus(page, steps[0].title);
+  await expect(radio(page, 0, answers[0])).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("button", { name: en.returnToRecap, exact: true }).click();
+  await expect(page.locator("#completion-title")).toBeFocused();
+
+  const history = await openDecisionHistory(page, true);
+  const summary = history.locator(":scope > summary");
+  await expect.poll(() => summary.evaluate((node) => getComputedStyle(node).outlineStyle)).toBe("solid");
+  await expect(history.locator(".recap-exercise-count")).toHaveText(exerciseCount("en", 0));
+  await expect(history.locator(".recap-count-note")).toHaveText(journeyRefinementsCopy("en").exerciseCountNote);
+  await expect(history.locator(".decision-recap[open]")).toHaveCount(0);
+  const first = history.locator(".decision-recap").first();
+  await page.keyboard.press("Tab");
+  await expect(first.locator("summary")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(first).toHaveJSProperty("open", true);
+  await expect(first.getByText(steps[0].choices.find((choice) => choice.id === answers[0])!.label, { exact: true })).toBeVisible();
+  await page.keyboard.press("Shift+Tab");
+  await expect(summary).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(history).toHaveJSProperty("open", false);
+  await expect(summary).toBeFocused();
+  await expect(first.locator(".recap-answer-detail")).toBeHidden();
 });
 
 test("Priya keeps professional and tax guidance while moving guides join the translated hub search", async ({ page }) => {
@@ -135,7 +213,7 @@ test("Priya keeps professional and tax guidance while moving guides join the tra
   await expect(moving.getByRole("heading", { name: en.movingGuide.resources.work.title, exact: true })).toBeVisible();
   await expect(moving.getByRole("link")).toHaveAttribute("href", "https://www.citizensinformation.ie/en/moving-country/working-in-ireland/migrant-workers/coming-to-work-in-ireland/");
   await page.locator(".completion-actions a").click();
-  await expect(page).toHaveURL(/\/resources\/\?topic=work#resource-browser$/);
+  await expect(page).toHaveURL((url) => url.pathname.endsWith("/resources/") && url.searchParams.get("topic") === "work" && url.searchParams.get("lang") === "en" && url.hash === "#resource-browser");
   await expect(page.locator(".topic-tabs").getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".resource-card")).toHaveCount(7);
   await page.locator(".topic-tabs").getByRole("button", { name: "Study", exact: true }).click();
@@ -197,7 +275,18 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     await expect(openGuide).toBeFocused();
     await expect(page.locator(".topic-tabs").getByRole("button", { name: copy.movingGuide.arrivalTopic, exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".resource-card")).toHaveCount(6);
-    await expectReadableWidth(page, width, ".moving-guide-intro, .moving-guide-actions, .moving-guide-actions a, .resource-card, .source-details");
+    const firstWeek = page.locator(".first-week-checklist");
+    await expect(firstWeek).not.toHaveAttribute("open", "");
+    await firstWeek.locator(":scope > summary").click();
+    await expect(firstWeek.locator(".first-week-content")).toBeVisible();
+    await expect(firstWeek.locator("li")).toHaveCount(5);
+    // Measure optional metadata in its expanded state, rather than letting a
+    // hidden disclosure silently remove it from the previous reflow coverage.
+    for (const metadata of await page.locator(".resource-card .source-review-details").all()) {
+      await metadata.locator(":scope > summary").click();
+      await expect(metadata.locator(".source-details")).toBeVisible();
+    }
+    await expectReadableWidth(page, width, ".moving-guide-intro, .moving-guide-actions, .moving-guide-actions a, .first-week-checklist, .first-week-checklist li, .resource-card, .source-details");
 
     await page.getByRole("searchbox").fill(copy.movingGuide.resources.registration.title);
     const card = page.locator(".resource-card");
@@ -205,6 +294,9 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     await expect(card.getByRole("heading", { name: copy.movingGuide.resources.registration.title, exact: true })).toBeVisible();
     await expect(card).toContainText(copy.movingGuide.resources.registration.description);
     await expect(card.getByRole("link")).toHaveAttribute("href", "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/rights-of-residence-in-ireland/registration-of-non-eea-nationals-in-ireland/");
+    const metadata = card.locator(".source-review-details");
+    if (await metadata.getAttribute("open") === null) await metadata.locator(":scope > summary").click();
+    await expect(card.locator(".source-details")).toBeVisible();
     await expect(card.locator(".source-details")).toContainText(copy.sourceUndated);
     await expect(card.locator("time")).toHaveCount(0);
     await expectReadableWidth(page, width, ".resource-card, .resource-card h3, .source-details");
@@ -225,9 +317,11 @@ test("narrow RTL recaps and insights wrap and keep keyboard focus across languag
     await expect(page.locator("html")).toHaveAttribute("lang", language);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(select).toBeFocused();
-    await expect(page.getByRole("heading", { name: copy.decisionsTitle, exact: true })).toBeVisible();
+    await expect(page.locator(".recap-decisions > summary")).toContainText(copy.decisionsTitle);
+    await openDecisionHistory(page, true);
+    await expect(page.locator(".recap-exercise-count")).toHaveText(exerciseCount(language, 4));
+    await expect(page.locator(".recap-count-note")).toHaveText(journeyRefinementsCopy(language).exerciseCountNote);
     await expect(page.locator(".decision-recap")).toHaveCount(5);
-    await expectReadableWidth(page, width, ".decision-recap, .recap-answer-actions, .learning-resource-card, .source-details");
 
     // Native details retain a visible focus indicator and keyboard expansion.
     const firstSummary = page.locator(".decision-recap summary").first();
@@ -242,6 +336,8 @@ test("narrow RTL recaps and insights wrap and keep keyboard focus across languag
     const firstAnswer = (catalog as JourneyTranslationCatalog)["critical:Plan"].choices[answers[0]];
     await expect(page.locator(".decision-recap").first().getByText(firstAnswer.label, { exact: true })).toBeVisible();
 
+    await page.locator(".decision-recap").nth(1).locator("summary").click();
+    await expectReadableWidth(page, width, ".recap-decisions, .recap-exercise-count, .recap-count-note, .decision-recap, .recap-answer-actions, .learning-resource-card, .source-details");
     const revisit = page.locator(".decision-recap").nth(1).locator(".recap-answer-actions button");
     await expect(revisit).toHaveAccessibleName(new RegExp(copy.revisitDecision));
     await revisit.click();

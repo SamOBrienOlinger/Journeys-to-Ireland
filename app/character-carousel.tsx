@@ -65,7 +65,7 @@ function readPosition(viewport: HTMLElement, cards: HTMLElement[], direction: Di
   };
 }
 
-/** Browsing is independent of selection; the existing radio group owns keys. */
+/** Browsing stays separate from starting a journey; Tab reveals each card action. */
 export function CharacterCarousel({ children, itemIds, selectedId, direction, label, copy, expanded = false }: CharacterCarouselProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const browsingAnchorRef = useRef<string | null>(null);
@@ -187,7 +187,7 @@ export function CharacterCarousel({ children, itemIds, selectedId, direction, la
   return (
     <div className="character-carousel" role="region" aria-label={label} aria-describedby={instructionsId} dir={direction}>
       <p className="character-carousel-instructions" id={instructionsId}>{copy.instructions}</p>
-      {/* Skip Firefox's extra scroll-container Tab stop; the radio group and buttons provide keyboard access. */}
+      {/* Card links and carousel buttons provide keyboard access without an extra scroll-container stop. */}
       <div className="character-carousel-viewport" id={viewportId} ref={viewportRef} tabIndex={-1} onFocusCapture={revealFocusedCard}>
         {children}
       </div>

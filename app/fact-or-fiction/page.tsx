@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardCheck, ExternalLink,
-  FileSearch, Globe2, Info, Library, Lightbulb, MessageSquareWarning, Search, ShieldCheck,
+  FileSearch, Globe2, Info, Lightbulb, MessageSquareWarning, Search, ShieldCheck,
   Sparkles, Users, X,
 } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
@@ -14,6 +14,11 @@ import { factEntries, evidenceSources, editorialCheckDate, type FactTopic } from
 import { localFact } from "./translations";
 import { factUi, factNavLabel } from "./locales";
 import { searchText } from "../search/search-copy";
+import { matchesSearchQuery } from "../search/query-matching";
+import { hideFactAnswer } from "./disclosure-copy";
+import { SkipLink } from "../site-accessibility";
+import { languageHref } from "../url-state";
+import { learningCopy } from "../learning-copy";
 import "./facts.css";
 
 const topics: Array<"all" | FactTopic> = ["all", "protection", "welfare", "housing", "work", "community"];
@@ -26,7 +31,8 @@ const toolkitLinks = [
 
 function revealHashClaim() {
   if (!window.location.hash.startsWith("#check-")) return;
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  let id: string;
+  try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
   const card = document.getElementById(id);
   if (card instanceof HTMLDetailsElement) {
     card.open = true;
@@ -35,9 +41,10 @@ function revealHashClaim() {
 }
 
 export default function FactOrFictionPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const shared = ui[language];
   const t = factUi[language];
+  const learning = learningCopy(language);
   const [topic, setTopic] = useState<"all" | FactTopic>("all");
   const [search, setSearch] = useState("");
 
@@ -48,57 +55,45 @@ export default function FactOrFictionPage() {
   }, []);
 
   const results = useMemo(() => {
-    const term = search.trim().toLocaleLowerCase(language);
     return factEntries.filter((entry) => {
       if (topic !== "all" && topic !== entry.topic) return false;
-      if (!term) return true;
       const translated = localFact(entry, language);
       const sourceNames = entry.evidenceIds.map((key) => evidenceSources[key].publisher).join(" ");
-      return [translated.claim, translated.answer, translated.context, entry.claim, entry.answer, t.topics[entry.topic], sourceNames]
-        .join(" ").toLocaleLowerCase(language).includes(term);
+      return matchesSearchQuery(search, [translated.claim, translated.answer, translated.context, entry.claim, entry.answer, t.topics[entry.topic], sourceNames]);
     });
   }, [language, search, topic, t]);
 
   const clear = () => { setSearch(""); setTopic("all"); };
 
   return <main className="facts-page" lang={language} dir={dir}>
+    <SkipLink language={language} targetId="facts-title" />
     <nav className="home-nav facts-nav" aria-label={shared.siteName + ": " + shared.menu}>
-      <a className="brand-button" href="../" aria-label={shared.siteName + ": " + shared.home}>
+      <a className="brand-button" href={languageHref("../", navigationLanguage)} aria-label={shared.siteName + ": " + shared.home}>
         <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
         <span>{shared.siteName}</span>
       </a>
-      <div className="nav-links"><a className="nav-link" href="../">{shared.journeys}</a><a className="nav-link" href="../resources/">{shared.hub}</a><a className="nav-link" href="../#official-guidance">{shared.official}</a><a className="nav-link facts-current" href="./" aria-current="page">{factNavLabel(language)}</a><a className="nav-link site-search-link" href="../search/"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href="../about/">{shared.about}</a></div>
+      <div className="nav-links"><a className="nav-link" href={languageHref("../", navigationLanguage)}>{shared.journeys}</a><a className="nav-link" href={languageHref("../resources/", navigationLanguage)}>{shared.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", navigationLanguage)}>{shared.official}</a><a className="nav-link facts-current" href={languageHref("./", navigationLanguage)} aria-current="page">{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", navigationLanguage)}>{shared.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={shared.language} />
       <MobileNavigation
-        links={primarySiteLinks(language, "../", "facts")}
+        links={primarySiteLinks(language, "../", "facts", navigationLanguage)}
         language={language} setLanguage={setLanguage} languageLabel={shared.language}
         menuLabel={shared.menu} closeLabel={shared.closeMenu}
       />
     </nav>
 
-    <header className="facts-hero">
-      <div className="facts-hero-inner">
-        <a className="facts-back" href="../"><ArrowLeft size={17} aria-hidden="true" /> {t.back}</a>
+    <header className="facts-hero utility-header">
+      <div className="facts-hero-inner utility-header-inner">
+        <a className="facts-back" href={languageHref("../", navigationLanguage)}><ArrowLeft size={17} aria-hidden="true" /> {t.back}</a>
         <div className="facts-hero-intro">
           <p className="eyebrow"><Sparkles size={15} aria-hidden="true" />{t.eyebrow}</p>
-          <h1>{t.title}</h1>
+          <h1 id="facts-title" tabIndex={-1}>{t.title}</h1>
           <p className="facts-hero-description">{t.intro}</p>
         </div>
-        <div className="facts-hero-shapes" aria-hidden="true"><span>?</span><span><Check size={55} /></span></div>
       </div>
     </header>
 
     <section className="facts-content" aria-labelledby="facts-list-title">
-      <div className="facts-section-heading">
-        <div>
-          <p className="eyebrow">{t.nav}</p>
-          <h2 id="facts-list-title">{t.sectionTitle}</h2>
-          <p>{t.sectionIntro}</p>
-        </div>
-        <span className="facts-total" aria-label={String(factEntries.length) + " " + t.results}>
-          <Library size={20} aria-hidden="true" />{factEntries.length} {t.results}
-        </span>
-      </div>
+      <h2 className="sr-only" id="facts-list-title">{t.sectionTitle}</h2>
       <div className="facts-filters" role="search" aria-label={t.searchLabel}>
         <label className="facts-search">
           <Search size={21} aria-hidden="true" />
@@ -123,10 +118,10 @@ export default function FactOrFictionPage() {
         {results.map((entry) => {
           const translated = localFact(entry, language);
           return <details className="fact-card" id={"check-" + entry.id} key={entry.id}>
-            <summary aria-label={translated.claim + ". " + t.reveal}>
+            <summary>
               <span className="fact-card-top"><span className="fact-category">{t.topics[entry.topic]}</span><span className="fact-query-mark" aria-hidden="true">?</span></span>
               <span className="fact-claim">{translated.claim}</span>
-              <span className="fact-reveal"><span>{t.reveal}</span><ChevronDown size={19} aria-hidden="true" /></span>
+              <span className="fact-reveal"><span className="fact-show-label">{t.reveal}</span><span className="fact-hide-label">{hideFactAnswer[language]}</span><ChevronDown size={19} aria-hidden="true" /></span>
             </summary>
             <div className="fact-card-answer">
               <span className={"fact-verdict fact-verdict-" + entry.verdict}>
@@ -143,14 +138,13 @@ export default function FactOrFictionPage() {
                   const source = evidenceSources[key];
                   return <li key={key}>
                     <div>
+                      <span className="fact-source-name"><bdi>{source.publisher}</bdi></span>
+                      <a className="fact-source-link" href={source.url} target="_blank" rel="noopener noreferrer" aria-label={t.guidance + ": " + source.title}>
+                        <bdi>{source.title}</bdi><ExternalLink size={16} aria-hidden="true" />
+                      </a>
                       <span className="fact-kind">{t.kinds[source.kind]}</span>
-                      <span className="fact-source-name">{source.publisher}</span>
-                      <span className="fact-source-title">{source.title}</span>
                       {source.published ? <small><span>{t.published}: </span><time dateTime={source.published}>{source.published}</time></small> : null}
                     </div>
-                    <a href={source.url} target="_blank" rel="noopener noreferrer" aria-label={t.guidance + ": " + source.title}>
-                      {t.guidance}<ExternalLink size={16} aria-hidden="true" />
-                    </a>
                   </li>;
                 })}</ul>
                 <small className="fact-checked"><ClipboardCheck size={15} aria-hidden="true" />{t.checked}: <time dateTime={editorialCheckDate}>{editorialCheckDate}</time></small>
@@ -201,12 +195,13 @@ export default function FactOrFictionPage() {
         <p>{t.editorialNote}</p>
         <p>{t.translations}</p>
         <p><strong>{t.checked}:</strong> <time dateTime={editorialCheckDate}>{editorialCheckDate}</time></p>
+        <p>{learning.sourceDateMeaning}</p>
         <a href="https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/issues" target="_blank" rel="noopener noreferrer">{shared.siteName}: {t.share}<ExternalLink size={16} aria-hidden="true" /></a>
       </details>
     </section>
     <footer className="site-footer"><div className="site-footer-content">
       <FooterTagline siteName={shared.siteName} text={shared.tagline} />
-      <FooterNavigation language={language} rootPrefix="../" currentPage="facts" />
+      <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="facts" />
       <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noopener noreferrer">Social Fabric Software</a></p>
       <p className="site-footer-copyright">{shared.copyright}</p>
     </div></footer>

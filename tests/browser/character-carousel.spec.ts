@@ -16,19 +16,14 @@ async function expectVisibleCards(page: Page, ids: string[]) {
   })).toEqual(ids);
 }
 
-async function selectNextWithKeyboard(page: Page, key: "ArrowLeft" | "ArrowRight") {
-  // Radix selects in a deferred focus task while the arrow is held.
-  await page.keyboard.down(key);
-  try {
-    await expect(page.locator("#mateo")).toBeFocused();
-    await expect(page.locator("#mateo")).toHaveAttribute("aria-checked", "true");
-  } finally {
-    await page.keyboard.up(key);
-  }
+async function focusNextWithKeyboard(page: Page) {
+  await page.locator("#start-kwame").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#start-mateo")).toBeFocused();
   await expectVisibleCards(page, ["mateo"]);
 }
 
-test("desktop browsing reaches every character without changing the selected journey", async ({ page }) => {
+test("desktop browsing reaches every character without starting a journey", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("./#character-kwame");
   await expectVisibleCards(page, characters.slice(0, 3).map((item) => item.id));
@@ -39,22 +34,20 @@ test("desktop browsing reaches every character without changing the selected jou
     await expectVisibleCards(page, characters.slice(start, start + 3).map((item) => item.id));
   }
   await expect(next(page)).toBeDisabled();
-  await expect(page.locator('#kwame[aria-checked="true"]')).toHaveCount(1);
-  await expect(page.locator('.character-grid [aria-checked="true"]')).toHaveCount(1);
+  await expect(page.locator(".journey-shell")).toHaveCount(0);
+  await expect(page.locator(".character-grid .card-action")).toHaveCount(characters.length);
 
   await previous(page).click();
   await expectVisibleCards(page, ["river", "adama", "elena"]);
 });
 
-test("mobile shows one card and keyboard selection brings the next character into view", async ({ page }) => {
+test("mobile shows one card and tabbing brings the next character action into view", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./#character-kwame");
   await expectVisibleCards(page, ["kwame"]);
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).focus();
-  await page.keyboard.press("Tab");
-  await expect(page.locator("#kwame")).toBeFocused();
-  await selectNextWithKeyboard(page, "ArrowRight");
-  await expect(page.locator(".start-bar")).toContainText("Mateo Álvarez");
+  await focusNextWithKeyboard(page);
+  await expect(page.locator(".character-grid [role=radio]")).toHaveCount(0);
+  await expect(page.locator("#start-mateo")).toHaveAccessibleName("Walk with Mateo");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
@@ -62,15 +55,31 @@ test("route filters reset the carousel bounds and a single result needs no scrol
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("./#character-leila");
   await expectVisibleCards(page, ["adama", "elena", "leila"]);
+  await page.getByRole("button", { name: /^I want to work/ }).click();
+  await expect(page.locator(".character-card")).toHaveCount(4);
+  const count = page.locator("#character-result-count");
+  const description = page.locator("#character-match-description");
+  const heading = page.locator("#character-picker-title");
+  await expect(count).toHaveAttribute("role", "status");
+  await expect(count).toContainText("Journeys shown: 4");
+  await expect(description).toBeVisible();
+  await expect(description).toHaveText("Employment-permit journeys.");
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveAttribute("aria-describedby", "character-result-count character-match-description");
+  await expect(heading).toHaveAccessibleDescription(/Journeys shown: 4.*Employment-permit journeys\./);
+
   await page.getByRole("button", { name: /^I want to study/ }).click();
   await expect(page.locator(".character-card")).toHaveCount(1);
+  await expect(page.locator("#character-result-count")).toContainText("Journeys shown: 1");
+  await expect(description).toHaveText("Course, visa, finance and Stamp 2 decisions.");
   await expectVisibleCards(page, ["noor"]);
   await expect(previous(page)).toBeDisabled();
   await expect(next(page)).toBeDisabled();
-  await expect(page.locator('.character-grid [aria-checked="true"]')).toHaveCount(0);
+  await expect(page.locator("#character-picker-title")).toBeFocused();
 
   await page.getByRole("button", { name: /^Show everyone/ }).click();
   await expect(page.locator(".character-card")).toHaveCount(12);
+  await expect(description).toHaveText("Compare all twelve fictional journeys.");
   await expect(previous(page)).toBeDisabled();
   await expect(next(page)).toBeEnabled();
 });
@@ -78,22 +87,25 @@ test("route filters reset the carousel bounds and a single result needs no scrol
 test("a mobile deep link reveals the last character and its saved journey remains available", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("./#character-leila");
-  await expect(page.locator("#leila")).toHaveAttribute("aria-checked", "true");
+  await expect(page.locator("#start-leila")).toHaveAccessibleName("Walk with Leila");
   await expectVisibleCards(page, ["leila"]);
   await expect(next(page)).toBeDisabled();
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+  await page.locator("#start-leila").click();
   await expect(page.locator("#decision-title")).toHaveText(stepsByRoute["family-safety"][0].title);
   await page.getByRole("button", { name: "Change character", exact: true }).click();
   await expectVisibleCards(page, ["kwame"]);
-  await expect(page.locator('.character-grid [aria-checked="true"]')).toHaveCount(0);
+  await expect(page.locator(".journey-shell")).toHaveCount(0);
   await expect(page.locator(".resume-banner")).toContainText("Continue with Leila");
-  await page.getByRole("link", { name: "Walk with Leila", exact: true }).click();
+  await page.getByRole("link", { name: "Continue with Leila", exact: true }).click();
   await expect(page.locator("#decision-title")).toHaveText(stepsByRoute["family-safety"][0].title);
   await expect(page.locator("#decision-title")).toBeFocused();
 });
 
-for (const language of ["ar", "fa"]) {
-  test(`${language} browsing and radio keyboard navigation follow the RTL character order`, async ({ page }) => {
+for (const [language, workLabel, workDescription, workCount] of [
+  ["ar", "أريد أن أعمل", "رحلات تصاريح العمل.", "الرحلات المعروضة: 4"],
+  ["fa", "می‌خواهم کار کنم", "مسیرهای مجوز اشتغال.", "مسیرهای نمایش‌داده‌شده: 4"],
+] as const) {
+  test(`${language} browsing and keyboard tabbing follow the RTL character order`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./#character-kwame");
     await page.locator(".mobile-menu-button").click();
@@ -108,11 +120,20 @@ for (const language of ["ar", "fa"]) {
     await expect(arrows.last()).toHaveAccessibleName(/\S/);
     await arrows.last().click();
     await expectVisibleCards(page, ["mateo"]);
-    await expect(page.locator("#kwame")).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".journey-shell")).toHaveCount(0);
     await arrows.first().click();
     await expectVisibleCards(page, ["kwame"]);
-    await page.locator("#kwame").focus();
-    await selectNextWithKeyboard(page, "ArrowLeft");
+    await focusNextWithKeyboard(page);
+    await page.getByRole("button", { name: new RegExp(`^${workLabel}`) }).click();
+    await expect(page.locator(".character-card")).toHaveCount(4);
+    await expect(page.locator("#character-result-count")).toContainText(workCount);
+    const description = page.locator("#character-match-description");
+    await expect(description).toBeVisible();
+    await expect(description).toHaveText(workDescription);
+    const heading = page.locator("#character-picker-title");
+    await expect(heading).toBeFocused();
+    await expect(heading).toHaveAttribute("aria-describedby", "character-result-count character-match-description");
+    await expect(heading).toHaveAccessibleDescription(`${workCount} · ${workLabel} ${workDescription}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 }

@@ -24,6 +24,7 @@ export default defineConfig({
         resources: fileURLToPath(new URL("./github-pages/resources/index.html", import.meta.url)),
         facts: fileURLToPath(new URL("./github-pages/fact-or-fiction/index.html", import.meta.url)),
         search: fileURLToPath(new URL("./github-pages/search/index.html", import.meta.url)),
+        explanations: fileURLToPath(new URL("./github-pages/explanations/index.html", import.meta.url)),
       },
     },
   },

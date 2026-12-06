@@ -1,0 +1,48 @@
+/* The hub puts finding a source before optional orientation and learning. */
+.resources-page .resource-browser { padding-block: 28px 32px; }
+.resources-page .resource-controls { display: block; }
+.resources-page .resource-search { width: 100%; max-width: 760px; min-height: 54px; border-color: #bba9af; border-radius: 12px; }
+.resources-page .resource-search:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.resources-page .resource-search input { font-size: 1rem; }
+.resources-page .topic-tabs { margin-block-start: 18px; }
+.resource-result-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px; min-height: 44px; }
+.resource-result-heading .result-count { margin: 0; font-size: .86rem; }
+.resource-clear { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px; border: 0; background: none; color: var(--maroon-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.resources-page .resource-card { min-height: 0; padding: 20px; }
+.resource-card-topic { display: flex; gap: 9px; align-items: center; margin-block-end: 8px; }
+.resource-card-topic .resource-icon { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; }
+.resource-card-topic .resource-topic { margin: 0; font-size: .7rem; }
+.resources-page .resource-card h3 { margin-block: 4px 10px; line-height: 1.25; }
+.resources-page .resource-card > a { margin-block-start: 4px; }
+.resources-page .resource-card > p { margin-block-end: 14px; }
+.hub-source-method { margin-block-start: 20px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.hub-source-method > summary { display: flex; align-items: center; gap: 9px; min-height: 52px; padding-block: 10px; color: var(--maroon-dark); font-size: .88rem; font-weight: 700; list-style: none; cursor: pointer; }
+.hub-source-method > summary::-webkit-details-marker { display: none; }
+.hub-source-method > summary > svg { flex: 0 0 auto; }
+.hub-source-method > summary > svg:last-child { margin-inline-start: auto; }
+.hub-source-method[open] > summary > svg:last-child { transform: rotate(180deg); }
+.hub-source-method > p { max-width: 80ch; color: var(--muted-ink); font-size: .87rem; line-height: 1.65; }
+.hub-source-method a { color: var(--maroon-dark); text-underline-offset: 3px; }
+.hub-orientation { max-width: 1240px; margin-inline: auto; padding: 0 30px 48px; }
+.hub-orientation .moving-guide-intro { margin-block-end: 18px; padding: 22px; gap: 20px; }
+.hub-orientation .moving-guide-intro h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+.hub-orientation .moving-guide-intro p { font-size: .9rem; }
+.hub-orientation .first-week-checklist { display: block; max-width: none; padding: 0 18px; border: 1px solid #bfdad4; border-radius: 12px; }
+.first-week-checklist > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding-block: 14px; color: var(--maroon-dark); font-size: 1rem; font-weight: 700; cursor: pointer; list-style: none; }
+.first-week-checklist > summary::-webkit-details-marker { display: none; }
+.first-week-checklist > summary svg { flex: 0 0 auto; margin-inline-start: auto; }
+.first-week-checklist[open] > summary svg { transform: rotate(180deg); }
+.first-week-content { padding-block-end: 18px; }
+.first-week-content > p { max-width: 75ch; margin-block: 0 14px; color: #4f6562; font-size: .91rem; line-height: 1.65; }
+.hub-orientation .first-week-checklist li { font-size: .92rem; }
+.hub-orientation .immigration-questions { padding: 0 18px; margin-block: 18px 0; background: white; }
+.immigration-questions > .immigration-questions-summary { min-height: 64px; padding-block: 14px; color: var(--maroon-dark); font-weight: 700; cursor: pointer; }
+.immigration-questions-summary > small { display: block; margin-block-start: 4px; font-size: .78rem; font-weight: 400; color: var(--muted-ink); }
+.immigration-questions-content { padding-block-end: 18px; }
+.resources-page :is(.resource-clear, .topic-tabs button, .first-week-checklist > summary, .hub-source-method > summary, .immigration-questions-summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 5px; }
+@media (max-width: 640px) {
+  .resources-page .resource-browser { padding: 22px 18px 24px; }
+  .resources-page .resource-card { padding: 18px; }
+  .hub-orientation { padding: 0 18px 36px; }
+  .hub-orientation .moving-guide-intro { padding: 18px; }
+}

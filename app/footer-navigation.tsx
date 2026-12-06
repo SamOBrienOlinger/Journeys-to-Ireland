@@ -7,8 +7,11 @@ import { ArrowUp } from "lucide-react";
 import { ui, type Language } from "./i18n";
 import { factNavLabel } from "./fact-or-fiction/locales";
 import { searchText } from "./search/search-copy";
+import { languageHref } from "./url-state";
+import { TranslationReview } from "./translation-review";
 
 export type SitePage = "home" | "journeys" | "about" | "resources" | "facts" | "search";
+export type HomeSectionTarget = "#top" | "#route-finder" | "#official-guidance";
 type NavItem = { id: SitePage | "official"; href: string; label: string };
 
 const footerCopy: Record<Language, { navigation: string; backToTop: string }> = {
@@ -30,11 +33,11 @@ const footerCopy: Record<Language, { navigation: string; backToTop: string }> = 
  * relative to the existing GitHub Pages base directory on every route.
  * The active story is not exited by Back to top (the button only scrolls).
  */
-export function primarySiteLinks(language: Language, rootPrefix: string, currentPage: SitePage): NavItem[] {
+export function primarySiteLinks(language: Language, rootPrefix: string, currentPage: SitePage, navigationLanguage: Language = language): NavItem[] {
   const t = ui[language];
   const root = rootPrefix || "./";
   const onHome = currentPage === "home";
-  return [
+  const links: NavItem[] = [
     { id: "home", href: onHome ? "#top" : root, label: t.home },
     { id: "journeys", href: onHome ? "#route-finder" : root + "#route-finder", label: t.journeys },
     { id: "resources", href: rootPrefix + "resources/", label: t.hub },
@@ -43,6 +46,7 @@ export function primarySiteLinks(language: Language, rootPrefix: string, current
     { id: "search", href: rootPrefix + "search/", label: searchText[language].nav },
     { id: "about", href: rootPrefix + "about/", label: t.about },
   ];
+  return links.map((item) => ({ ...item, href: languageHref(item.href, navigationLanguage) }));
 }
 
 function backToTop() {
@@ -59,15 +63,19 @@ function backToTop() {
 
 export function FooterNavigation({
   language,
+  navigationLanguage = language,
   rootPrefix,
   currentPage,
+  onHomeNavigation,
 }: {
   language: Language;
+  navigationLanguage?: Language;
   rootPrefix: string;
   currentPage: SitePage;
+  onHomeNavigation?: (target: HomeSectionTarget) => void;
 }) {
   const labels = footerCopy[language];
-  const links = primarySiteLinks(language, rootPrefix, currentPage);
+  const links = primarySiteLinks(language, rootPrefix, currentPage, navigationLanguage);
   const footerTopButtonRef = useRef<HTMLButtonElement>(null);
   const [showFloating, setShowFloating] = useState(false);
 
@@ -101,7 +109,14 @@ export function FooterNavigation({
       <nav className="footer-navigation" aria-label={ui[language].siteName + ": " + labels.navigation}>
         {links.map((item) => (
           <a className="footer-nav-link" key={item.id} href={item.href}
-            aria-current={item.id === currentPage ? "page" : undefined}>
+            aria-current={item.id === currentPage ? "page" : undefined}
+            onClick={(event) => {
+              if (!onHomeNavigation || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              const target = item.id === "home" ? "#top" : item.id === "journeys" ? "#route-finder" : item.id === "official" ? "#official-guidance" : null;
+              if (!target) return;
+              event.preventDefault();
+              onHomeNavigation(target);
+            }}>
             {item.label}
           </a>
         ))}
@@ -110,6 +125,7 @@ export function FooterNavigation({
           <span>{labels.backToTop}</span>
         </button>
       </nav>
+      <TranslationReview language={language} />
       <button type="button" className="floating-back-to-top"
         onClick={backToTop} hidden={!showFloating}>
         <ArrowUp size={18} aria-hidden="true" />

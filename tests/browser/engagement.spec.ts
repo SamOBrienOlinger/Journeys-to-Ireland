@@ -11,7 +11,12 @@ test("view all people is keyboard accessible and a card starts its journey direc
   await expect(page.locator(".character-gallery .character-card")).toHaveCount(12);
   await expect(page.locator(".character-carousel-controls")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.getByRole("link", { name: "Walk with Leila", exact: true }).press("Enter");
+  const start = page.getByRole("link", { name: "Walk with Leila", exact: true });
+  // Unlike click(), press() does not wait for saved progress to finish loading.
+  await expect(start).toBeEnabled();
+  await start.focus();
+  await expect(start).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page.locator("#decision-title")).toHaveText(stepsByRoute["family-safety"][0].title);
   await expect(page.locator("#decision-title")).toBeFocused();
   await page.getByRole("button", { name: "Change character", exact: true }).click();
@@ -22,6 +27,7 @@ test("view all people is keyboard accessible and a card starts its journey direc
 test("practice mode persists and comparing an alternative never changes the checked answer", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("link", { name: "Walk with Kwame", exact: true }).click();
+  await page.locator(".journey-reading-options > summary").click();
   await page.getByRole("button", { name: "Try first", exact: true }).click();
   await expect(page.locator(".story-guidance")).not.toHaveAttribute("open");
   await page.locator('[id="0-contract"]').click();
@@ -35,6 +41,7 @@ test("practice mode persists and comparing an alternative never changes the chec
   await expect(page.locator('[id="0-contract"]')).toHaveAttribute("aria-checked", "true");
   await page.reload();
   await page.locator(".resume-banner button").click();
+  await page.locator(".journey-reading-options > summary").click();
   await expect(page.getByRole("button", { name: "Try first", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".story-guidance")).not.toHaveAttribute("open");
   await expect(page.locator(".feedback-status")).toContainText(stepsByRoute.critical[0].choices.find(choice => choice.id === "contract")!.feedback);

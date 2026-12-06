@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Languages } from "lucide-react";
 import type { Character, RouteFilter, RouteKey, Step } from "./journey-data";
 import { loadJourneyLanguage, translateJourneyStep } from "./journey-translations";
+import { writeLanguageToUrl } from "./url-state";
+import { uiRefinements } from "./ui-refinements-copy";
 import {
   additionalCharacterText,
   additionalFilterText,
@@ -23,19 +25,39 @@ const isRtl = (language: Language) => language === "ar" || language === "fa" || 
 
 export function useLanguage() {
   const [language, setLanguageState] = useState<Language>("en");
+  // Links carry the latest selection while the visible copy waits for its pack.
+  const [navigationLanguage, setNavigationLanguage] = useState<Language>("en");
   const requestRef = useRef(0);
 
   useEffect(() => {
-    const request = ++requestRef.current;
-    let saved: Language = "en";
-    try {
-      const preference = window.localStorage.getItem(storageKey);
-      if (supportedLanguages.has(preference as Language)) saved = preference as Language;
-    } catch { /* The language selector remains available when storage is blocked. */ }
-    void loadJourneyLanguage(saved).then(() => {
-      if (request === requestRef.current) setLanguageState(saved);
-    }).catch(() => { /* Keep the displayed English content and its matching language tag. */ });
-    return () => { requestRef.current += 1; };
+    function restoreLanguage() {
+      const request = ++requestRef.current;
+      const linked = new URLSearchParams(window.location.search).get("lang");
+      let next: Language = "en";
+      if (supportedLanguages.has(linked as Language)) next = linked as Language;
+      else {
+        try {
+          const preference = window.localStorage.getItem(storageKey);
+          if (supportedLanguages.has(preference as Language)) next = preference as Language;
+        } catch { /* Shared links and the selector work when storage is blocked. */ }
+      }
+      setNavigationLanguage(next);
+      void loadJourneyLanguage(next).then(() => {
+        if (request !== requestRef.current) return;
+        setLanguageState(next);
+        writeLanguageToUrl(next);
+        try { window.localStorage.setItem(storageKey, next); } catch { /* Optional preference. */ }
+      }).catch(() => { /* Keep the displayed content and matching language tag. */ });
+    }
+    function restorePage(event: PageTransitionEvent) { if (event.persisted) restoreLanguage(); }
+    restoreLanguage();
+    window.addEventListener("popstate", restoreLanguage);
+    window.addEventListener("pageshow", restorePage);
+    return () => {
+      requestRef.current += 1;
+      window.removeEventListener("popstate", restoreLanguage);
+      window.removeEventListener("pageshow", restorePage);
+    };
   }, []);
 
   useEffect(() => {
@@ -44,7 +66,10 @@ export function useLanguage() {
   }, [language]);
 
   const setLanguage = useCallback(async (next: Language) => {
+    if (!supportedLanguages.has(next)) return;
     const request = ++requestRef.current;
+    setNavigationLanguage(next);
+    writeLanguageToUrl(next, "push");
     // Preserve the requested language even if navigation interrupts its download.
     try { window.localStorage.setItem(storageKey, next); } catch { /* Preference saving is optional. */ }
     // Do not display a language until its specific scenarios are ready.
@@ -53,7 +78,7 @@ export function useLanguage() {
     setLanguageState(next);
   }, []);
 
-  return { language, setLanguage, dir: isRtl(language) ? "rtl" as const : "ltr" as const };
+  return { language, navigationLanguage, setLanguage, dir: isRtl(language) ? "rtl" as const : "ltr" as const };
 }
 
 const languageLoadErrors: Record<Language, string> = {
@@ -89,7 +114,7 @@ export function LanguageControl({ language, setLanguage, label }: { language: La
   </label>;
 }
 
-export const ui = {
+const originalUi = {
   en: {
     language: "Language", siteName: "Journeys to Ireland", about: "About", hub: "Information hub", official: "Official guidance", journeys: "Journeys", home: "Home", menu: "Menu", closeMenu: "Close",
     heroEyebrow: "An interactive journey through Ireland’s immigration system", heroTitle: "Every journey to Ireland is different.", heroIntro: "Decide. Adapt. Navigate. This is your new life in Ireland",
@@ -134,6 +159,10 @@ export const ui = {
   },
   ...additionalUi,
 } as const;
+
+export const ui = Object.fromEntries(Object.entries(originalUi).map(([code, copy]) => [
+  code, { ...copy, ...uiRefinements[code as Language] },
+])) as Record<Language, { [Key in keyof typeof originalUi.en]: string }>;
 
 const routeText: Record<Language, Record<RouteKey, { label: string; short: string; focus: string }>> = {
   en: {

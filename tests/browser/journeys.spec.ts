@@ -20,8 +20,8 @@ async function expectStageFocus(page: Page, title: string) {
 
 async function begin(page: Page) {
   await page.goto("./#character-kwame");
-  await expect(page.getByRole("radio", { name: "Kwame Mensah", exact: true })).toHaveAttribute("aria-checked", "true");
-  await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+  await expect(page.locator("#start-kwame")).toHaveAccessibleName("Walk with Kwame");
+  await page.locator("#start-kwame").click();
   await expectStageFocus(page, stepsByRoute.critical[0].title);
 }
 
@@ -31,18 +31,20 @@ test("hub visits and reloads retain answers, checked feedback, answer order and 
   await page.getByRole("button", { name: "Check decision", exact: true }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expectStageFocus(page, stepsByRoute.critical[1].title);
+  await page.locator(".journey-reading-options > summary").click();
   await page.getByRole("button", { name: "Detailed version", exact: true }).click();
   await radio(page, 1, "agent").click();
   const order = await choiceOrder(page);
 
   await page.locator(".journey-topbar").getByRole("link", { name: "Information hub", exact: true }).click();
-  await expect(page).toHaveURL(/\/resources\/$/);
+  await expect(page).toHaveURL((url) => url.pathname.endsWith("/resources/") && url.searchParams.get("lang") === "en");
   await page.getByRole("link", { name: "Back to the journeys", exact: true }).click();
   await page.locator(".resume-banner").getByRole("button", { name: "Continue with Kwame", exact: true }).click();
   await expectStageFocus(page, stepsByRoute.critical[1].title);
   await expect(radio(page, 1, "agent")).toHaveAttribute("aria-checked", "true");
   expect(await choiceOrder(page)).toEqual(order);
   await expect(page.getByRole("button", { name: "Check decision", exact: true })).toBeEnabled();
+  await page.locator(".journey-reading-options > summary").click();
   await expect(page.getByRole("button", { name: "Plain-language version", exact: true })).toBeVisible();
 
   await page.reload();
@@ -72,12 +74,12 @@ test("each character has an independent save and restarting clears only that att
   await page.locator('.choice-list [role="radio"]').first().click();
   await nextAction(page).click();
   await page.getByRole("button", { name: "Change character", exact: true }).click();
-  await page.getByRole("link", { name: "Walk with Kwame", exact: true }).click();
+  await page.getByRole("link", { name: "Continue with Kwame", exact: true }).click();
   await expectStageFocus(page, stepsByRoute.critical[1].title);
   await page.getByRole("button", { name: "Change character", exact: true }).click();
   await expect(page.locator("#character-picker-title")).toBeFocused();
-  await page.getByRole("radio", { name: "Kwame Mensah", exact: true }).focus();
-  await page.keyboard.press("Space");
+  await page.locator("#start-kwame").click();
+  await page.locator(".journey-reading-options > summary").click();
   await page.getByRole("button", { name: "Restart this journey", exact: true }).click();
   await expectStageFocus(page, stepsByRoute.critical[0].title);
   await expect(page.locator('.choice-list [aria-checked="true"]')).toHaveCount(0);
@@ -130,7 +132,7 @@ test("two open tabs preserve each other's saved characters and completion badges
   await other.goto("./#character-farid");
   await begin(page);
   await radio(page, 0, "verify").click();
-  await other.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+  await other.locator("#start-farid").click();
   await other.locator('.choice-list [role="radio"]').first().click();
   await nextAction(other).click();
   await nextAction(other).click();
@@ -163,7 +165,13 @@ test("a language selection survives navigation before its translation finishes l
   });
   await page.locator(".journey-topbar select").selectOption("fr");
   expect(await page.evaluate(() => localStorage.getItem("mnli-language"))).toBe("fr");
-  await page.locator(".journey-topbar").getByRole("link", { name: "Information hub", exact: true }).click();
+  // Keep the content tagged with its displayed language while the link already
+  // carries the user's new choice to the destination.
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL((url) => url.searchParams.get("lang") === "fr");
+  const hub = page.locator(".journey-topbar").getByRole("link", { name: "Information hub", exact: true });
+  await expect(hub).toHaveAttribute("href", "resources/?lang=fr");
+  await hub.click();
   release();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
@@ -175,12 +183,13 @@ for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto("./#character-kwame");
       await expect(page.locator(".home-nav .brand-button")).toHaveAccessibleName("Journeys to Ireland: Home");
-      await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).focus();
+      const character = page.locator("#start-kwame");
+      await character.focus();
+      await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
-      const character = page.getByRole("radio", { name: "Kwame Mensah", exact: true });
       await expect(character).toBeFocused();
-      await expect.poll(() => page.locator("#character-kwame").evaluate((node) => getComputedStyle(node).outlineStyle)).toBe("solid");
-      await page.getByRole("button", { name: "Begin five-stage journey", exact: true }).click();
+      await expect.poll(() => character.evaluate((node) => getComputedStyle(node).outlineStyle)).toBe("solid");
+      await page.locator("#start-kwame").click();
       await expectStageFocus(page, stepsByRoute.critical[0].title);
 
       await page.locator(".journey-topbar .brand-button").focus();
@@ -231,7 +240,7 @@ test(`${readable ? "Full" : "Blocked"} browser storage gives an honest notice an
   await page.getByRole("button", { name: "Change character", exact: true }).click();
   await page.getByRole("link", { name: "Walk with Farid", exact: true }).click();
   await page.getByRole("button", { name: "Change character", exact: true }).click();
-  await page.getByRole("link", { name: "Walk with Kwame", exact: true }).click();
+  await page.getByRole("link", { name: "Continue with Kwame", exact: true }).click();
   await expectStageFocus(page, stepsByRoute.critical[1].title);
 });
 }

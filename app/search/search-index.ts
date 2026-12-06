@@ -15,6 +15,10 @@ import { englishLearningCopy } from "../about/learning-content";
 import { learningLocalesA } from "../about/learning-locales-a";
 import { learningLocalesB } from "../about/learning-locales-b";
 import type { SearchGroup } from "./search-copy";
+import { canonicalSearch, normaliseSearch, searchTerms, searchMatchScore } from "./query-matching";
+import { languageHref } from "../url-state";
+
+export { normaliseSearch, searchTerms } from "./query-matching";
 
 export type SearchDocument = {
   id: string;
@@ -39,10 +43,15 @@ const learningLocales = { ...packedLanguageCopy("aboutLearning"), ...learningLoc
 export function buildSearchDocuments(language: Language): SearchDocument[] {
   const documents: SearchDocument[] = [];
   const learning = learningCopy(language);
+  const englishLearning = learningCopy("en");
+  const canonicalExtraTitles = new Map(
+    [...practicalResources(englishLearning), ...movingGuideResources(englishLearning)]
+      .map((resource) => [resource.href, resource.title]),
+  );
 
   for (const originalPerson of characters) {
     const person = localCharacter(originalPerson, language);
-    const location = "../#character-" + originalPerson.id;
+    const location = languageHref("../#character-" + originalPerson.id, language);
     documents.push({
       id: "person-" + originalPerson.id,
       group: "journeys",
@@ -53,8 +62,7 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
       href: location,
     });
 
-    // Index what visitors can read at each of the five stages, including
-    // answer explanations. The result opens the character, not a locked stage.
+    // Explanations are readable without completing or changing a saved journey.
     stepsByRoute[originalPerson.route].forEach((originalStage, index) => {
       const stage = localStep(originalStage, originalPerson.route, language);
       documents.push({
@@ -67,7 +75,7 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
           ...stage.choices.flatMap((choice) => [choice.label, choice.feedback, choice.consequence])
         ].join(" "),
         meta: stage.stage + " · " + person.role,
-        href: location,
+        href: languageHref(`../explanations/?character=${originalPerson.id}&stage=${index + 1}`, language),
         stage: true,
       });
     });
@@ -84,7 +92,7 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
         ...fact.evidenceIds.flatMap((id) => [evidenceSources[id].title, evidenceSources[id].publisher])
       ].join(" "),
       meta: factUi[language].topics[fact.topic],
-      href: "../fact-or-fiction/#check-" + fact.id,
+      href: languageHref("../fact-or-fiction/#check-" + fact.id, language),
     });
   }
 
@@ -98,7 +106,9 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
       summary: description,
       text: [resource.title, resource.description, resource.organisation, resource.topic].join(" "),
       meta: resource.organisation,
-      href: "../resources/?q=" + encodeURIComponent(title) + "#resource-browser",
+      // The hub always indexes canonical English metadata. Keep the destination
+      // stable if a different language is requested before its pack finishes.
+      href: languageHref("../resources/?q=" + encodeURIComponent(resource.title) + "#resource-browser", language),
     });
   });
 
@@ -110,7 +120,7 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
       summary: resource.description,
       text: [resource.title, resource.description, resource.organisation, resource.topic].join(" "),
       meta: resource.organisation,
-      href: "../resources/?q=" + encodeURIComponent(resource.title) + "#resource-browser",
+      href: languageHref("../resources/?q=" + encodeURIComponent(canonicalExtraTitles.get(resource.href) ?? resource.organisation) + "#resource-browser", language),
     });
   });
 
@@ -170,41 +180,15 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
     },
   );
 
-  return documents;
+  return documents.map((document) => ({ ...document, href: languageHref(document.href, language) }));
 }
 
-/** Accent- and punctuation-tolerant, case-insensitive matching across supported languages. */
-export function normaliseSearch(value: string): string {
-  return value.normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[\u200c\u200d]/g, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-}
-
-export function searchTerms(query: string): string[] {
-  return [...new Set(normaliseSearch(query).split(/\s+/).filter(Boolean))];
-}
-
-/** Require *every* keyword, but allow those words to appear in different fields. */
+/** Practical source titles outrank incidental mentions in story explanations. */
 export function searchDocuments(documents: SearchDocument[], query: string): SearchMatch[] {
-  const terms = searchTerms(query);
-  if (!terms.length) return [];
-  const phrase = normaliseSearch(query);
   const matches = documents.flatMap((document) => {
-    const title = normaliseSearch(document.title);
-    const summary = normaliseSearch(document.summary);
-    const body = normaliseSearch([document.text, document.meta].join(" "));
-    if (!terms.every((term) => title.includes(term) || summary.includes(term) || body.includes(term))) return [];
-    let score = title.includes(phrase) ? 35 : 0;
-    if (summary.includes(phrase)) score += 13;
-    for (const term of terms) {
-      if (title.includes(term)) score += 12;
-      if (summary.includes(term)) score += 5;
-      if (body.includes(term)) score += 1;
-    }
-    if (document.id.startsWith("person-")) score += 3;
+    const match = searchMatchScore(query, { title: document.title, summary: document.summary, text: document.text + " " + document.meta });
+    if (match === null) return [];
+    const score = match + (document.group === "resources" ? 10 : document.id.startsWith("person-") ? 6 : document.group === "facts" ? 3 : 0);
     return [{ ...document, score }];
   });
   return matches.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
@@ -212,9 +196,15 @@ export function searchDocuments(documents: SearchDocument[], query: string): Sea
 
 /** Extract a short preview around the first matched word without HTML injection. */
 export function searchExcerpt(document: SearchDocument, query: string, maxLength = 190): string {
-  const text = (document.summary + " " + document.text).replace(/\s+/g, " ").trim();
-  if (text.length <= maxLength) return text;
   const terms = searchTerms(query);
+  const summary = document.summary.replace(/\s+/g, " ").trim();
+  const body = document.text.replace(/\s+/g, " ").trim();
+  const summaryMatches = terms.some((term) => canonicalSearch(summary).includes(term));
+  const bodyMatches = terms.some((term) => canonicalSearch(body).includes(term));
+  // The index often repeats titles/descriptions in its body for discovery.
+  // Show one useful source of preview text, never concatenate both copies.
+  const text = summaryMatches || !bodyMatches ? summary || body : body;
+  if (text.length <= maxLength) return text;
   const folded = normaliseSearch(text);
   const first = terms.reduce((best, term) => {
     const location = folded.indexOf(term);

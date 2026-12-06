@@ -2,6 +2,26 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const guideSelector = "#understanding-immigration";
 
+async function openLearningGuide(page: Page, activation: "click" | "keyboard" | "touch" = "click") {
+  const guide = page.locator(guideSelector);
+  const summary = guide.locator(":scope > summary");
+  await expect(guide).not.toHaveAttribute("open", "");
+  await expect(summary).toBeVisible();
+  await expect(summary).toContainText("10 questions worth clarifying");
+  if (activation === "keyboard") {
+    await summary.focus();
+    await expect(summary).toBeFocused();
+    await summary.press("Enter");
+  } else if (activation === "touch") {
+    await summary.tap();
+  } else {
+    await summary.click();
+  }
+  await expect(guide).toHaveAttribute("open", "");
+  await expect(guide.locator(".immigration-questions-content")).toBeVisible();
+  return guide;
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -27,8 +47,7 @@ test("all ten questions render with both perspectives and original source links"
   page.on("pageerror", (error) => errors.push(error.message));
   const response = await page.goto("resources/");
   expect(response?.ok()).toBe(true);
-  const guide = page.locator(guideSelector);
-  await expect(guide.getByRole("heading", { name: "10 questions worth clarifying" })).toBeVisible();
+  const guide = await openLearningGuide(page);
   await expect(guide.locator("details")).toHaveCount(10);
   await expect(guide.getByRole("status")).toContainText("Showing 10 of 10");
   await expect(page.locator(".resource-card")).toHaveCount(40);
@@ -52,6 +71,7 @@ test("all ten questions render with both perspectives and original source links"
 
 test("native accordions support keyboard activation and visible focus", async ({ page }) => {
   await page.goto("resources/");
+  await openLearningGuide(page, "keyboard");
   const question = page.locator(`${guideSelector} details`).first();
   const summary = question.locator("summary");
   await summary.focus();
@@ -68,7 +88,7 @@ test("native accordions support keyboard activation and visible focus", async ({
 
 test("search and topic filters combine and empty results can be cleared", async ({ page }) => {
   await page.goto("resources/");
-  const guide = page.locator(guideSelector);
+  const guide = await openLearningGuide(page);
   const search = page.getByRole("searchbox", { name: "Search resources" });
   await search.fill("  NARIC  ");
   await expect(guide.locator("details")).toHaveCount(1);
@@ -78,7 +98,7 @@ test("search and topic filters combine and empty results can be cleared", async 
   await search.fill("habitual residence");
   await expect(guide.locator("details")).toHaveCount(0);
   await expect(guide.getByText(/No learning questions match these filters/)).toBeVisible();
-  await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+  await page.locator(".resource-result-heading").getByRole("button", { name: "Clear filters", exact: true }).click();
   await expect(search).toHaveValue("");
   await expect(guide.locator("details")).toHaveCount(10);
   await expect(page.locator(".resource-card")).toHaveCount(40);
@@ -86,6 +106,7 @@ test("search and topic filters combine and empty results can be cleared", async 
 
 test("resource URL parameters initialise the guide without changing the source count", async ({ page }) => {
   await page.goto("resources/?topic=study&q=NARIC");
+  await openLearningGuide(page);
   await expect(page.getByRole("searchbox", { name: "Search resources" })).toHaveValue("NARIC");
   await expect(page.locator(".topic-tabs").getByRole("button", { name: "Study", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(`${guideSelector} details`)).toHaveCount(1);
@@ -96,7 +117,8 @@ test("resource URL parameters initialise the guide without changing the source c
 
 test("expanded guide reflows at phone, tablet, desktop and landscape sizes", async ({ page }, testInfo) => {
   await page.goto("resources/");
-  await page.locator(`${guideSelector} summary`).first().click();
+  const guide = await openLearningGuide(page);
+  await guide.locator(".immigration-question > summary").first().click();
   for (const viewport of [
     { width: 320, height: 740 }, { width: 390, height: 844 },
     { width: 768, height: 1024 }, { width: 1440, height: 900 },
@@ -105,7 +127,7 @@ test("expanded guide reflows at phone, tablet, desktop and landscape sizes", asy
     await page.setViewportSize(viewport);
     await expect(page.locator(`${guideSelector} details[open]`)).toHaveCount(1);
     await expectNoHorizontalOverflow(page);
-    const box = await page.locator(`${guideSelector} summary`).first().boundingBox();
+    const box = await guide.locator(".immigration-question > summary").first().boundingBox();
     expect(box?.height).toBeGreaterThanOrEqual(44);
     if ([320, 390, 1440].includes(viewport.width)) await captureGuide(page, testInfo, `expanded-${viewport.width}`);
   }
@@ -117,17 +139,19 @@ test("Arabic hub retains an explicit English LTR guide on a narrow screen", asyn
   await page.locator(".home-nav select").first().selectOption("ar");
   await expect(page.locator("main.resources-page")).toHaveAttribute("lang", "ar");
   await expect(page.locator("main.resources-page")).toHaveAttribute("dir", "rtl");
-  const guide = page.locator(guideSelector);
+  const guide = await openLearningGuide(page);
   await expect(guide).toHaveAttribute("lang", "en");
   await expect(guide).toHaveAttribute("dir", "ltr");
   await expect(guide.getByRole("note")).toContainText("currently available in English");
   await page.setViewportSize({ width: 320, height: 740 });
-  await guide.locator("summary").first().click();
+  await guide.locator(".immigration-question > summary").first().click();
   await expectNoHorizontalOverflow(page);
   await captureGuide(page, testInfo, "arabic-hub-english-guide-320");
   await page.reload();
   await expect(page.locator("main.resources-page")).toHaveAttribute("lang", "ar");
+  await openLearningGuide(page);
   await expect(guide.locator("details")).toHaveCount(10);
+  await expect(guide.getByRole("note")).toBeVisible();
 });
 
 test("touch users can open and close questions without navigation or missing text", async ({ browser, baseURL }, testInfo) => {
@@ -136,6 +160,7 @@ test("touch users can open and close questions without navigation or missing tex
   const page = await context.newPage();
   try {
     await page.goto("resources/");
+    await openLearningGuide(page, "touch");
     const question = page.locator("#question-healthcare-and-medical-cards");
     await question.locator("summary").tap();
     await expect(question).toHaveAttribute("open", "");
@@ -144,7 +169,7 @@ test("touch users can open and close questions without navigation or missing tex
     await captureGuide(page, testInfo, "touch-expanded-guide-390");
     await question.locator("summary").tap();
     await expect(question).not.toHaveAttribute("open", "");
-    await expect(page).toHaveURL(/\/resources\/$/);
+    await expect(page).toHaveURL((url) => url.pathname.endsWith("/resources/") && url.searchParams.get("lang") === "en");
   } finally {
     await context.close();
   }

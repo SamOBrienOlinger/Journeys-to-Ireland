@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ArrowRight, Check, Columns2, ExternalLink, Lightbulb } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Columns2, ExternalLink, Lightbulb } from "lucide-react";
 import { characters, stepsByRoute } from "./journey-data";
 import { CharacterPortrait } from "./character-portrait";
 import { localCharacter, localRoute, localStep, ui, type Language } from "./i18n";
@@ -30,7 +30,9 @@ export function JourneyComparison({ characterId, completedIds, language, onExplo
   const pair = comparisonPairs[pairKey];
   const question = pairKey === "work" ? copy.workQuestion : copy.safetyQuestion;
 
-  return <section className="journey-comparison" aria-labelledby={`${id}-title`}>
+  return <details className="comparison-disclosure completion-disclosure">
+    <summary><Columns2 size={20} aria-hidden="true" /><span>{copy.compareTitle}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+    <section className="journey-comparison" aria-labelledby={`${id}-title`}>
     <div className="comparison-heading"><div><p className="journal-kicker">{copy.compareTitle}</p><h3 id={`${id}-title`}>{copy.compareIntro}</h3></div><Columns2 size={26} aria-hidden="true" /></div>
     <div className="comparison-picker"><label htmlFor={`${id}-pair`}>{copy.pairLabel}</label>
       <select id={`${id}-pair`} value={pairKey} onChange={(event) => { setSelectedPair(event.target.value as PairKey); setRevealed(false); }}>
@@ -69,5 +71,5 @@ export function JourneyComparison({ characterId, completedIds, language, onExplo
       </div>
       <p className="comparison-reflection">{copy.reflect}</p>
     </div>
-  </section>;
+  </section></details>;
 }

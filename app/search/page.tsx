@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft, ArrowRight, BookOpen, ExternalLink, FileSearch, Globe2,
-  GraduationCap, ListFilter, Search, ShieldCheck, UserRound, X,
+  GraduationCap, Search, ShieldCheck, UserRound, X,
 } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
@@ -11,7 +11,11 @@ import { FooterTagline } from "../footer-tagline";
 import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
 import { searchText, suggestedQueries, type SearchGroup } from "./search-copy";
-import { buildSearchDocuments, searchDocuments, searchExcerpt, type SearchDocument } from "./search-index";
+import { buildSearchDocuments, searchDocuments, searchExcerpt } from "./search-index";
+import { explanationCopy } from "../explanations/explanation-copy";
+import { languageHref } from "../url-state";
+import { SkipLink } from "../site-accessibility";
+import { searchTerms } from "./query-matching";
 import "./search.css";
 
 const resultPageSize = 16;
@@ -21,7 +25,7 @@ const groupIcons: Record<SearchGroup, typeof Search> = {
 };
 
 function highlighted(text: string, query: string): ReactNode {
-  const words = [...new Set(query.trim().split(/\s+/u).filter(Boolean))].slice(0, 10);
+  const words = searchTerms(query).slice(0, 10);
   if (!words.length) return text;
   const escaped = words.map((word) => word.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&"));
   const expression = new RegExp("(" + escaped.join("|") + ")", "gi");
@@ -37,17 +41,24 @@ function readQuery(): string {
   return new URLSearchParams(window.location.search).get("q")?.slice(0, 180) ?? "";
 }
 
+function readGroup(): "all" | SearchGroup {
+  const group = new URLSearchParams(window.location.search).get("group");
+  return groups.includes(group as SearchGroup) ? group as SearchGroup : "all";
+}
+
 export default function SiteSearchPage() {
-  const { language, setLanguage, dir } = useLanguage();
+  const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const t = searchText[language];
   const shared = ui[language];
+  const href = (value: string) => languageHref(value, navigationLanguage);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<"all" | SearchGroup>("all");
   const [visible, setVisible] = useState(resultPageSize);
+  const queryEditing = useRef(false);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setQuery(readQuery()));
-    function restore() { setQuery(readQuery()); setGroup("all"); setVisible(resultPageSize); }
+    function restore() { queryEditing.current = false; setQuery(readQuery()); setGroup(readGroup()); setVisible(resultPageSize); }
+    const frame = window.requestAnimationFrame(restore);
     window.addEventListener("popstate", restore);
     return () => { window.cancelAnimationFrame(frame); window.removeEventListener("popstate", restore); };
   }, []);
@@ -57,50 +68,68 @@ export default function SiteSearchPage() {
   const shown = useMemo(() => group === "all" ? matches : matches.filter((item) => item.group === group), [matches, group]);
   const perGroup = useMemo(() => Object.fromEntries(groups.map((item) => [item, matches.filter((match) => match.group === item).length])) as Record<SearchGroup, number>, [matches]);
 
-  function changeQuery(value: string) {
+  function changeQuery(value: string, editing = false) {
     const next = value.slice(0, 180);
     setQuery(next);
     setVisible(resultPageSize);
     setGroup("all");
-    // Keep the current URL shareable, without generating a history entry on every keystroke.
+    // Keep the previous search in Back history, with one entry per editing session.
     const url = new URL(window.location.href);
     if (next.trim()) url.searchParams.set("q", next.trim());
     else url.searchParams.delete("q");
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    url.searchParams.delete("group");
+    if (url.href !== window.location.href) {
+      window.history[editing && queryEditing.current ? "replaceState" : "pushState"](
+        window.history.state, "", url.pathname + url.search + url.hash,
+      );
+      queryEditing.current = editing;
+    } else if (!editing) queryEditing.current = false;
+  }
+
+  function changeGroup(next: "all" | SearchGroup) {
+    queryEditing.current = false;
+    setGroup(next);
+    setVisible(resultPageSize);
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("group");
+    else url.searchParams.set("group", next);
+    if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url.pathname + url.search + url.hash);
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    queryEditing.current = false;
     const heading = document.getElementById("search-results-title");
     heading?.scrollIntoView({ block: "start", behavior: "auto" });
     heading?.focus({ preventScroll: true });
   }
 
   return <main className="site-search-page" lang={language} dir={dir}>
+    <SkipLink language={language} targetId="search-title" />
     <nav className="home-nav site-search-nav" aria-label={shared.siteName + ": " + shared.menu}>
-      <a className="brand-button" href="../" aria-label={shared.siteName + ": " + shared.home}>
+      <a className="brand-button" href={href("../")} aria-label={shared.siteName + ": " + shared.home}>
         <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
         <span>{shared.siteName}</span>
       </a>
-      <div className="nav-links"><a className="nav-link" href="../">{shared.journeys}</a><a className="nav-link" href="../resources/">{shared.hub}</a><a className="nav-link" href="../#official-guidance">{shared.official}</a><a className="nav-link" href="../fact-or-fiction/">{factNavLabel(language)}</a><a className="nav-link site-search-link" href="./" aria-current="page"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href="../about/">{shared.about}</a></div>
+      <div className="nav-links"><a className="nav-link" href={href("../#choose-character")}>{shared.journeys}</a><a className="nav-link" href={href("../resources/")}>{shared.hub}</a><a className="nav-link" href={href("../#official-guidance")}>{shared.official}</a><a className="nav-link" href={href("../fact-or-fiction/")}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={href("./")} aria-current="page"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={href("../about/")}>{shared.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={shared.language} />
-      <MobileNavigation links={primarySiteLinks(language, "../", "search")} language={language} setLanguage={setLanguage} languageLabel={shared.language}
+      <MobileNavigation links={primarySiteLinks(language, "../", "search", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={shared.language}
       menuLabel={shared.menu} closeLabel={shared.closeMenu} />
     </nav>
 
-    <header className="search-hero">
-      <div className="search-hero-inner">
-        <a className="search-back" href="../"><ArrowLeft size={17} aria-hidden="true" />{t.back}</a>
+    <header className="search-hero utility-header">
+      <div className="search-hero-inner utility-header-inner">
+        <a className="search-back" href={href("../")}><ArrowLeft size={17} aria-hidden="true" />{t.back}</a>
         <p className="eyebrow"><FileSearch size={18} aria-hidden="true" />{t.eyebrow}</p>
-        <h1>{t.title}</h1>
+        <h1 id="search-title" tabIndex={-1}>{t.title}</h1>
         <p className="search-intro">{t.intro}</p>
         <form className="site-search-form" role="search" onSubmit={submit}>
           <label className="sr-only" htmlFor="site-search-query">{t.title}</label>
           <Search size={22} aria-hidden="true" />
           <input id="site-search-query" name="q" type="search" autoComplete="off" enterKeyHint="search"
-            value={query} onChange={(event) => changeQuery(event.target.value)} placeholder={t.placeholder} />
+            value={query} onChange={(event) => changeQuery(event.target.value, true)} onBlur={() => { queryEditing.current = false; }} placeholder={t.placeholder} />
           {query ? <button className="search-input-clear" type="button" onClick={() => changeQuery("")} aria-label={t.clear}><X size={19} aria-hidden="true" /></button> : null}
-          <button className="search-submit" type="submit"><span>{t.submit}</span><ArrowRight size={17} aria-hidden="true" /></button>
+          <button className="search-submit" type="submit" aria-label={t.submit}><span>{t.submit}</span><ArrowRight size={17} aria-hidden="true" /></button>
         </form>
         <p className="search-scope"><Globe2 size={16} aria-hidden="true" />{t.scope}</p>
       </div>
@@ -127,10 +156,10 @@ export default function SiteSearchPage() {
             <p>{t.guidance}</p>
           </div>
           <div className="search-result-filters" aria-label={t.filters} role="group">
-            <button type="button" aria-pressed={group === "all"} onClick={() => {setGroup("all");setVisible(resultPageSize);}}>
+            <button type="button" aria-pressed={group === "all"} onClick={() => changeGroup("all")}>
               {t.all}<span>{matches.length}</span>
             </button>
-            {groups.map((item) => <button type="button" aria-pressed={group === item} onClick={() => {setGroup(item);setVisible(resultPageSize);}} key={item}>
+            {groups.map((item) => <button type="button" aria-pressed={group === item} onClick={() => changeGroup(item)} key={item}>
               {t.groups[item]}<span>{perGroup[item]}</span>
             </button>)}
           </div>
@@ -142,9 +171,9 @@ export default function SiteSearchPage() {
                 const Icon = groupIcons[item.group];
                 return <article className="site-search-result" key={item.id}>
                   <div className="search-result-meta"><span className="search-result-group"><Icon size={15} aria-hidden="true" />{t.groups[item.group]}</span><span>{item.meta}</span></div>
-                  <h3><a href={item.href}>{highlighted(item.title, query)}<ArrowRight size={18} aria-hidden="true" /><span className="sr-only"> · {t.open}</span></a></h3>
+                  <h3><a href={href(item.href)}><span className="search-result-title">{highlighted(item.title, query)}<span className="sr-only"> · {t.open}</span></span><ArrowRight size={18} aria-hidden="true" /></a></h3>
                   <p>{highlighted(searchExcerpt(item, query), query)}</p>
-                  {item.stage ? <p className="search-stage-note"><ListFilter size={15} aria-hidden="true" />{t.stageNote}</p> : null}
+                  {item.stage ? <a className="search-stage-note" href={href(item.href)}><BookOpen size={15} aria-hidden="true" />{explanationCopy[language].readLink}<ArrowRight size={15} aria-hidden="true" /></a> : null}
                 </article>;
               })}
             </div>
@@ -153,14 +182,15 @@ export default function SiteSearchPage() {
             </button> : null}
           </> : <div className="search-no-results" role="status">
             <FileSearch size={34} aria-hidden="true" /><h3>{t.empty}</h3><p>{t.emptyHelp}</p>
-            <button className="quiet-button" type="button" onClick={() => changeQuery("")}>{t.clear}</button>
+            <div className="search-recovery-actions"><button className="quiet-button" type="button" onClick={() => changeQuery("")}>{t.clear}</button><a className="quiet-button" href={href("../resources/")}>{shared.hub}</a></div>
+            <div className="search-suggestion-list search-recovery-suggestions" aria-label={t.suggestions}>{(suggestedQueries[language] ?? suggestedQueries.en!).slice(0, 3).map((suggestion) => <button key={suggestion} type="button" onClick={() => changeQuery(suggestion)}>{suggestion}<ArrowRight size={15} aria-hidden="true" /></button>)}</div>
           </div>}
         </>
       )}
     </section>
     <footer className="site-footer"><div className="site-footer-content">
       <FooterTagline siteName={shared.siteName} text={shared.tagline} />
-      <FooterNavigation language={language} rootPrefix="../" currentPage="search" />
+      <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="search" />
       <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software<ExternalLink size={15} aria-hidden="true" /></a></p>
       <p className="site-footer-copyright">{shared.copyright}</p>
     </div></footer>

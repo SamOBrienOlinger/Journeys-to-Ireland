@@ -105,7 +105,7 @@ test("keyboard focus immediately removes the entrance and the Fact or Fiction li
   ).length)).toBe(0);
   await expect(link).toHaveCSS("opacity", "1");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/fact-or-fiction\/$/);
+  await expect(page).toHaveURL(/\/fact-or-fiction\/\?lang=en$/);
   await expect(page.getByRole("heading", { name: "Fact or Fiction?", exact: true })).toBeVisible();
 });
 
@@ -150,7 +150,7 @@ for (const mode of ["reduced-motion", "no-observer", "no-animate"] as const) {
     if (mode !== "no-animate") expect(await page.evaluate(() => window.__homeSectionEntrances)).toEqual([]);
     await expectSettled(page);
     await page.locator(".fact-home-teaser > a").click();
-    await expect(page).toHaveURL(/\/fact-or-fiction\/$/);
+    await expect(page).toHaveURL(/\/fact-or-fiction\/\?lang=en$/);
   });
 }
 
@@ -172,14 +172,14 @@ test("lower section links retain their destinations and keyboard navigation thro
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await recordEntrances(page, true);
   await page.goto("./");
-  await expect(page.locator(".fact-home-teaser > a")).toHaveAttribute("href", "fact-or-fiction/");
-  await expect(page.locator(".hub-preview > div > a")).toHaveAttribute("href", "resources/");
+  await expect(page.locator(".fact-home-teaser > a")).toHaveAttribute("href", "fact-or-fiction/?lang=en");
+  await expect(page.locator(".hub-preview > div > a")).toHaveAttribute("href", "resources/?lang=en");
   const topics = ["work", "protection", "study", "family", "arrival", "rights"];
   await expect(page.locator(".hub-topic-grid > a")).toHaveCount(topics.length);
   for (const [index, topic] of topics.entries()) {
-    await expect(page.locator(".hub-topic-grid > a").nth(index)).toHaveAttribute("href", "resources/?topic=" + topic + "#resource-browser");
+    await expect(page.locator(".hub-topic-grid > a").nth(index)).toHaveAttribute("href", "resources/?topic=" + topic + "&lang=en#resource-browser");
   }
-  await expect(page.locator("#official-guidance .source-method-link")).toHaveAttribute("href", "about/#source-method");
+  await expect(page.locator("#official-guidance .source-method-link")).toHaveAttribute("href", "about/?lang=en#source-method");
   const sources = page.locator("#official-guidance .source-list > a");
   await expect(sources).toHaveCount(5);
   for (const source of await sources.all()) {
@@ -203,6 +203,6 @@ test("lower section links retain their destinations and keyboard navigation thro
     (animation) => animation.id.startsWith("home-section:"),
   ).length)).toBe(0);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/resources\/\?topic=work#resource-browser$/);
+  await expect(page).toHaveURL(/\/resources\/\?topic=work&lang=en#resource-browser$/);
   await expect(page.locator(".resources-hero h1")).toBeVisible();
 });
