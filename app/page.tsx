@@ -371,13 +371,14 @@ export default function Home() {
   }
 
   function showLanding(target: LandingTarget, view?: LandingView, focus = true) {
-    landingFocusRef.current = focus ? target : null;
     const linked = characters.find((item) => item.id === linkedCharacterId(target));
+    const focusTarget = view && linked && view.selectedId !== linked.id ? "#choose-character" : target;
+    landingFocusRef.current = focus ? focusTarget : null;
     const nextFilter = view?.filter ?? filter;
-    setFilter(linked && nextFilter !== "all" && nextFilter !== linked.filter ? "all" : nextFilter);
+    setFilter(!view && linked && nextFilter !== "all" && nextFilter !== linked.filter ? "all" : nextFilter);
     if (view) setShowAllPeople(view.showAllPeople);
     setStarted(false); setCompleted(false); setReviewing(false); setStepIndex(0); setAnswers({}); setCheckedSteps([]); setChoiceOrder({});
-    setSelectedId(linked?.id ?? view?.selectedId ?? "");
+    setSelectedId(view?.selectedId ?? linked?.id ?? "");
     if (focus) setNavigationFocus((value) => value + 1);
   }
 

@@ -24,8 +24,12 @@ async function complete(page: Page) {
 }
 
 test("story exits update their targets and Back/Forward restore decisions without storage writes", async ({ page }) => {
-  await page.goto("./?lang=en&ref=history-review#character-kwame");
-  await expect(page.locator("#start-kwame")).toBeEnabled();
+  await page.goto("./?lang=en&ref=history-review#character-leila");
+  await expect(page.locator("#start-leila")).toBeEnabled();
+  const work = page.getByRole("button", { name: /^I want to work/ });
+  await work.click();
+  await expect(work).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".character-card")).toHaveCount(4);
   await page.evaluate(() => window.history.replaceState({ ...window.history.state, foreignMarker: "preserve-me" }, "", window.location.href));
   await begin(page);
   await page.locator('[id="0-verify"]').click();
@@ -64,6 +68,15 @@ test("story exits update their targets and Back/Forward restore decisions withou
   await skip.focus();
   await skip.press("Enter");
   await expect(page.locator("#decision-title")).toBeFocused();
+  // The original shared fragment must not override the later filtered context.
+  await page.goBack();
+  await expect(page.locator(".journey-shell")).toHaveCount(0);
+  await expect(work).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".character-card")).toHaveCount(4);
+  await expect(page.locator("#character-leila")).toHaveCount(0);
+  await expect(page.locator("#character-picker-title")).toBeFocused();
+  expect(new URL(page.url()).hash).toBe("#character-leila");
+  expect(await savedBytes(page)).toEqual(before);
 });
 
 test("language history stays in the active story and shared or reloaded character URLs stay selection-only", async ({ page, browser }) => {

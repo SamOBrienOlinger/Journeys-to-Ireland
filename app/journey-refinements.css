@@ -58,6 +58,8 @@
 .completion-disclosure-content > p,
 .completion-disclosure-content > ul { font-size: .92rem; line-height: 1.7; }
 .completion-disclosure-content > .journal-entry { margin-block: 24px 0; }
+/* Nested open decisions must have no layout while their parent is closed. */
+.recap-decisions:not([open]) > .completion-disclosure-content { display: none; }
 .recap-decisions > summary:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 4px; border-radius: 12px; }
 .completion-disclosure-content > .recap-exercise-count { margin: 0; color: var(--maroon-dark); font-weight: 700; }
 .completion-disclosure-content > .recap-count-note { margin: 8px 0 20px; color: var(--muted-ink); }

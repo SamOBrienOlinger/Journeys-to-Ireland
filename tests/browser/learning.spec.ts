@@ -58,8 +58,17 @@ async function openDecisionHistory(page: Page, keyboard = false) {
   if (!(await history.evaluate((node) => (node as HTMLDetailsElement).open))) {
     const summary = history.locator(":scope > summary");
     if (keyboard) {
-      await summary.focus();
-      await summary.press("Enter");
+      // Enter after programmatic focus does not establish keyboard focus
+      // visibility in every browser. Follow the actual tab order instead.
+      await page.locator("#completion-title").focus();
+      const revisit = page.locator(".recap-revisit button");
+      if (await revisit.count()) {
+        await page.keyboard.press("Tab");
+        await expect(revisit).toBeFocused();
+      }
+      await page.keyboard.press("Tab");
+      await expect(summary).toBeFocused();
+      await page.keyboard.press("Enter");
       await expect(summary).toBeFocused();
     } else await summary.click();
   }
@@ -171,12 +180,14 @@ test("an all-risk recap keeps history compact and reveals the exercise count and
   await expect(history.locator(".recap-count-note")).toHaveText(journeyRefinementsCopy("en").exerciseCountNote);
   await expect(history.locator(".decision-recap[open]")).toHaveCount(0);
   const first = history.locator(".decision-recap").first();
-  await first.locator("summary").focus();
-  await first.locator("summary").press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(first.locator("summary")).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(first).toHaveJSProperty("open", true);
   await expect(first.getByText(steps[0].choices.find((choice) => choice.id === answers[0])!.label, { exact: true })).toBeVisible();
-  await summary.focus();
-  await summary.press("Enter");
+  await page.keyboard.press("Shift+Tab");
+  await expect(summary).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(history).toHaveJSProperty("open", false);
   await expect(summary).toBeFocused();
   await expect(first.locator(".recap-answer-detail")).toBeHidden();
