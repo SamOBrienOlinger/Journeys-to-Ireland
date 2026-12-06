@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
   Accessibility, ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Check, CheckCircle2,
   BookmarkCheck, ChevronDown, ExternalLink, GalleryHorizontal, Globe2, GraduationCap, HeartHandshake, Languages, LayoutGrid, Map, MapPin,
@@ -41,14 +41,19 @@ import { JourneyJournalEntry, JourneyJournalLibrary, useJourneyJournal } from ".
 import { journalCopy } from "./journal-copy";
 import { JourneyComparison } from "./journey-comparison";
 import { journeyRefinementsCopy } from "./journey-refinements-copy";
+import { loadingSavedJourneysText } from "./journey-selection-copy";
 import { SkipLink } from "./site-accessibility";
 import { languageHref } from "./url-state";
+import { journeyNavigationHref, landingHeadingId, landingTarget, linkedCharacterId, readJourneyHistory, withJourneyHistory, type JourneyHistoryEntry, type LandingTarget } from "./journey-navigation";
 import "./engagement.css";
 import "./search/search.css";
 import "./fact-or-fiction/facts.css";
 import "./journey-refinements.css";
 
 const scrollBehavior = (): ScrollBehavior => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+type StoryView = { view: "story"; saved: SavedJourney; completed: boolean; reviewing: boolean; revealedGuidance: string };
+type LandingView = { view: "landing"; selectedId: string; filter: RouteFilter; showAllPeople: boolean };
 
 const routeIcons: Record<RouteKey, typeof ShieldCheck> = {
   critical: BriefcaseBusiness, general: BriefcaseBusiness, protection: ShieldCheck,
@@ -74,7 +79,10 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState("");
   const [filter, setFilter] = useState<RouteFilter>("all");
   const [started, setStarted] = useState(false);
-  const journeyStartedRef = useRef(false);
+  const navigationEntryRef = useRef<JourneyHistoryEntry | undefined>(undefined);
+  const navigationViewsRef = useRef(new globalThis.Map<string, StoryView | LandingView>());
+  const navigationInitialisedRef = useRef(false);
+  const [navigationFocus, setNavigationFocus] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [checkedSteps, setCheckedSteps] = useState<number[]>([]);
@@ -90,7 +98,7 @@ export default function Home() {
   const stageHeadingRef = useRef<HTMLHeadingElement>(null);
   const completionHeadingRef = useRef<HTMLHeadingElement>(null);
   const characterHeadingRef = useRef<HTMLHeadingElement>(null);
-  const landingFocusRef = useRef<string | null>(null);
+  const landingFocusRef = useRef<LandingTarget | null>(null);
   const [savedJourneys, setSavedJourneys] = useState<SavedJourneys>({});
   const [storageReady, setStorageReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
@@ -141,7 +149,6 @@ export default function Home() {
   const choice = step?.choices.find((item) => item.id === choiceId);
   const guidanceContext = `${selectedId}:${stepIndex}:${guidanceMode}`;
   const firstUnfinishedStep = steps.findIndex((item, index) => !checkedSteps.includes(index) || !item.choices.some((option) => option.id === answers[index]));
-  const correctCount = steps.reduce((total, item, index) => total + (item.choices.find((option) => option.id === answers[index])?.correct ? 1 : 0), 0);
   const recentJourney = Object.values(savedJourneys).sort((a, b) => b.updatedAt - a.updatedAt)[0];
   const recentCharacter = recentJourney ? characters.find((item) => item.id === recentJourney.characterId) : undefined;
 
@@ -164,39 +171,17 @@ export default function Home() {
       } else if (landingFocusRef.current) {
         const target = landingFocusRef.current;
         landingFocusRef.current = null;
-        const headingIds: Record<string, string> = {
-          "#top": "home-title", "#choose-character": "character-picker-title",
-          "#learning-journal": "learning-journal-title", "#route-finder": "route-finder-title",
-          "#official-guidance": "official-guidance-title",
-        };
-        const heading = document.getElementById(headingIds[target] ?? "home-title");
+        const heading = document.getElementById(landingHeadingId(target));
         heading?.focus({ preventScroll: true });
         document.querySelector(target)?.scrollIntoView({ block: "start", behavior: "instant" });
       }
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [started, stepIndex, completed, selectedId]);
+  }, [started, stepIndex, completed, selectedId, navigationFocus]);
 
   useEffect(() => () => {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }, [started, stepIndex, language]);
-
-  useEffect(() => {
-    function selectLinkedCharacter() {
-      // History navigation must not switch characters during an active game.
-      if (journeyStartedRef.current) return;
-      const linkedCharacter = characters.find((item) => window.location.hash === `#character-${item.id}`);
-      if (!linkedCharacter) return;
-      setSelectedId(linkedCharacter.id);
-      setFilter((current) => current === "all" || current === linkedCharacter.filter ? current : "all");
-      // Wait for React to reveal the card before scrolling to a shared link.
-      window.requestAnimationFrame(() => document.getElementById(`character-${linkedCharacter.id}`)?.scrollIntoView({ block: "start", behavior: "instant" }));
-    }
-
-    selectLinkedCharacter();
-    window.addEventListener("hashchange", selectLinkedCharacter);
-    return () => window.removeEventListener("hashchange", selectLinkedCharacter);
-  }, []);
 
   function persistJourneys(journeys: SavedJourneys, finished = completedCharacters) {
     let mergedJourneys = journeys;
@@ -237,9 +222,43 @@ export default function Home() {
     } });
   }
 
-  function resumeJourney(saved: SavedJourney) {
-    journeyStartedRef.current = true;
-    setRevealedGuidance("");
+  function rememberCurrentView() {
+    const entry = navigationEntryRef.current;
+    if (!entry) return;
+    if (started && baseCharacter && entry.view === "story" && entry.characterId === baseCharacter.id) {
+      navigationViewsRef.current.set(entry.id, {
+        view: "story", completed, reviewing, revealedGuidance,
+        saved: {
+          characterId: baseCharacter.id, route: baseCharacter.route, stepIndex, answers, checkedSteps, choiceOrder,
+          plainLanguage, guidanceMode, updatedAt: savedJourneys[baseCharacter.id]?.updatedAt ?? 0,
+        },
+      });
+    } else if (!started && entry.view === "landing") {
+      navigationViewsRef.current.set(entry.id, { view: "landing", selectedId, filter, showAllPeople });
+    }
+  }
+
+  function writeNavigation(entry: JourneyHistoryEntry, method: "push" | "replace", target: string) {
+    window.history[method === "push" ? "pushState" : "replaceState"](
+      withJourneyHistory(window.history.state, entry), "", journeyNavigationHref(window.location.href, target),
+    );
+    navigationEntryRef.current = entry;
+  }
+
+  function ensureLandingEntry() {
+    if (navigationInitialisedRef.current) return;
+    navigationInitialisedRef.current = true;
+    const target = landingTarget(window.location.hash);
+    const entry: JourneyHistoryEntry = { version: 1, id: window.crypto.randomUUID(), view: "landing", target };
+    // Reload and fresh shared links still open the selector, even if this tab previously held a story.
+    writeNavigation(entry, "replace", window.location.hash);
+    navigationViewsRef.current.set(entry.id, { view: "landing", selectedId: linkedCharacterId(target) ?? selectedId, filter, showAllPeople });
+  }
+
+  function showStory(view: StoryView) {
+    const saved = view.saved;
+    landingFocusRef.current = null;
+    setRevealedGuidance(view.revealedGuidance);
     setSelectedId(saved.characterId);
     setStepIndex(saved.stepIndex);
     setAnswers(saved.answers);
@@ -247,16 +266,28 @@ export default function Home() {
     setChoiceOrder(saved.choiceOrder);
     setPlainLanguage(saved.plainLanguage);
     setGuidanceMode(saved.guidanceMode ?? "guided");
-    setCompleted(false);
-    setReviewing(false);
+    setCompleted(view.completed);
+    setReviewing(view.reviewing);
     setStarted(true);
+    setNavigationFocus((value) => value + 1);
+  }
+
+  function resumeJourney(saved: SavedJourney) {
+    ensureLandingEntry();
+    rememberCurrentView();
+    const currentEntry = navigationEntryRef.current;
+    const entry: JourneyHistoryEntry = started && currentEntry?.view === "story" && currentEntry.characterId === saved.characterId
+      ? currentEntry : { version: 1, id: window.crypto.randomUUID(), view: "story", characterId: saved.characterId };
+    writeNavigation(entry, entry === currentEntry ? "replace" : "push", `#character-${saved.characterId}`);
+    const view: StoryView = { view: "story", saved, completed: false, reviewing: false, revealedGuidance: "" };
+    navigationViewsRef.current.set(entry.id, view);
+    showStory(view);
     persistJourneys({ ...savedJourneys, [saved.characterId]: { ...saved, updatedAt: Date.now() } });
   }
 
   function startCharacter(id: string) {
     const nextCharacter = characters.find((item) => item.id === id);
     if (!nextCharacter || !storageReady) return;
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#character-${id}`);
     resumeJourney(savedJourneys[id] ?? createSavedJourney(nextCharacter));
   }
 
@@ -339,18 +370,91 @@ export default function Home() {
     saveActiveJourney({ guidanceMode: mode });
   }
 
-  function resetJourney(target?: string) {
-    landingFocusRef.current = target || "#top";
-    journeyStartedRef.current = false;
-    setStarted(false); setCompleted(false); setReviewing(false); setStepIndex(0); setAnswers({}); setCheckedSteps([]); setChoiceOrder({}); setSelectedId("");
+  function showLanding(target: LandingTarget, view?: LandingView, focus = true) {
+    landingFocusRef.current = focus ? target : null;
+    const linked = characters.find((item) => item.id === linkedCharacterId(target));
+    const nextFilter = view?.filter ?? filter;
+    setFilter(linked && nextFilter !== "all" && nextFilter !== linked.filter ? "all" : nextFilter);
+    if (view) setShowAllPeople(view.showAllPeople);
+    setStarted(false); setCompleted(false); setReviewing(false); setStepIndex(0); setAnswers({}); setCheckedSteps([]); setChoiceOrder({});
+    setSelectedId(linked?.id ?? view?.selectedId ?? "");
+    if (focus) setNavigationFocus((value) => value + 1);
+  }
+
+  function resetJourney(target: LandingTarget = "#top") {
+    ensureLandingEntry();
+    rememberCurrentView();
+    const entry: JourneyHistoryEntry = { version: 1, id: window.crypto.randomUUID(), view: "landing", target };
+    const view: LandingView = { view: "landing", selectedId: "", filter, showAllPeople };
+    writeNavigation(entry, "push", target);
+    navigationViewsRef.current.set(entry.id, view);
+    showLanding(target, view);
   }
 
   function navigateHomeSection(target: HomeSectionTarget) {
     // The active story and landing sections share a route, but only one is
     // mounted at a time. Restore the landing screen before focusing its target.
-    window.history.pushState(window.history.state, "", `${window.location.pathname}${window.location.search}${target}`);
     resetJourney(target);
   }
+
+  const initialiseNavigation = useEffectEvent(() => {
+    if (navigationInitialisedRef.current) return;
+    ensureLandingEntry();
+    const target = landingTarget(window.location.hash);
+    const linked = characters.find((item) => item.id === linkedCharacterId(target));
+    if (linked) {
+      setSelectedId(linked.id);
+      setFilter((current) => current === "all" || current === linked.filter ? current : "all");
+      window.requestAnimationFrame(() => document.getElementById(`character-${linked.id}`)?.scrollIntoView({ block: "start", behavior: "instant" }));
+    }
+  });
+
+  const restoreNavigation = useEffectEvent(() => {
+    if (!storageReady) return;
+    const entry = readJourneyHistory(window.history.state, window.location.hash);
+    const currentEntry = navigationEntryRef.current;
+    // Language changes share the same view entry. Do not reset its active control or decisions.
+    if (entry && currentEntry && entry.id === currentEntry.id && (entry.view === "story"
+      ? currentEntry.view === "story" && entry.characterId === currentEntry.characterId
+      : currentEntry.view === "landing" && entry.target === currentEntry.target)) return;
+    rememberCurrentView();
+    if (entry?.view === "story") {
+      const remembered = navigationViewsRef.current.get(entry.id);
+      const saved = savedJourneys[entry.characterId];
+      const memory = remembered?.view === "story" && remembered.saved.characterId === entry.characterId ? remembered : undefined;
+      const view: StoryView | undefined = memory ?? (saved
+        ? { view: "story", saved, completed: false, reviewing: false, revealedGuidance: "" } : undefined);
+      if (view) {
+        navigationEntryRef.current = entry;
+        showStory(view);
+        return;
+      }
+    }
+    const target = entry?.view === "landing" ? entry.target : landingTarget(window.location.hash);
+    const destination: JourneyHistoryEntry = entry?.view === "landing" ? entry
+      : { version: 1, id: window.crypto.randomUUID(), view: "landing", target };
+    const remembered = navigationViewsRef.current.get(destination.id);
+    const view = remembered?.view === "landing" ? remembered : undefined;
+    if (entry !== destination) writeNavigation(destination, "replace", window.location.hash);
+    else navigationEntryRef.current = destination;
+    showLanding(target, view);
+  });
+
+  useEffect(() => {
+    if (!storageReady) return;
+    const frame = window.requestAnimationFrame(initialiseNavigation);
+    return () => window.cancelAnimationFrame(frame);
+  }, [storageReady]);
+
+  useEffect(() => {
+    function restore() { restoreNavigation(); }
+    window.addEventListener("popstate", restore);
+    window.addEventListener("hashchange", restore);
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("hashchange", restore);
+    };
+  }, []);
 
   if (started && character) {
     return (
@@ -438,8 +542,6 @@ export default function Home() {
               <h2 id="completion-title" ref={completionHeadingRef} tabIndex={-1}>{learning.recapTitle.replace("{name}", character.name)}</h2>
               <p>{learning.recapIntro}</p>
               {!journal.available ? <p className="storage-notice" role="status">{journalCopy(language).unavailable}</p> : null}
-              <p className="completion-score">{t.scoreBefore} <strong>{correctCount} {t.of} {steps.length}</strong> {t.scoreAfter}</p>
-              <div className="readiness-meter" aria-label={`${correctCount} ${t.of} ${steps.length} ${t.decisions}`}>{steps.map((_, index) => <span className={index < correctCount ? "filled" : ""} key={index} />)}</div>
               <JourneyRecap character={character} steps={steps} answers={answers} checkedSteps={checkedSteps} language={language} navigationLanguage={navigationLanguage} onRevisit={(index) => revisitDecision(index)}>
                 <JourneyJournalEntry characterId={character.id} journal={journal} language={language} showDecisions={false} />
               </JourneyRecap>
@@ -513,8 +615,9 @@ export default function Home() {
     </section>
 
     <section className="character-section character-section-expanded" id="choose-character">
-      <div className="section-heading" data-reveal="character-heading"><div><p className="eyebrow">{t.chooseEyebrow}</p><h2 id="character-picker-title" ref={characterHeadingRef} tabIndex={-1} aria-describedby="character-result-count">{t.chooseTitle}</h2></div><div className="learning-progress-card"><Sparkles size={20} aria-hidden="true" /><div><strong>{completedCharacters.length} {t.of} 12 {t.explored}</strong><span>{storageAvailable ? t.saved : controls.saveUnavailable}</span></div></div></div>
-      <div className="character-view-tools"><p id="character-result-count" role="status" aria-atomic="true">{refinements.journeysShown.replace("{count}", String(visibleCharacters.length))}<span> · {localFilter(filter, language).label}</span></p><button className="quiet-button" type="button" aria-pressed={showAllPeople} onClick={() => setShowAllPeople(!showAllPeople)}>{showAllPeople ? <GalleryHorizontal size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}{showAllPeople ? experience.carousel : experience.allPeople}</button></div>
+      <div className="section-heading" data-reveal="character-heading"><div><p className="eyebrow">{t.chooseEyebrow}</p><h2 id="character-picker-title" ref={characterHeadingRef} tabIndex={-1} aria-describedby="character-result-count character-match-description">{t.chooseTitle}</h2></div><div className="learning-progress-card"><Sparkles size={20} aria-hidden="true" /><div><strong>{completedCharacters.length} {t.of} 12 {t.explored}</strong><span>{storageAvailable ? t.saved : controls.saveUnavailable}</span></div></div></div>
+      <div className="character-view-tools"><div className="character-match-feedback"><p id="character-result-count" role="status" aria-atomic="true">{refinements.journeysShown.replace("{count}", String(visibleCharacters.length))}<span> · {localFilter(filter, language).label}</span></p><p id="character-match-description">{localFilter(filter, language).description}</p></div><button className="quiet-button" type="button" aria-pressed={showAllPeople} onClick={() => setShowAllPeople(!showAllPeople)}>{showAllPeople ? <GalleryHorizontal size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}{showAllPeople ? experience.carousel : experience.allPeople}</button></div>
+      {!storageReady ? <p id="character-loading-status" role="status">{loadingSavedJourneysText[language]}</p> : null}
       <CharacterCarousel
         itemIds={visibleCharacters.map((item) => item.id)}
         selectedId={selectedId}
@@ -540,7 +643,7 @@ export default function Home() {
                 <p className="character-role">{item.role}</p>
                 <p className="character-summary" id={`character-summary-${item.id}`}>{item.summary}</p>
                 {savedJourney ? <p className="character-saved-stage"><BookmarkCheck size={14} aria-hidden="true" />{controls.stage} {savedJourney.stepIndex + 1} {t.of} {stepsByRoute[item.route].length}</p> : null}
-                <a className="card-action" id={`start-${item.id}`} aria-describedby={`character-summary-${item.id}`} aria-disabled={!storageReady} href={`#character-${item.id}`} onClick={(event) => {
+                <a className="card-action" id={`start-${item.id}`} aria-describedby={`character-summary-${item.id}${storageReady ? "" : " character-loading-status"}`} aria-disabled={!storageReady} href={`#character-${item.id}`} onClick={(event) => {
                   if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
                     event.preventDefault();
                     startCharacter(item.id);

@@ -1,8 +1,11 @@
 /* Focus the first screen on choosing a story, then keep reading aids available
    without placing every setting before the decision. */
 .character-view-tools { justify-content: space-between; align-items: center; gap: 16px; }
+.character-match-feedback { flex: 1 1 20rem; min-width: 0; }
 #character-result-count { margin: 0; color: var(--muted-ink); font-size: .9rem; line-height: 1.5; }
 #character-result-count span { color: var(--maroon-dark); }
+#character-match-description { max-width: 62ch; margin: 5px 0 0; color: var(--muted-ink); font-size: 1rem; line-height: 1.6; }
+#character-loading-status { margin: 0 0 16px; color: var(--maroon-dark); font-size: 1rem; line-height: 1.6; }
 .character-section .character-card { cursor: default; }
 .character-section .character-card:focus-within { border-color: var(--maroon); box-shadow: 0 0 0 2px #7f29431a; }
 .character-section .card-action { margin-block-start: auto; }
@@ -55,6 +58,10 @@
 .completion-disclosure-content > p,
 .completion-disclosure-content > ul { font-size: .92rem; line-height: 1.7; }
 .completion-disclosure-content > .journal-entry { margin-block: 24px 0; }
+.recap-decisions > summary:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 4px; border-radius: 12px; }
+.completion-disclosure-content > .recap-exercise-count { margin: 0; color: var(--maroon-dark); font-weight: 700; }
+.completion-disclosure-content > .recap-count-note { margin: 8px 0 20px; color: var(--muted-ink); }
+.completion-disclosure-content > .recap-history-status { margin: 0 0 16px; }
 .comparison-disclosure > .journey-comparison { margin: 0; padding: 22px; border: 0; border-radius: 0 0 14px 14px; background: transparent; }
 .comparison-disclosure .comparison-heading .journal-kicker { display: none; }
 .story-journey .completion-actions { margin-block-start: 24px; }
@@ -76,7 +83,7 @@
 
 @media (max-width: 760px) {
   .character-view-tools { align-items: flex-start; flex-wrap: wrap; }
-  #character-result-count { flex: 1 1 12rem; }
+  .character-match-feedback { flex-basis: 12rem; }
   .story-journey .chapter-banner img { height: 76px; }
   .story-journey .chapter-banner { margin-block: 12px 16px; }
   .journey-reading-options > summary { gap: 8px; padding-inline: 12px; }

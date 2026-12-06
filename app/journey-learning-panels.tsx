@@ -9,7 +9,7 @@ import { journeyRefinementsCopy } from "./journey-refinements-copy";
 import { languageHref } from "./url-state";
 import {
   buildJourneyRecap, guidanceForRecap, insightKeysByRoute,
-  practicalResourcesForCharacter, type LearningResource,
+  practicalResourcesForCharacter, takeawaysForRecap, type LearningResource,
 } from "./journey-learning";
 
 function PracticalCard({ resource, language }: { resource: Pick<LearningResource, "title" | "description" | "href" | "organisation">; language: Language }) {
@@ -44,10 +44,11 @@ export function JourneyRecap({ character, steps, answers, checkedSteps, language
   const refinements = journeyRefinementsCopy(language);
   const decisions = buildJourneyRecap(steps, answers, checkedSteps);
   const reviewCount = decisions.filter((item) => item.needsReview).length;
+  const matchedCount = decisions.filter((item) => item.chosen.correct).length;
   const practical = practicalResourcesForCharacter(character, copy);
   const movingGuide = movingGuideForRoute(character.route, copy);
   const guidance = guidanceForRecap(decisions).slice(0, Math.max(1, 3 - practical.length));
-  const takeaways = guidanceForRecap(decisions);
+  const takeaways = takeawaysForRecap(character.route, decisions);
   const revisit = decisions.find((item) => item.needsReview);
   return <div className="journey-recap">
     <section className="recap-takeaways" aria-labelledby="recap-takeaways-title">
@@ -58,12 +59,14 @@ export function JourneyRecap({ character, steps, answers, checkedSteps, language
       <div><p className="mini-label">{copy.worthRevisiting}</p><h3>{revisit.step.title}</h3><p>{copy.revisitCount.replace("{count}", String(reviewCount))}</p></div>
       <button type="button" className="primary-button" onClick={() => onRevisit(revisit.index)} aria-label={`${copy.revisitDecision}: ${revisit.step.stage} · ${revisit.step.title}`}><RotateCcw size={16} aria-hidden="true" />{copy.revisitDecision}</button>
     </section> : null}
-    <section className="recap-decisions" data-reveal={`recap-decisions-${character.id}`} aria-labelledby="recap-decisions-title">
-      <div className="recap-section-heading"><h3 id="recap-decisions-title">{copy.decisionsTitle}</h3>
-        <p>{reviewCount ? copy.revisitCount.replace("{count}", String(reviewCount)) : copy.allConsidered}</p>
-      </div>
+    <details className="recap-decisions completion-disclosure" data-reveal={`recap-decisions-${character.id}`}>
+      <summary><BookOpen size={20} aria-hidden="true" /><span>{copy.decisionsTitle}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+      <div className="completion-disclosure-content">
+      <p className="recap-exercise-count">{refinements.exerciseCount.replace("{count}", String(matchedCount)).replace("{total}", String(decisions.length))}</p>
+      <p className="recap-count-note">{refinements.exerciseCountNote}</p>
+      <p className="recap-history-status">{reviewCount ? copy.revisitCount.replace("{count}", String(reviewCount)) : copy.allConsidered}</p>
       <ol className="decision-recap-list">{decisions.map(({ index, step, chosen, informed, needsReview }) => <li key={index}>
-        <details className={`decision-recap ${needsReview ? "needs-review" : "informed"}`} open={needsReview}>
+        <details className={`decision-recap ${needsReview ? "needs-review" : "informed"}`}>
           <summary><span className="recap-stage">{step.stage}</span><span className="recap-step-title">{step.title}</span><span className="recap-outcome">{needsReview ? copy.worthRevisiting : copy.informedChoice}</span></summary>
           <div className="recap-answer-detail">
             <h4>{copy.yourChoice}</h4><p>{chosen.label}</p>
@@ -77,7 +80,8 @@ export function JourneyRecap({ character, steps, answers, checkedSteps, language
           </div>
         </details>
       </li>)}</ol>
-    </section>
+      </div>
+    </details>
 
     <section className="recap-resources" data-reveal={`recap-resources-${character.id}`} aria-labelledby="recap-resources-title">
       <div className="recap-section-heading"><h3 id="recap-resources-title">{copy.relatedResources}</h3><p>{copy.relatedIntro}</p></div>

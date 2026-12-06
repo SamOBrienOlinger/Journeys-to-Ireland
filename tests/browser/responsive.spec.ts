@@ -203,6 +203,7 @@ async function openDecisionTools(page: Page) {
 }
 
 async function openCompletionDetails(page: Page) {
+  await page.locator(".recap-decisions > summary").click();
   await page.locator(".recap-reflection > summary").click();
   await page.locator(".comparison-disclosure > summary").click();
   await page.locator(".comparison-reveal-actions button").click();

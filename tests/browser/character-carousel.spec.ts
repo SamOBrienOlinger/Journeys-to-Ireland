@@ -55,9 +55,23 @@ test("route filters reset the carousel bounds and a single result needs no scrol
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("./#character-leila");
   await expectVisibleCards(page, ["adama", "elena", "leila"]);
+  await page.getByRole("button", { name: /^I want to work/ }).click();
+  await expect(page.locator(".character-card")).toHaveCount(4);
+  const count = page.locator("#character-result-count");
+  const description = page.locator("#character-match-description");
+  const heading = page.locator("#character-picker-title");
+  await expect(count).toHaveAttribute("role", "status");
+  await expect(count).toContainText("Journeys shown: 4");
+  await expect(description).toBeVisible();
+  await expect(description).toHaveText("Employment-permit journeys.");
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveAttribute("aria-describedby", "character-result-count character-match-description");
+  await expect(heading).toHaveAccessibleDescription(/Journeys shown: 4.*Employment-permit journeys\./);
+
   await page.getByRole("button", { name: /^I want to study/ }).click();
   await expect(page.locator(".character-card")).toHaveCount(1);
   await expect(page.locator("#character-result-count")).toContainText("Journeys shown: 1");
+  await expect(description).toHaveText("Course, visa, finance and Stamp 2 decisions.");
   await expectVisibleCards(page, ["noor"]);
   await expect(previous(page)).toBeDisabled();
   await expect(next(page)).toBeDisabled();
@@ -65,6 +79,7 @@ test("route filters reset the carousel bounds and a single result needs no scrol
 
   await page.getByRole("button", { name: /^Show everyone/ }).click();
   await expect(page.locator(".character-card")).toHaveCount(12);
+  await expect(description).toHaveText("Compare all twelve fictional journeys.");
   await expect(previous(page)).toBeDisabled();
   await expect(next(page)).toBeEnabled();
 });
@@ -86,7 +101,10 @@ test("a mobile deep link reveals the last character and its saved journey remain
   await expect(page.locator("#decision-title")).toBeFocused();
 });
 
-for (const language of ["ar", "fa"]) {
+for (const [language, workLabel, workDescription, workCount] of [
+  ["ar", "أريد أن أعمل", "رحلات تصاريح العمل.", "الرحلات المعروضة: 4"],
+  ["fa", "می‌خواهم کار کنم", "مسیرهای مجوز اشتغال.", "مسیرهای نمایش‌داده‌شده: 4"],
+] as const) {
   test(`${language} browsing and keyboard tabbing follow the RTL character order`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./#character-kwame");
@@ -106,6 +124,16 @@ for (const language of ["ar", "fa"]) {
     await arrows.first().click();
     await expectVisibleCards(page, ["kwame"]);
     await focusNextWithKeyboard(page);
+    await page.getByRole("button", { name: new RegExp(`^${workLabel}`) }).click();
+    await expect(page.locator(".character-card")).toHaveCount(4);
+    await expect(page.locator("#character-result-count")).toContainText(workCount);
+    const description = page.locator("#character-match-description");
+    await expect(description).toBeVisible();
+    await expect(description).toHaveText(workDescription);
+    const heading = page.locator("#character-picker-title");
+    await expect(heading).toBeFocused();
+    await expect(heading).toHaveAttribute("aria-describedby", "character-result-count character-match-description");
+    await expect(heading).toHaveAccessibleDescription(`${workCount} · ${workLabel} ${workDescription}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 }

@@ -62,6 +62,19 @@ export function guidanceForRecap(decisions: RecapDecision[]): RecapDecision[] {
   }).slice(0, 3);
 }
 
+export function takeawaysForRecap(route: RouteKey, decisions: RecapDecision[]): RecapDecision[] {
+  // Different stages can teach the same lesson while linking different sources.
+  // Keep the first priority decision for each lesson, then fill from the others.
+  const candidates = [...decisions.filter((item) => item.needsReview), ...decisions.slice().reverse()];
+  const seen = new Set<InsightKey>();
+  return candidates.filter((item) => {
+    const insight = insightKeysByRoute[route][item.index];
+    if (seen.has(insight)) return false;
+    seen.add(insight);
+    return true;
+  }).slice(0, 3);
+}
+
 export function resourceTopicForRoute(route: RouteKey): string {
   if (route === "critical" || route === "general" || route === "eu-mobility") return "work";
   if (route === "protection" || route === "protection-access") return "protection";

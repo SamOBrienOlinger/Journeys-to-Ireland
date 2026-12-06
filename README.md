@@ -91,17 +91,17 @@ Static GitHub Pages entry: `github-pages/fact-or-fiction/`; Next route: `app/fac
 
 **Plan → Prepare → Travel → Arrive → Build a life**
 
-1. **Choose a person.** Browse the carousel or select **View all people**, then use the card's single **Walk with [name]** or **Continue with [name]** action. Filtering announces the matching count and moves focus to the results heading.
+1. **Choose a person.** Browse the carousel or select **View all people**, then use the card's single **Walk with [name]** or **Continue with [name]** action. Filtering announces the matching count, explains why those stories match and moves focus to the results heading. A translated loading message explains the brief wait while saved journeys are read.
 2. **Read the situation.** Each chapter has a compact illustration and the character's circumstances. Essential guidance stays beside the decision. **Reading and learning options** contains audio, reading mode, **With guidance / Try first**, useful words and restart. Choose **Try first** to make a decision before opening the guidance.
 3. **Make and check a decision.** Select a response, then choose **Check decision** to reveal the feedback and stated consequences.
 4. **Learn why it matters.** Read the learning point, common misunderstanding, practical next step and supporting sources. **What if I chose differently?** compares another answer's explanation without changing your saved choice. **Useful words** provides a small glossary with source links.
 5. **Continue through the five stages.** Select **Continue** after checking each decision. At the last stage, select **Complete journey**.
-6. **Reflect and explore further.** Completion leads with takeaways and a decision to revisit, followed by one decision history and relevant sources. Open **Reflection and download** to add a note or export a summary. Optional comparisons pair Kwame with Elena and Mariam with Adama. The completed journey remains available in the local journal.
+6. **Reflect and explore further.** Completion leads with up to three distinct takeaways, prioritising decisions worth reconsidering, and a direct action to revisit one decision. A single closed **Your decisions, explained** section contains the exercise count and five individually expandable decisions; relevant sources remain visible below it. Open **Reflection and download** to add a note or export a summary. Optional comparisons pair Kwame with Elena and Mariam with Adama. The completed journey remains available in the local journal.
 
 > [!TIP]
 > **You can learn by reconsidering.** The chapter navigation and recap let you revisit explored decisions without resetting the attempt. Check a changed answer before completing the journey again. On a phone, open **About [name]** to revisit the character's circumstances and chapters. The five stages stay in sequence; your choices change the feedback and stated consequences.
 
-The recap counts informed decisions in the exercise. **You do not need five correct answers to finish**, and the result does not predict immigration eligibility or a real-world outcome. Reflection questions are unscored and request no personal information.
+The count inside the decision history describes choices in this fictional exercise. **You do not need five correct answers to finish.** It does not measure learning or readiness to immigrate, determine eligibility or predict a real-world outcome. Reflection questions are unscored and request no personal information.
 
 **[See the visual journey guide on the About page →](https://samobrienolinger.github.io/My-New-Life-in-Ireland/about/#how-to-play)**
 
@@ -185,6 +185,8 @@ Each public page has a **Skip to content** link. Its footer also includes **Abou
 | **Return after a story update** | Your reflection and completion date remain available. The journal requests a fresh journey before displaying updated decision explanations. |
 
 Progress stays in that browser and does not automatically synchronise across devices. Clearing the site's browser data removes its local saves. If saving is unavailable, the page explains the limitation and remains usable while it stays open.
+
+**Home, Journal and Change character keep the address and visible screen in sync.** Browser Back and Forward between these screens restore the selected filter or active journey, including answers, checked feedback, answer order, reading preferences and a completed recap or decision being revisited. Restoring a screen does not save a new attempt or update its timestamp. These view snapshots stay in memory while the page is open, including when browser storage is blocked; reloading uses the normal saved-journey flow above. A fresh shared character link selects that person's card without starting a journey. Answers and reflection notes are never added to shared URLs or navigation metadata.
 
 ---
 
