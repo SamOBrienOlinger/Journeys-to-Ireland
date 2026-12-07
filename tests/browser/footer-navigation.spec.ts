@@ -156,7 +156,7 @@ test("all primary footer links resolve under the GitHub Pages base", async ({ pa
   await page.goto("./about/");
   const anchors = page.locator(".footer-navigation a");
   const urls = await anchors.evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).pathname));
-  expect(urls.every((path) => path.startsWith("/My-New-Life-in-Ireland/"))).toBe(true);
+  expect(urls.every((path) => path.startsWith("/") && !path.startsWith("/My-New-Life-in-Ireland/"))).toBe(true);
   await expect(anchors).toHaveCount(7);
 });
 

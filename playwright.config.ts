@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 3,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:4173/My-New-Life-in-Ireland/",
+    baseURL: "http://127.0.0.1:4173/",
     contextOptions: { reducedMotion: "reduce" },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
@@ -20,7 +20,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run preview:pages -- --host 127.0.0.1 --port 4173",
-    url: "http://127.0.0.1:4173/My-New-Life-in-Ireland/",
+    url: "http://127.0.0.1:4173/",
     reuseExistingServer: !process.env.CI,
   },
 });
