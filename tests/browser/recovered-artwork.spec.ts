@@ -62,6 +62,7 @@ test("artwork remains decorative and reflows in RTL at enlarged text size", asyn
   await expect(page.locator("main")).toHaveAttribute("dir", "rtl");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   await expect(page.locator("#home-title")).toBeVisible();
-  await expect(page.locator(".recovered-artwork-gallery")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator(".recovered-artwork-gallery img[alt=\"\"]")).toHaveCount(4);
+  await expect(page.locator(".recovered-artwork-gallery :is(a, button, input, select, [tabindex])")).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 });
