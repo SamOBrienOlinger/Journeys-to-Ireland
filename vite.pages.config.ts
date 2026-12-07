@@ -2,11 +2,9 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 
-const repositoryName = "My-New-Life-in-Ireland";
-
 export default defineConfig({
   root: "github-pages",
-  base: `/${repositoryName}/`,
+  base: "/",
   publicDir: "../public",
   plugins: [react()],
   resolve: {
