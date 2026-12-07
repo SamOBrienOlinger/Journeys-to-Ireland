@@ -49,6 +49,7 @@ import "./engagement.css";
 import "./search/search.css";
 import "./fact-or-fiction/facts.css";
 import "./journey-refinements.css";
+import "./recovered-artwork.css";
 
 const scrollBehavior = (): ScrollBehavior => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
@@ -558,20 +559,12 @@ export default function Home() {
 
   return <main ref={pageRef} lang={language} dir={dir}>
     <SkipLink language={language} targetId="home-title" />
-    <section className="hero-section hero-section-expanded" id="top">
+    <section className="hero-section hero-section-expanded recovered-artwork-hero" id="top">
       <nav className="home-nav" aria-label={`${t.siteName}: ${t.menu}`}><a className="brand-button" href="#top" aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a><div className="nav-links"><a className="nav-link" href={languageHref("resources/", navigationLanguage)}>{t.hub}</a><a className="nav-link" href="#official-guidance">{t.official}</a><a className="nav-link" href={languageHref("fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("about/", navigationLanguage)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "", "home", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} /></nav>
       <div className="hero-content hero-content-expanded">
+        <div className="recovered-hero-copy">
         <p className="eyebrow">{t.heroEyebrow}</p>
         <div className="hero-heading">
-          <img
-            className="hero-mobile-image"
-            src="images/ireland-rural-dublin-hero.webp"
-            alt=""
-            width={1672}
-            height={941}
-            decoding="async"
-            fetchPriority="high"
-          />
           <h1 id="home-title" tabIndex={-1}>{t.heroTitle}</h1>
         </div>
         <div className="hero-copy"><p>{t.heroIntro}</p></div>
@@ -586,6 +579,8 @@ export default function Home() {
           <input id="home-keyword-search" name="q" type="search" autoComplete="off" enterKeyHint="search" placeholder={searchText[language].placeholder} />
           <button type="submit"><span>{searchText[language].submit}</span><ArrowRight size={17} aria-hidden="true" /></button>
         </form>
+        </div>
+        <img className="recovered-hero-art" src="images/dublin-bus.webp" alt="" width={1200} height={800} decoding="async" fetchPriority="high" />
       </div>
     </section>
 
@@ -666,7 +661,14 @@ export default function Home() {
       <a className="primary-button" href={languageHref("fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)} <ArrowRight size={18} aria-hidden="true" /></a>
     </section>
 
-    <section className="hub-preview" id="information-hub-topics" aria-labelledby="hub-title"><div data-reveal="hub-introduction"><p className="eyebrow">{t.afterStory}</p><h2 id="hub-title">{t.practicalTitle}</h2><p>{t.practicalText}</p><a className="primary-button" href={languageHref("resources/", navigationLanguage)}>{t.openHub} <ArrowRight size={18} aria-hidden="true" /></a></div><nav className="hub-topic-grid" data-reveal="hub-topics" aria-label={t.hub}><a href={languageHref("resources/?topic=work#resource-browser", navigationLanguage)}><BriefcaseBusiness aria-hidden="true" /><span>{t.workPermits}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=protection#resource-browser", navigationLanguage)}><ShieldCheck aria-hidden="true" /><span>{t.protectionSafety}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=study#resource-browser", navigationLanguage)}><GraduationCap aria-hidden="true" /><span>{t.studyEducation}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=family#resource-browser", navigationLanguage)}><HeartHandshake aria-hidden="true" /><span>{t.familyCommunity}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=arrival#resource-browser", navigationLanguage)}><MapPin aria-hidden="true" /><span>{t.arrivalRegistration}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=rights#resource-browser", navigationLanguage)}><Scale aria-hidden="true" /><span>{t.rightsAdvice}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a></nav></section>
+    <section className="hub-preview" id="information-hub-topics" aria-labelledby="hub-title"><div data-reveal="hub-introduction"><p className="eyebrow">{t.afterStory}</p><h2 id="hub-title">{t.practicalTitle}</h2><p>{t.practicalText}</p><a className="primary-button" href={languageHref("resources/", navigationLanguage)}>{t.openHub} <ArrowRight size={18} aria-hidden="true" /></a></div><nav className="hub-topic-grid" data-reveal="hub-topics" aria-label={t.hub}><a href={languageHref("resources/?topic=work#resource-browser", navigationLanguage)}><BriefcaseBusiness aria-hidden="true" /><span>{t.workPermits}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=protection#resource-browser", navigationLanguage)}><ShieldCheck aria-hidden="true" /><span>{t.protectionSafety}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=study#resource-browser", navigationLanguage)}><GraduationCap aria-hidden="true" /><span>{t.studyEducation}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=family#resource-browser", navigationLanguage)}><HeartHandshake aria-hidden="true" /><span>{t.familyCommunity}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=arrival#resource-browser", navigationLanguage)}><MapPin aria-hidden="true" /><span>{t.arrivalRegistration}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=rights#resource-browser", navigationLanguage)}><Scale aria-hidden="true" /><span>{t.rightsAdvice}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a></nav>
+      {/* Supplementary artwork evokes everyday life; no essential information is conveyed by these decorative images. */}
+      <div className="recovered-artwork-gallery">
+        {["oconnell-street", "hapenny-bridge", "cork-river-lee", "irish-village"].map((scene) => (
+          <img key={scene} src={`images/recovered/${scene}.webp`} alt="" width={1200} height={675} loading="lazy" decoding="async" />
+        ))}
+      </div>
+    </section>
 
     <section className="guidance-section" id="official-guidance"><div className="guidance-intro" data-reveal="guidance-introduction"><p className="eyebrow">{t.checkEyebrow}</p><h2 id="official-guidance-title" tabIndex={-1}>{t.checkTitle}</h2><p>{t.checkText}</p><a className="source-method-link" href={languageHref("about/#source-method", navigationLanguage)}>{learning.sourceMethodLink}</a></div><div className="source-list source-list-detailed">{officialSources.map(([label, description, href], index) => <a href={href} target="_blank" rel="noreferrer" key={href}><span><strong>{label}</strong><small>{language === "en" ? description : officialSourceDescriptions[language][index]}</small></span><ExternalLink size={17} aria-hidden="true" /></a>)}</div></section>
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="home" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
