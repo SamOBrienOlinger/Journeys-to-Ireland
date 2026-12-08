@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+import { stepsByRoute } from "../../app/journey-data";
+
+test("homepage, Information Hub and Elena explanation render from root-path modules", async ({ page, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("response", response => {
+    const url = new URL(response.url());
+    if (url.origin === origin && ["script", "stylesheet"].includes(response.request().resourceType()) && response.status() >= 400) {
+      errors.push(`${response.status()} ${url.href}`);
+    }
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, selector] of [
+    ["./?lang=en", "#home-title"],
+    ["./resources/?lang=en", ".resource-card"],
+    ["./explanations/?character=elena&stage=3&lang=en", "#explanation-title"],
+  ]) {
+    const response = await page.goto(route);
+    expect(response?.ok(), route).toBe(true);
+    expect(new URL(page.url()).origin, route).toBe(origin);
+    await expect(page.locator(selector).first()).toBeVisible();
+    const scripts = await page.locator('script[type="module"][src]').evaluateAll(nodes =>
+      nodes.map(node => (node as HTMLScriptElement).src));
+    expect(scripts.length, route).toBeGreaterThan(0);
+    for (const src of scripts) {
+      const url = new URL(src);
+      expect(url.origin).toBe(origin);
+      expect(url.pathname).toMatch(/^\/assets\//);
+      expect(url.pathname).not.toContain("/My-New-Life-in-Ireland/");
+    }
+    if (selector === "#home-title") {
+      const hero = page.locator("#top .hero-mobile-image");
+      await expect(hero).toHaveAttribute("src", "images/ireland-rural-dublin-hero.webp");
+      await expect.poll(() => hero.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+    }
+    if (selector === ".resource-card") await expect(page.locator(selector)).toHaveCount(40);
+    if (selector === "#explanation-title") await expect(page.locator(selector)).toHaveText(stepsByRoute["eu-mobility"][2].title);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("production HTTP redirects to the canonical HTTPS origin", async ({ baseURL }) => {
+  if (!process.env.TEST_BASE_URL) return; // Local preview is intentionally HTTP.
+  const canonical = "https://journeystoireland.socialfabricsoftware.com";
+  expect(new URL(baseURL!).origin).toBe(canonical);
+  const response = await fetch(canonical.replace("https:", "http:") + "/", {
+    redirect: "manual", signal: AbortSignal.timeout(20000),
+  });
+  expect([301, 302, 307, 308]).toContain(response.status);
+  expect(new URL(response.headers.get("location")!, canonical).origin).toBe(canonical);
+});
