@@ -401,8 +401,8 @@ To use the learning experience, [visit the live website](https://journeystoirela
 Requires Git, Node.js `>=22.13.0`, npm and a Bash-compatible shell. On Windows, use WSL for the shell scripts and POSIX-style environment assignments in the package commands.
 
 ```bash
-git clone https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland.git
-cd My-New-Life-in-Ireland
+git clone https://github.com/SamOBrienOlinger/Journeys-to-Ireland.git
+cd Journeys-to-Ireland
 npm ci
 npm run dev
 ```
@@ -478,7 +478,7 @@ Generate fresh results from the revision you are working on; historical test rep
 
 GitHub Pages uses `npm run build:pages`, [vite.pages.config.ts](vite.pages.config.ts) and [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). Home, About and Resources have static entry points under [github-pages/](github-pages/); output goes to `dist-pages/`.
 
-The intended canonical production address is `https://journeystoireland.socialfabricsoftware.com/`. Pages builds use the root base path (`/`). Configure the custom domain in GitHub Settings → Pages and the corresponding DNS CNAME at the DNS provider; an Actions-based deployment does not require a repository CNAME file. Verify DNS, HTTPS and rendered production routes before publishing new links. Browser-local progress is origin-specific and will not automatically transfer to the new hostname. The GitHub repository retains its current name until the rename is performed; repository clone and support links remain valid for that name.
+The canonical production address is `https://journeystoireland.socialfabricsoftware.com/`. Pages builds use the root base path (`/`). Configure the custom domain in GitHub Settings → Pages and the corresponding DNS CNAME at the DNS provider; an Actions-based deployment does not require a repository CNAME file. Verify DNS, HTTPS and rendered production routes before publishing new links. Browser-local progress is origin-specific and will not automatically transfer to the new hostname. The repository is now named `Journeys-to-Ireland`. Existing local clones can update their remote with `git remote set-url origin https://github.com/SamOBrienOlinger/Journeys-to-Ireland.git`. Renaming the repository does not change the custom-domain browser origin or its saved progress.
 
 `npm run build` is the separate Vinext/Sites build. Its wrapper requires a shell environment with GNU `timeout`; it is not interchangeable with the static Pages build.
 
@@ -496,7 +496,7 @@ The intended canonical production address is `https://journeystoireland.socialfa
 
 ## Support
 
-**[Report a problem or suggest an improvement →](https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/issues)**
+**[Report a problem or suggest an improvement →](https://github.com/SamOBrienOlinger/Journeys-to-Ireland/issues)**
 
 Include the affected page or command, steps to reproduce and expected behaviour. For a display or language issue, include the browser, device and selected language. Repository maintained in [Sam O’Brien-Olinger's GitHub account](https://github.com/SamOBrienOlinger). Any proposed reuse or redistribution remains subject to the licence terms below.
 
@@ -513,7 +513,7 @@ The character portraits were generated with Create Image. The initial artwork us
 
 Design decisions, original feature notes, historical testing evidence and detailed acknowledgements remain available in the preserved project record:
 
-- [README.md · original project record](https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/blob/5dd9d57ca44dbffa7fea799d961f856331f3818c/README.md)
+- [README.md · original project record](https://github.com/SamOBrienOlinger/Journeys-to-Ireland/blob/5dd9d57ca44dbffa7fea799d961f856331f3818c/README.md)
 
 </details>
 
