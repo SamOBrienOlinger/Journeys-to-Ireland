@@ -23,9 +23,11 @@ test("homepage, Information Hub and Elena explanation render from root-path modu
     await expect(page.locator(selector).first()).toBeVisible();
     const scripts = await page.locator('script[type="module"][src]').evaluateAll(nodes =>
       nodes.map(node => (node as HTMLScriptElement).src));
-    expect(scripts.length, route).toBeGreaterThan(0);
-    for (const src of scripts) {
-      const url = new URL(src);
+    // Cloudflare can inject its own analytics beacon; it is not an app module.
+    const appScripts = scripts.map(src => new URL(src)).filter(url =>
+      url.origin !== "https://static.cloudflareinsights.com");
+    expect(appScripts.length, route + ": application module entrypoint").toBeGreaterThan(0);
+    for (const url of appScripts) {
       expect(url.origin).toBe(origin);
       expect(url.pathname).toMatch(/^\/assets\//);
       expect(url.pathname).not.toContain("/My-New-Life-in-Ireland/");
