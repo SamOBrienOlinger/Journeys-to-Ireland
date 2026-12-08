@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/">
-    <img src="public/images/dublin-bus.webp" width="880" alt="Illustration of passengers on the upper deck of a Dublin bus.">
+    <img src="public/images/ireland-rural-dublin-hero.webp" width="880" alt="Visit Journeys to Ireland: eight people walking beside a river, with rural fields on the left and Dublin landmarks on the right.">
   </a>
 </p>
 
