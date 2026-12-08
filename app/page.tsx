@@ -559,12 +559,20 @@ export default function Home() {
 
   return <main ref={pageRef} lang={language} dir={dir}>
     <SkipLink language={language} targetId="home-title" />
-    <section className="hero-section hero-section-expanded recovered-artwork-hero" id="top">
+    <section className="hero-section hero-section-expanded" id="top">
       <nav className="home-nav" aria-label={`${t.siteName}: ${t.menu}`}><a className="brand-button" href="#top" aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a><div className="nav-links"><a className="nav-link" href={languageHref("resources/", navigationLanguage)}>{t.hub}</a><a className="nav-link" href="#official-guidance">{t.official}</a><a className="nav-link" href={languageHref("fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("about/", navigationLanguage)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "", "home", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} /></nav>
       <div className="hero-content hero-content-expanded">
-        <div className="recovered-hero-copy">
         <p className="eyebrow">{t.heroEyebrow}</p>
         <div className="hero-heading">
+          <img
+            className="hero-mobile-image"
+            src="images/ireland-rural-dublin-hero.webp"
+            alt=""
+            width={1672}
+            height={941}
+            decoding="async"
+            fetchPriority="high"
+          />
           <h1 id="home-title" tabIndex={-1}>{t.heroTitle}</h1>
         </div>
         <div className="hero-copy"><p>{t.heroIntro}</p></div>
@@ -579,8 +587,6 @@ export default function Home() {
           <input id="home-keyword-search" name="q" type="search" autoComplete="off" enterKeyHint="search" placeholder={searchText[language].placeholder} />
           <button type="submit"><span>{searchText[language].submit}</span><ArrowRight size={17} aria-hidden="true" /></button>
         </form>
-        </div>
-        <img className="recovered-hero-art" src="images/dublin-bus.webp" alt="" width={1200} height={800} decoding="async" fetchPriority="high" />
       </div>
     </section>
 
@@ -667,6 +673,7 @@ export default function Home() {
         {["oconnell-street", "hapenny-bridge", "cork-river-lee", "irish-village"].map((scene) => (
           <img key={scene} src={`images/recovered/${scene}.webp`} alt="" width={1200} height={675} loading="lazy" decoding="async" />
         ))}
+        <img className="recovered-bus-art" src="images/dublin-bus.webp" alt="" width={1200} height={800} loading="lazy" decoding="async" />
       </div>
     </section>
 
