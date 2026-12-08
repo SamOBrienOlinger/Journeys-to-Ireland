@@ -16,7 +16,11 @@ permissions:
 jobs:
   verify-live:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
-    name: Audit currently published HTTPS site (not PR code)
+    name: Audit live HTTPS site (${{ matrix.browser }})
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -31,13 +35,13 @@ jobs:
           node-version: 22.13.0
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Confirm live TLS, rendered routes, restored hero and assets
-        run: npx playwright test tests/browser/production-smoke.spec.ts --project=chromium --retries=0
+        run: npx playwright test tests/browser/production-smoke.spec.ts --project=${{ matrix.browser }} --retries=0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: production-domain-evidence
+          name: production-domain-evidence-${{ matrix.browser }}
           path: |
             playwright-report/
             test-results/
