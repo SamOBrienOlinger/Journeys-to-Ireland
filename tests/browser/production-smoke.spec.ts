@@ -55,7 +55,7 @@ test("production HTTP redirects to the canonical HTTPS origin", async ({ baseURL
 });
 
 // Verify the actual legacy addresses, not just the custom-domain homepage.
-for (const project of ["Journeys-to-Ireland", "My-New-Life-in-Ireland"]) {
+for (const project of ["Journeys-to-Ireland"]) {
   test(`legacy Pages project ${project} redirects to the canonical route`, async ({ baseURL }) => {
     test.skip(!process.env.TEST_BASE_URL, "Production-only redirect audit");
     for (const route of ["", "resources/?lang=en"]) {
@@ -69,3 +69,24 @@ for (const project of ["Journeys-to-Ireland", "My-New-Life-in-Ireland"]) {
     }
   });
 }
+
+// GitHub documents that project-site URLs are not automatically redirected
+// after a repository rename. Report the retired address separately; a 404
+// is a recorded compatibility limitation, never a successful redirect.
+test("report the retired pre-rename Pages address", async ({ baseURL }) => {
+  test.skip(!process.env.TEST_BASE_URL, "Production-only compatibility audit");
+  for (const route of ["", "resources/?lang=en"]) {
+    const retired = new URL(route, "https://samobrienolinger.github.io/My-New-Life-in-Ireland/");
+    const response = await fetch(retired, { redirect: "manual", signal: AbortSignal.timeout(20000) });
+    if (response.status === 404) {
+      const description = retired.href + " returns HTTP 404 (retired repository path; not redirected)";
+      test.info().annotations.push({ type: "known-legacy-limitation", description });
+      console.warn(description);
+      continue;
+    }
+    expect([301, 302, 307, 308], retired.href).toContain(response.status);
+    const final = await fetch(retired, { redirect: "follow", signal: AbortSignal.timeout(20000) });
+    expect(final.ok, retired.href).toBe(true);
+    expect(final.url, retired.href).toBe(new URL(route, baseURL!).href);
+  }
+});
