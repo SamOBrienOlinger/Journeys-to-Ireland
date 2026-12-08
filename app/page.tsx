@@ -49,7 +49,9 @@ import "./engagement.css";
 import "./search/search.css";
 import "./fact-or-fiction/facts.css";
 import "./journey-refinements.css";
-import "./recovered-artwork.css";
+import "./editorial-artwork.css";
+import { EditorialIllustration } from "./editorial-illustration";
+import { illustrations } from "./illustrations";
 
 const scrollBehavior = (): ScrollBehavior => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
@@ -482,7 +484,7 @@ export default function Home() {
             {!completed && step ? <>
               <div className="progress-row"><span id="stage-progress">{controls.stage} {stepIndex + 1} {t.of} {steps.length} · {step.stage}</span><span aria-hidden="true">{Math.round(((stepIndex + 1) / steps.length) * 100)}%</span></div>
               <Progress value={((stepIndex + 1) / steps.length) * 100} aria-label={t.progress} aria-valuetext={`${controls.stage} ${stepIndex + 1} ${t.of} ${steps.length}: ${step.stage}`} />
-              <ChapterBanner index={stepIndex} stage={step.stage} language={language} />
+              <ChapterBanner route={character.route} index={stepIndex} stage={step.stage} language={language} />
               <div className="decision-heading">
                 <div className="decision-kicker"><p className="eyebrow">{step.eyebrow}</p><span>{step.stage}</span></div>
                 <h2 id="decision-title" ref={stageHeadingRef} tabIndex={-1} aria-describedby="stage-progress">{step.title}</h2><p className="scene" data-stage-copy>{step.scene}</p>
@@ -547,6 +549,7 @@ export default function Home() {
               <JourneyRecap character={character} steps={steps} answers={answers} checkedSteps={checkedSteps} language={language} navigationLanguage={navigationLanguage} onRevisit={(index) => revisitDecision(index)}>
                 <JourneyJournalEntry characterId={character.id} journal={journal} language={language} showDecisions={false} />
               </JourneyRecap>
+              <EditorialIllustration artwork={illustrations.hapennyBridge} className="editorial-artwork--reflection" />
               <JourneyComparison characterId={character.id} completedIds={completedCharacters} language={language} onExplore={startCharacter} />
               <div className="completion-actions"><button className="primary-button" type="button" onClick={() => resetJourney("#choose-character")}><RotateCcw size={17} aria-hidden="true" /> {t.chooseAnother}</button><a className="quiet-button" href={languageHref(`resources/?topic=${resourceTopicForRoute(character.route)}#resource-browser`, navigationLanguage)}><BookOpen size={17} aria-hidden="true" />{t.openIrelandHub}</a></div>
             </div>}
@@ -566,7 +569,8 @@ export default function Home() {
         <div className="hero-heading">
           <img
             className="hero-mobile-image"
-            src="images/ireland-rural-dublin-hero.webp"
+            src={illustrations.hero.src}
+            data-illustration-collection={illustrations.hero.collection}
             alt=""
             width={1672}
             height={941}
@@ -668,13 +672,6 @@ export default function Home() {
     </section>
 
     <section className="hub-preview" id="information-hub-topics" aria-labelledby="hub-title"><div data-reveal="hub-introduction"><p className="eyebrow">{t.afterStory}</p><h2 id="hub-title">{t.practicalTitle}</h2><p>{t.practicalText}</p><a className="primary-button" href={languageHref("resources/", navigationLanguage)}>{t.openHub} <ArrowRight size={18} aria-hidden="true" /></a></div><nav className="hub-topic-grid" data-reveal="hub-topics" aria-label={t.hub}><a href={languageHref("resources/?topic=work#resource-browser", navigationLanguage)}><BriefcaseBusiness aria-hidden="true" /><span>{t.workPermits}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=protection#resource-browser", navigationLanguage)}><ShieldCheck aria-hidden="true" /><span>{t.protectionSafety}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=study#resource-browser", navigationLanguage)}><GraduationCap aria-hidden="true" /><span>{t.studyEducation}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=family#resource-browser", navigationLanguage)}><HeartHandshake aria-hidden="true" /><span>{t.familyCommunity}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=arrival#resource-browser", navigationLanguage)}><MapPin aria-hidden="true" /><span>{t.arrivalRegistration}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=rights#resource-browser", navigationLanguage)}><Scale aria-hidden="true" /><span>{t.rightsAdvice}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a></nav>
-      {/* Supplementary artwork evokes everyday life; no essential information is conveyed by these decorative images. */}
-      <div className="recovered-artwork-gallery">
-        {["oconnell-street", "hapenny-bridge", "cork-river-lee", "irish-village"].map((scene) => (
-          <img key={scene} src={`images/recovered/${scene}.webp`} alt="" width={1200} height={675} loading="lazy" decoding="async" />
-        ))}
-        <img className="recovered-bus-art" src="images/dublin-bus.webp" alt="" width={1200} height={800} loading="lazy" decoding="async" />
-      </div>
     </section>
 
     <section className="guidance-section" id="official-guidance"><div className="guidance-intro" data-reveal="guidance-introduction"><p className="eyebrow">{t.checkEyebrow}</p><h2 id="official-guidance-title" tabIndex={-1}>{t.checkTitle}</h2><p>{t.checkText}</p><a className="source-method-link" href={languageHref("about/#source-method", navigationLanguage)}>{learning.sourceMethodLink}</a></div><div className="source-list source-list-detailed">{officialSources.map(([label, description, href], index) => <a href={href} target="_blank" rel="noreferrer" key={href}><span><strong>{label}</strong><small>{language === "en" ? description : officialSourceDescriptions[language][index]}</small></span><ExternalLink size={17} aria-hidden="true" /></a>)}</div></section>

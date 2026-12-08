@@ -92,12 +92,26 @@ test("completion uses answer identities, focuses the summary and removes the unf
   await begin(page);
   for (const [index, step] of stepsByRoute.critical.entries()) {
     await expectStageFocus(page, step.title);
+    const art = page.locator(".chapter-banner img");
+    if (index < 4) {
+      await expect(art).toHaveAttribute("src", `images/chapters/${["plan", "prepare", "travel", "arrive"][index]}.webp`);
+      await expect(art).toHaveAttribute("data-illustration-collection", "experiences");
+      await expect.poll(() => art.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+    } else {
+      await expect(art).toHaveCount(0);
+    }
+    await expect(page.locator('img[src*="build-a-life.webp"]')).toHaveCount(0);
     await radio(page, index, step.choices.find((choice) => choice.correct)!.id).click();
     await nextAction(page).click();
     await nextAction(page).click();
   }
   await expect(page.locator("#completion-title")).toBeFocused();
   await expect(page.locator(".completion-card")).toContainText("5 of 5");
+  const reflection = page.locator(".completion-card .editorial-artwork--reflection");
+  await expect(reflection).toHaveAttribute("src", "images/recovered/hapenny-bridge.webp");
+  await reflection.scrollIntoViewIfNeeded();
+  await expect.poll(() => reflection.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+  await expect(reflection).toHaveAttribute("alt", "");
   const saved = await page.evaluate(() => ({
     journeys: JSON.parse(localStorage.getItem("mnli-journey-progress")!).journeys,
     completed: JSON.parse(localStorage.getItem("mnli-completed-journeys")!),

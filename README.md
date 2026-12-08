@@ -535,3 +535,8 @@ See [LICENSE.md](LICENSE.md) for the project’s proprietary terms.
   <a href="https://journeystoireland.socialfabricsoftware.com/resources/">Visit the Information Hub</a> ·
   <a href="#journeys-to-ireland">Back to top ↑</a>
 </p>
+
+
+### Editorial illustration collections
+
+See the [People, Places and Experiences illustration guide](public/images/README.md) for the current asset inventory, placement rules, route-aware decisions and planned illustration briefs.

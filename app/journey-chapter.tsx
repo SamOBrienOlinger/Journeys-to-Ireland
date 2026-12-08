@@ -2,15 +2,16 @@ import { BookOpen, Check, ChevronDown, Circle, Compass, MapPin } from "lucide-re
 import { CharacterPortrait } from "./character-portrait";
 import { engagementCopy } from "./engagement-copy";
 import { localRoute, ui, type Language } from "./i18n";
-import type { Character, Step } from "./journey-data";
+import type { Character, RouteKey, Step } from "./journey-data";
+import { EditorialIllustration } from "./editorial-illustration";
+import { chapterIllustration } from "./illustrations";
 
-const chapterImages = ["plan", "prepare", "travel", "arrive", "build-a-life"] as const;
-const chapterPositions = ["50% 57%", "50% 57%", "50% 48%", "50% 55%", "50% 45%"] as const;
-
-export function ChapterBanner({ index, stage, language }: { index: number; stage: string; language: Language }) {
+export function ChapterBanner({ route, index, stage, language }: { route: RouteKey; index: number; stage: string; language: Language }) {
   const copy = engagementCopy(language);
+  const artwork = chapterIllustration(route, index);
+  if (!artwork) return null;
   return <figure className="chapter-banner" aria-hidden="true">
-    <img src={`images/chapters/${chapterImages[index]}.webp`} width={1200} height={800} alt="" decoding="async" style={{ objectPosition: chapterPositions[index] }} />
+    <EditorialIllustration artwork={artwork} loading="eager" />
     <figcaption><BookOpen size={15} /><span>{copy.chapter} {index + 1}</span><span className="chapter-banner-divider" />{stage}</figcaption>
   </figure>;
 }
