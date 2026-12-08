@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/#choose-character"><strong>Start a character journey →</strong></a>
+  <a href="https://journeystoireland.socialfabricsoftware.com/#choose-character"><strong>Start a character journey →</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/resources/"><strong>Explore the Information Hub →</strong></a>
+  <a href="https://journeystoireland.socialfabricsoftware.com/resources/"><strong>Explore the Information Hub →</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/">
+  <a href="https://journeystoireland.socialfabricsoftware.com/">
     <img src="public/images/ireland-rural-dublin-hero.webp" width="880" alt="Visit Journeys to Ireland: eight people walking beside a river, with rural fields on the left and Dublin landmarks on the right.">
   </a>
 </p>
@@ -28,8 +28,8 @@
 
 <p align="center">
   <a href="#using-the-project">Start here</a> ·
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/search/">Search the site</a> ·
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/fact-or-fiction/">Fact or Fiction</a> ·
+  <a href="https://journeystoireland.socialfabricsoftware.com/search/">Search the site</a> ·
+  <a href="https://journeystoireland.socialfabricsoftware.com/fact-or-fiction/">Fact or Fiction</a> ·
   <a href="#how-a-journey-works">Journey guide</a> ·
   <a href="#meet-the-characters">Characters</a> ·
   <a href="#languages">🌐 Languages</a> ·
@@ -67,15 +67,15 @@ The same seven navigation links now appear in the mobile menu and every page foo
 
 | Start here | What you can do |
 | --- | --- |
-| **[Follow a character](https://samobrienolinger.github.io/My-New-Life-in-Ireland/#choose-character)** | Meet one of twelve fictional people and consider the decisions in their five-stage journey. |
-| **[Try the route finder](https://samobrienolinger.github.io/My-New-Life-in-Ireland/#route-finder)** | Filter characters by a broad reason for moving, such as work, study or family. This is an educational filter, not an eligibility checker. |
-| **[Browse the Information Hub](https://samobrienolinger.github.io/My-New-Life-in-Ireland/resources/)** | Search official and specialist resources, or filter by topic to find a useful starting point. |
-| **[Fact or Fiction](https://samobrienolinger.github.io/My-New-Life-in-Ireland/fact-or-fiction/)** | Reveal answers to ten commonly repeated claims; search by topic and check the original Irish sources. |
-| **[Search the site](https://samobrienolinger.github.io/My-New-Life-in-Ireland/search/)** | Find a character, decision-stage explanation, myth-buster, Information Hub resource or learning topic with keywords. |
+| **[Follow a character](https://journeystoireland.socialfabricsoftware.com/#choose-character)** | Meet one of twelve fictional people and consider the decisions in their five-stage journey. |
+| **[Try the route finder](https://journeystoireland.socialfabricsoftware.com/#route-finder)** | Filter characters by a broad reason for moving, such as work, study or family. This is an educational filter, not an eligibility checker. |
+| **[Browse the Information Hub](https://journeystoireland.socialfabricsoftware.com/resources/)** | Search official and specialist resources, or filter by topic to find a useful starting point. |
+| **[Fact or Fiction](https://journeystoireland.socialfabricsoftware.com/fact-or-fiction/)** | Reveal answers to ten commonly repeated claims; search by topic and check the original Irish sources. |
+| **[Search the site](https://journeystoireland.socialfabricsoftware.com/search/)** | Find a character, decision-stage explanation, myth-buster, Information Hub resource or learning topic with keywords. |
 
 ### Search and direct explanations
 
-The [Search page](https://samobrienolinger.github.io/My-New-Life-in-Ireland/search/) uses a compact, browser-local index generated from the site's actual characters, stage content, decision feedback, Fact or Fiction summaries, practical resource catalogue and About/learning sections. It supports multi-word terms, Unicode scripts, case and accent differences, result excerpts, highlighted matches and section filters. Common English question words and useful aliases allow searches such as **“How do I get a PPS number?”**, **“PPSN”** and **“work permit”**. Matching title terms rank ahead of incidental mentions in story content. The same matching helpers support the hub and fact-check filters. No claim is made that every natural-language question is understood.
+The [Search page](https://journeystoireland.socialfabricsoftware.com/search/) uses a compact, browser-local index generated from the site's actual characters, stage content, decision feedback, Fact or Fiction summaries, practical resource catalogue and About/learning sections. It supports multi-word terms, Unicode scripts, case and accent differences, result excerpts, highlighted matches and section filters. Common English question words and useful aliases allow searches such as **“How do I get a PPS number?”**, **“PPSN”** and **“work permit”**. Matching title terms rank ahead of incidental mentions in story content. The same matching helpers support the hub and fact-check filters. No claim is made that every natural-language question is understood.
 
 Decision-stage matches open a **read-only explanation** at `explanations/?character=elena&stage=3&lang=en`. This view includes fictional context, the stage's guidance, choices, explanations and sources, with an action to explore the full journey. Reading it does not read or change saved answers, progress or journal notes; stages in the interactive journey remain sequential. Fact or Fiction links expand the relevant evidence card, and Information Hub links open a filtered resource listing.
 
@@ -103,7 +103,7 @@ Static GitHub Pages entry: `github-pages/fact-or-fiction/`; Next route: `app/fac
 
 The count inside the decision history describes choices in this fictional exercise. **You do not need five correct answers to finish.** It does not measure learning or readiness to immigrate, determine eligibility or predict a real-world outcome. Reflection questions are unscored and request no personal information.
 
-**[See the visual journey guide on the About page →](https://samobrienolinger.github.io/My-New-Life-in-Ireland/about/#how-to-play)**
+**[See the visual journey guide on the About page →](https://journeystoireland.socialfabricsoftware.com/about/#how-to-play)**
 
 ## Meet the characters
 
@@ -128,7 +128,7 @@ The count inside the decision history describes choices in this fictional exerci
 </p>
 
 <p align="center">
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/#choose-character"><strong>Meet all 12 people and choose a journey →</strong></a>
+  <a href="https://journeystoireland.socialfabricsoftware.com/#choose-character"><strong>Meet all 12 people and choose a journey →</strong></a>
 </p>
 
 The characters are fictional composites, not real-person testimony or representatives of every migrant's experience. Comparing their journeys is an opportunity to examine how personal circumstances and institutional requirements shape the available options. Choices do not imply complete control over migration outcomes.
@@ -145,7 +145,7 @@ The characters are fictional composites, not real-person testimony or representa
 
 The **Information Hub contains 40 resources**, including 14 Citizens Information moving guides. Use its search and topic filters, or begin with the [Moving to Ireland overview](https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/). Returning-home guidance addresses Irish citizens; it is not an additional fictional character route.
 
-**[Open the Information Hub →](https://samobrienolinger.github.io/My-New-Life-in-Ireland/resources/)**
+**[Open the Information Hub →](https://journeystoireland.socialfabricsoftware.com/resources/)**
 
 <a name="language-and-reading"></a>
 
@@ -234,7 +234,7 @@ After the relevant activities, learners should be able to demonstrate the follow
 | **Apply a principle to a fresh situation** | Explain a response to an unfamiliar vignette and identify missing information or a needed source check. |
 | **Recognise the exercise's limits** | Explain why a fictional case cannot determine a real person's status or outcome, and identify an appropriate next question or source. |
 
-**[Read the shorter overview on the About page →](https://samobrienolinger.github.io/My-New-Life-in-Ireland/about/#learning-methodology)**
+**[Read the shorter overview on the About page →](https://journeystoireland.socialfabricsoftware.com/about/#learning-methodology)**
 
 <details>
 <summary><strong>Explore three teaching examples: work routes, recruitment and access</strong></summary>
@@ -335,7 +335,7 @@ A consultation date records a limited retrieval and subject check. It is **not**
 
 The project offers opportunities for discussion, comparison and information literacy. Legal/content review, lived-experience input and learner evaluation remain necessary to establish accuracy, relevance and educational benefit. Improved attitudes or behaviour are not claimed as measured outcomes.
 
-**[Read about the project and editorial approach](https://samobrienolinger.github.io/My-New-Life-in-Ireland/about/)** · **[Inspect the source record](app/source-info.ts)**
+**[Read about the project and editorial approach](https://journeystoireland.socialfabricsoftware.com/about/)** · **[Inspect the source record](app/source-info.ts)**
 
 <details>
 <summary><strong>Read the source-review details, educational rationale and related projects</strong></summary>
@@ -391,7 +391,7 @@ Potential contributions include facilitated discussion, a more nuanced compariso
 
 **For developers and maintainers.** Built with **React, TypeScript and Vite**, with a separate static build for GitHub Pages.
 
-To use the learning experience, [visit the live website](https://samobrienolinger.github.io/My-New-Life-in-Ireland/). Local setup, test commands and publishing details are below. Repository access and any proposed reuse remain subject to [LICENSE.md](LICENSE.md).
+To use the learning experience, [visit the live website](https://journeystoireland.socialfabricsoftware.com/). Local setup, test commands and publishing details are below. Repository access and any proposed reuse remain subject to [LICENSE.md](LICENSE.md).
 
 <details>
 <summary><strong>Open local setup, repository guide, checks and deployment</strong></summary>
@@ -401,8 +401,8 @@ To use the learning experience, [visit the live website](https://samobrienolinge
 Requires Git, Node.js `>=22.13.0`, npm and a Bash-compatible shell. On Windows, use WSL for the shell scripts and POSIX-style environment assignments in the package commands.
 
 ```bash
-git clone https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland.git
-cd My-New-Life-in-Ireland
+git clone https://github.com/SamOBrienOlinger/Journeys-to-Ireland.git
+cd Journeys-to-Ireland
 npm ci
 npm run dev
 ```
@@ -478,6 +478,8 @@ Generate fresh results from the revision you are working on; historical test rep
 
 GitHub Pages uses `npm run build:pages`, [vite.pages.config.ts](vite.pages.config.ts) and [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). Home, About and Resources have static entry points under [github-pages/](github-pages/); output goes to `dist-pages/`.
 
+The canonical production address is `https://journeystoireland.socialfabricsoftware.com/`. Pages builds use the root base path (`/`). Configure the custom domain in GitHub Settings → Pages and the corresponding DNS CNAME at the DNS provider; an Actions-based deployment does not require a repository CNAME file. Verify DNS, HTTPS and rendered production routes before publishing new links. Browser-local progress is origin-specific and will not automatically transfer to the new hostname. The repository is now named `Journeys-to-Ireland`. Existing local clones can update their remote with `git remote set-url origin https://github.com/SamOBrienOlinger/Journeys-to-Ireland.git`. Renaming the repository does not change the custom-domain browser origin or its saved progress.
+
 `npm run build` is the separate Vinext/Sites build. Its wrapper requires a shell environment with GNU `timeout`; it is not interchangeable with the static Pages build.
 
 </details>
@@ -494,7 +496,7 @@ GitHub Pages uses `npm run build:pages`, [vite.pages.config.ts](vite.pages.confi
 
 ## Support
 
-**[Report a problem or suggest an improvement →](https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/issues)**
+**[Report a problem or suggest an improvement →](https://github.com/SamOBrienOlinger/Journeys-to-Ireland/issues)**
 
 Include the affected page or command, steps to reproduce and expected behaviour. For a display or language issue, include the browser, device and selected language. Repository maintained in [Sam O’Brien-Olinger's GitHub account](https://github.com/SamOBrienOlinger). Any proposed reuse or redistribution remains subject to the licence terms below.
 
@@ -511,7 +513,7 @@ The character portraits were generated with Create Image. The initial artwork us
 
 Design decisions, original feature notes, historical testing evidence and detailed acknowledgements remain available in the preserved project record:
 
-- [README.md · original project record](https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/blob/5dd9d57ca44dbffa7fea799d961f856331f3818c/README.md)
+- [README.md · original project record](https://github.com/SamOBrienOlinger/Journeys-to-Ireland/blob/5dd9d57ca44dbffa7fea799d961f856331f3818c/README.md)
 
 </details>
 
@@ -519,7 +521,7 @@ Design decisions, original feature notes, historical testing evidence and detail
 
 Copyright © 2026 Sam O’Brien-Olinger. All rights reserved for original Journeys to Ireland™ materials, including the source code, written content, fictional characters and narratives, decision pathways, educational materials, artwork, visual identity and interface designs.
 
-You may use the [live website](https://samobrienolinger.github.io/My-New-Life-in-Ireland/) as intended. [GitHub’s Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users) govern viewing and forking this public repository through GitHub.
+You may use the [live website](https://journeystoireland.socialfabricsoftware.com/) as intended. [GitHub’s Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users) govern viewing and forking this public repository through GitHub.
 
 For other copying, adaptation, redistribution, rehosting or commercial reuse of original project materials, obtain prior written permission from the relevant rights holder unless an applicable licence or law permits it. Third-party materials are governed by their own licences and terms.
 
@@ -529,7 +531,7 @@ See [LICENSE.md](LICENSE.md) for the project’s proprietary terms.
 
 <p align="center">
   <strong>Explore another person's circumstances. Keep asking questions.</strong><br>
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/#choose-character">Choose a character</a> ·
-  <a href="https://samobrienolinger.github.io/My-New-Life-in-Ireland/resources/">Visit the Information Hub</a> ·
+  <a href="https://journeystoireland.socialfabricsoftware.com/#choose-character">Choose a character</a> ·
+  <a href="https://journeystoireland.socialfabricsoftware.com/resources/">Visit the Information Hub</a> ·
   <a href="#journeys-to-ireland">Back to top ↑</a>
 </p>
