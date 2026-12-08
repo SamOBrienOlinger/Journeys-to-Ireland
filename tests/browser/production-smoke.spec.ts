@@ -53,3 +53,19 @@ test("production HTTP redirects to the canonical HTTPS origin", async ({ baseURL
   expect([301, 302, 307, 308]).toContain(response.status);
   expect(new URL(response.headers.get("location")!, canonical).origin).toBe(canonical);
 });
+
+// Verify the actual legacy addresses, not just the custom-domain homepage.
+for (const project of ["Journeys-to-Ireland", "My-New-Life-in-Ireland"]) {
+  test(`legacy Pages project ${project} redirects to the canonical route`, async ({ baseURL }) => {
+    test.skip(!process.env.TEST_BASE_URL, "Production-only redirect audit");
+    for (const route of ["", "resources/?lang=en"]) {
+      const legacy = new URL(route, `https://samobrienolinger.github.io/${project}/`);
+      const expected = new URL(route, baseURL!);
+      const initial = await fetch(legacy, { redirect: "manual", signal: AbortSignal.timeout(20000) });
+      expect([301, 302, 307, 308], legacy.href).toContain(initial.status);
+      const final = await fetch(legacy, { redirect: "follow", signal: AbortSignal.timeout(20000) });
+      expect(final.ok, legacy.href).toBe(true);
+      expect(final.url, legacy.href).toBe(expected.href);
+    }
+  });
+}
