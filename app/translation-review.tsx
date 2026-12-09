@@ -27,8 +27,8 @@ export function TranslationReview({ language }: { language: Language }) {
     <div className="translation-review-content">
       <p>{isPackedLanguage(language) ? t.unreviewed : t.updated}</p>
       <div className="translation-review-links">
-        <a href="https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/blob/main/README.md#languages" target="_blank" rel="noopener noreferrer">{t.notes}</a>
-        <a href="https://samobrienolinger.github.io/SamOBrienOlinger/#contact" target="_blank" rel="noopener noreferrer">{t.correction}</a>
+        <a href="https://github.com/SamOBrienOlinger/Journeys-to-Ireland/blob/main/README.md#languages" target="_blank" rel="noopener noreferrer">{t.notes}</a>
+        <a href="https://www.socialfabricsoftware.com/#contact" target="_blank" rel="noopener noreferrer">{t.correction}</a>
       </div>
     </div>
   </details>;
