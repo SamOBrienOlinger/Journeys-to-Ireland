@@ -18,6 +18,7 @@ test("view all people is keyboard accessible and a card starts its journey direc
   await expect(start).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#decision-title")).toHaveText(stepsByRoute["family-safety"][0].title);
+  await expect(page.locator(".chapter-banner img")).toHaveCount(0);
   await expect(page.locator("#decision-title")).toBeFocused();
   await page.getByRole("button", { name: "Change character", exact: true }).click();
   await page.getByRole("button", { name: "Use the carousel", exact: true }).click();

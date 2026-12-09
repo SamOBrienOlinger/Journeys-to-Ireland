@@ -1,15 +1,13 @@
 # Recovered artwork (17 November 2026)
 
-The original rural Ireland and Dublin homepage hero and responsive layout are restored. All five recovered everyday-life illustrations, including the approved Dublin Bus artwork from commit `f826091`, are placed below the practical-information topic links, rather than altering the five established journey chapters.
+The original rural Ireland and Dublin homepage hero is retained. The five recovered illustrations are preserved as part of the Places and Experiences collections, rather than a standalone homepage gallery.
 
-| File | Recovered illustration |
-| --- | --- |
-| `../dublin-bus.webp` | Quiet Ride on the Dublin Bus |
-| `oconnell-street.webp` | Weekday Footsteps on O’Connell Street |
-| `hapenny-bridge.webp` | Crossing Dublin’s Ha’penny Bridge |
-| `cork-river-lee.webp` | Afternoon Along Cork’s River Lee |
-| `irish-village.webp` | Rain-Cleared Irish Village Street |
+| File | Recovered illustration | Editorial use |
+| --- | --- | --- |
+| `../dublin-bus.webp` | Quiet Ride on the Dublin Bus | Reserved for transport information that is directly relevant to the scene |
+| `oconnell-street.webp` | Weekday Footsteps on O’Connell Street | General Information Hub orientation, when no filter or search is active |
+| `hapenny-bridge.webp` | Crossing Dublin’s Ha’penny Bridge | Reflection after journey completion; not an immigration outcome |
+| `cork-river-lee.webp` | Afternoon Along Cork’s River Lee | Daily-life filter, alongside the Coming to live in Ireland guide |
+| `irish-village.webp` | Rain-Cleared Irish Village Street | Reserved for future neighbourhood, regional or community information |
 
-The four supplementary assets are exported at 1200 × 675 pixels from the recovered 1672 × 941 PNG originals. The approved bus asset is 1200 × 800. The supplementary illustrations are lazy-loaded, are decorative (empty alt text) and are displayed at their natural aspect ratios, with no text overlays or forced crop. The bus is also lazy-loaded as a supplementary illustration at its original 3:2 aspect ratio, with reserved dimensions. The original hero uses the established desktop background and responsive mobile image. The established journey chapter and character assets are unchanged.
-
-Run `npm run test:browser` to exercise the new asset and responsive checks in Chromium, Firefox and WebKit along with existing tests. The asset checks must pass before merging: missing or misidentified assets must not be published.
+The four supplementary assets are exported at 1200 × 675 pixels from the recovered 1672 × 941 PNG originals; the bus is 1200 × 800. Contextual images are lazy-loaded, have empty alternative text when decorative, preserve aspect ratio and use stable same-origin file paths. See [the illustration collections](../README.md) for editorial rules. The Playwright suite verifies retained assets and their intended placements rather than a five-image gallery.

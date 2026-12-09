@@ -2,7 +2,7 @@
 
 Generated on 25 October 2026 with the built-in OpenAI image-generation tool for the `ui-ux-engagement-2026-10-25` branch. These are illustrative settings for fictional learning journeys. They do not depict the named characters, an actual service location, an immigration document or an assured outcome.
 
-The existing rural/Dublin hero and character portraits informed the warm ivory, burgundy, teal/sage and ochre art direction. Each chapter was generated separately, inspected, then resized proportionally and encoded as WebP for the website. There is no readable in-image text, so the assets can accompany every supported language. Source PNGs were 1536 × 1024; the shipped WebPs are 1200 × 800.
+The existing rural/Dublin hero and character portraits informed the warm ivory, burgundy, teal/sage and ochre art direction. Each original chapter scene was generated separately, inspected, then resized proportionally and encoded as WebP for the website. There is no readable in-image text, so the assets can accompany every supported language. Source PNGs were 1536 × 1024; the shipped WebPs are 1200 × 800.
 
 | Asset | Scene | Suggested object-position |
 | --- | --- | --- |
@@ -10,7 +10,6 @@ The existing rural/Dublin hero and character portraits informed the warm ivory, 
 | `prepare.webp` | An open travel bag and ordinary belongings | `50% 57%` |
 | `travel.webp` | A travel terminal and a carry-on bag | `50% 48%` |
 | `arrive.webp` | A quiet street viewed from a sheltered bus stop | `50% 55%` |
-| `build-a-life.webp` | Everyday conversation in a community courtyard | `50% 45%` |
 
 Use the existing translated chapter heading and scenario as the information-bearing content. These scene images can have an empty `alt` attribute when they are decorative beside that text; they should not be used as clues to a correct answer.
 
@@ -38,6 +37,7 @@ A calm ordinary modern travel terminal, large windows looking onto a cloudy sky 
 
 A view from the shelter of an ordinary bus stop toward a modest contemporary Irish town street, simple two-storey terraced buildings in cream and muted warm colours, a green tree and wet pavement after light rain. A burgundy travel bag sits near the sheltered bench in the foreground. Light breaking through soft cloud. No road text or signage, national landmarks, statues, fairy-tale cottage or close-up people. A quiet moment of orientation in a new place.
 
-### Build a life
 
-An ordinary small Irish community courtyard outside a simple brick community cafe or library, modest plants and a few chairs. Five or six diverse adults in natural conversational groups, different ages and skin tones, ordinary contemporary coats and clothes in dark teal, burgundy and ochre; one person uses a wheelchair in a level accessible courtyard. Natural faces, no hero pose, staged crowd, exotic costume or caricature. Warm gentle light. Community connection in everyday life, not celebration of any official status.
+## Current editorial use
+
+The courtyard illustration was retired on 8 December 2026 and removed from the published assets. Chapter art is now selected by route and scenario in `app/illustrations.ts`, not solely by stage number. No illustration is preferable to a misleading scene. See [the editorial illustration collections](../README.md).

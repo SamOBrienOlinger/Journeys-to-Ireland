@@ -27,6 +27,9 @@ import { SkipLink } from "../site-accessibility";
 import { languageHref } from "../url-state";
 import { readResourceFilters, resourceFiltersUrl, type ResourceFilters, type ResourceTopic } from "./query-state";
 import "./resources.css";
+import "../editorial-artwork.css";
+import { EditorialIllustration } from "../editorial-illustration";
+import { illustrations } from "../illustrations";
 
 type Topic = ResourceTopic;
 
@@ -45,6 +48,7 @@ const topicIcons = {
 };
 
 const overviewUrl = movingGuideDefinitions.find(({ id }) => id === "overview")!.href;
+const settlingGuideUrl = movingGuideDefinitions.find(({ id }) => id === "settling")!.href;
 const beforeArrivalUrl = movingGuideDefinitions.find(({ id }) => id === "beforeArrival")!.href;
 
 export const resources = [
@@ -188,7 +192,7 @@ export default function ResourcesPage() {
         <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
         {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
       </div>
-      {resultCount ? <div className="resource-grid">{filtered.map((item) => { const Icon = item.icon; const index=resources.findIndex((entry)=>entry.href===item.href); const title=language === "en" ? item.title : translatedTitles[language][index]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{title}</h3><p>{resourceDescription(item.title, item.description, language)}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}{extraResources.map((item) => { const Icon = topicIcons[item.topic]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{item.title}</h3><p>{item.description}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}</div>
+      {resultCount ? <div className="resource-grid">{filtered.map((item) => { const Icon = item.icon; const index=resources.findIndex((entry)=>entry.href===item.href); const title=language === "en" ? item.title : translatedTitles[language][index]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{title}</h3><p>{resourceDescription(item.title, item.description, language)}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}{extraResources.map((item) => { const Icon = topicIcons[item.topic]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{item.title}</h3><p>{item.description}</p>{topic === "daily-life" && !query.trim() && item.href === settlingGuideUrl ? <EditorialIllustration artwork={illustrations.corkRiverLee} rootPrefix="../" className="editorial-artwork--resource" /> : null}<SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}</div>
         : <div className="resource-empty"><Search size={28} aria-hidden="true" /><h3>{r.none}</h3><p>{r.retry}</p><button type="button" className="quiet-button" onClick={clearFilters}>{r.clear}</button></div>}
       <details className="hub-source-method">
         <summary><ShieldCheck size={18} aria-hidden="true" /><span>{r.cautionTitle}</span><ChevronDown size={18} aria-hidden="true" /></summary>
@@ -203,6 +207,7 @@ export default function ResourcesPage() {
           <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
           <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
         </div>
+        {topic === "all" && !query.trim() ? <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" /> : null}
       </div>
       <details className="first-week-checklist">
         <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>

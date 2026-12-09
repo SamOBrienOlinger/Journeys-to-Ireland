@@ -19,6 +19,7 @@ import { languageHref } from "../url-state";
 import { resolveExplanation, type ExplanationRoute } from "./explanation-route";
 import { explanationCopy } from "./explanation-copy";
 import "./explanations.css";
+import { portraitIllustration } from "../illustrations";
 
 /** Reading a published explanation never loads, records or completes a journey. */
 export default function ExplanationPage() {
@@ -64,7 +65,7 @@ export default function ExplanationPage() {
 
     {route && character && step ? <div className="explanation-body">
       <section className="explanation-person" aria-labelledby="explanation-person-title">
-        <div className="explanation-person-heading"><img src={`../images/characters/${character.id}.webp`} width={56} height={56} alt="" /><div><h2 id="explanation-person-title">{character.name}</h2><p>{character.role} · {character.origin}</p></div></div>
+        <div className="explanation-person-heading"><img src={"../" + portraitIllustration(character.id).src} data-illustration-collection="people" width={56} height={56} alt="" /><div><h2 id="explanation-person-title">{character.name}</h2><p>{character.role} · {character.origin}</p></div></div>
         <p>{character.summary}</p>
         <details className="explanation-context"><summary>{learning.livedContext}<ChevronDown size={17} aria-hidden="true" /></summary><p>{character.identity}</p><p>{character.stakes}</p><p>{localRoute(character.route, language).label}</p></details>
         <a className="quiet-button explanation-journey-link" href={journeyHref}>{journeyLabel}<ArrowRight size={17} aria-hidden="true" /></a>

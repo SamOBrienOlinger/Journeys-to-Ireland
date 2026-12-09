@@ -1,0 +1,25 @@
+/* Contextual editorial illustrations: never a full collection or a gallery.
+   The text remains the information-bearing content at every viewport. */
+.editorial-artwork {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  border-radius: 12px;
+}
+.editorial-artwork--orientation {
+  grid-column: 1 / -1;
+  width: min(100%, 420px);
+  justify-self: start;
+  object-fit: contain;
+}
+.editorial-artwork--resource {
+  width: 100%;
+  object-fit: contain;
+  margin-block: 0 12px;
+}
+.editorial-artwork--reflection {
+  width: min(100%, 400px);
+  margin: 20px auto;
+  object-fit: contain;
+}

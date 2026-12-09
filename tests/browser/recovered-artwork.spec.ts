@@ -1,46 +1,65 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+import { illustrations, chapterIllustration, portraitIllustration } from "../../app/illustrations";
+import { characters } from "../../app/journey-data";
 
-const scenes = [
-  "images/dublin-bus.webp",
-  "images/recovered/oconnell-street.webp",
-  "images/recovered/hapenny-bridge.webp",
-  "images/recovered/cork-river-lee.webp",
-  "images/recovered/irish-village.webp",
-] as const;
+const retained = Object.values(illustrations).filter(asset => asset !== illustrations.hero);
+const retiredSelector = 'img[src*="chapters/build-a-life.webp"]';
 
-test("all five approved/recovered illustrations are real, optimized, same-origin WebP assets", async ({ page }) => {
+async function expectContextualImage(image: Locator) {
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+  await expect(image).toHaveAttribute("alt", "");
+  await expect(image).toHaveAttribute("loading", "lazy");
+  await expect.poll(() => image.evaluate((node: HTMLImageElement) => {
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const ratio = rect.width / rect.height;
+    return rect.left >= -2 && rect.right <= document.documentElement.clientWidth + 2
+      && Math.abs(ratio - node.naturalWidth / node.naturalHeight) < 0.035
+      && style.objectFit === "contain";
+  })).toBe(true);
+}
+
+test("all retained illustration collections contain real, optimized same-origin WebP assets", async ({ page }) => {
   await page.goto("./?lang=en");
-  await expect(page.locator("#top .hero-mobile-image")).toHaveAttribute("src", "images/ireland-rural-dublin-hero.webp");
-  await expect(page.locator("#top img[src=\"images/dublin-bus.webp\"]")).toHaveCount(0);
-  await expect(page.locator(".recovered-artwork-gallery img")).toHaveCount(5);
-  for (const [index, path] of scenes.entries()) {
-    const response = await page.request.get(new URL(path, page.url()).href);
-    expect(response.ok(), path).toBe(true);
-    expect(response.headers()["content-type"], path).toContain("image/webp");
-    const bytes = await response.body();
-    expect(bytes.byteLength, path).toBeLessThan(320 * 1024);
-    const image = page.locator(`.recovered-artwork-gallery img[src="${path}"]`);
-    await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0), { message: path }).toBe(true);
-    await expect(image).toHaveAttribute("alt", "");
-    await expect(image).toHaveAttribute("width", "1200");
-    await expect(image).toHaveAttribute("height", index === 0 ? "800" : "675");
-    await expect(image).toHaveAttribute("loading", "lazy");
+  const homeUrl = page.url();
+  for (const asset of [illustrations.hero, ...retained, ...characters.map(character => portraitIllustration(character.id))]) {
+    const response = await page.request.get(new URL(asset.src, homeUrl).href);
+    expect(response.ok(), asset.src).toBe(true);
+    expect(response.headers()["content-type"], asset.src).toContain("image/webp");
+    expect((await response.body()).byteLength, asset.src).toBeLessThan(320 * 1024);
+  }
+  await expect(page.locator(".recovered-artwork-gallery")).toHaveCount(0);
+  await expect(page.locator(retiredSelector)).toHaveCount(0);
+  await expect(page.locator("#top .hero-mobile-image")).toHaveAttribute("src", illustrations.hero.src);
+  await expect(page.locator("#top img[src*='dublin-bus']")).toHaveCount(0);
+  for (const asset of retained) {
+    await expect(page.locator(`#information-hub-topics img[src="${asset.src}"]`)).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: "View all people", exact: true }).click();
+  await expect(page.locator('.character-gallery img[data-illustration-collection="people"]')).toHaveCount(characters.length);
+});
+
+test("specialist scenarios do not inherit an irrelevant airport or settlement illustration", () => {
+  expect(chapterIllustration("critical", 2)).toEqual(illustrations.travel);
+  for (const route of ["protection", "protection-access", "eu-mobility", "family-safety"] as const) {
+    expect(chapterIllustration(route, 2)).toBeNull();
+    expect(chapterIllustration(route, 3)).toBeNull();
+  }
+  for (const character of characters) {
+    expect(chapterIllustration(character.route, 4)).toBeNull();
   }
 });
 
 for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }, { width: 1440, height: 900 }]) {
-  test(`recovered artwork fits and retains its full aspect ratio at ${viewport.width}px`, async ({ page }) => {
+  test(`hero and contextual place artwork remain responsive at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("./?lang=en");
     const hero = page.locator("#top");
     const mobileHero = hero.locator(".hero-mobile-image");
-    await expect(hero).not.toHaveClass(/recovered-artwork-hero/);
-    await expect(mobileHero).toHaveAttribute("src", "images/ireland-rural-dublin-hero.webp");
+    await expect(mobileHero).toHaveAttribute("src", illustrations.hero.src);
     await expect(mobileHero).toHaveAttribute("fetchpriority", "high");
-    const heroResponse = await page.request.get(new URL("images/ireland-rural-dublin-hero.webp", page.url()).href);
-    expect(heroResponse.ok()).toBe(true);
-    expect(heroResponse.headers()["content-type"]).toContain("image/webp");
     if (viewport.width <= 1024) {
       await expect(mobileHero).toBeVisible();
       await expect.poll(() => mobileHero.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
@@ -48,33 +67,34 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
       await expect(mobileHero).toBeHidden();
       await expect(hero).toHaveCSS("background-image", /ireland-rural-dublin-hero\.webp/);
     }
-    for (const path of scenes) {
-      const image = page.locator(`.recovered-artwork-gallery img[src="${path}"]`);
-      await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
-      await expect.poll(() => image.evaluate((node: HTMLImageElement) => {
-        const rect = node.getBoundingClientRect();
-        const style = getComputedStyle(node);
-        const horizontalBorder = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
-        const verticalBorder = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
-        const ratio = (rect.width - horizontalBorder) / (rect.height - verticalBorder);
-        return rect.left >= -2 && rect.right <= document.documentElement.clientWidth + 2
-          && Math.abs(ratio - node.naturalWidth / node.naturalHeight) < 0.035
-          && style.objectFit === "contain";
-      }), { message: path }).toBe(true);
-    }
     await expect(page.locator("#home-title")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+    await page.goto("./resources/?lang=en");
+    const orientation = page.locator("#moving-to-ireland .editorial-artwork--orientation");
+    await expect(orientation).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
+    await expectContextualImage(orientation);
+    await expect(orientation).toHaveAttribute("data-illustration-collection", "places");
+    await page.getByRole("button", { name: "Daily life", exact: true }).click();
+    await expect(orientation).toHaveCount(0);
+    const settling = page.locator(".resource-card").filter({ has: page.getByRole("heading", { name: "Coming to live in Ireland", exact: true }) });
+    const cork = settling.locator(".editorial-artwork--resource");
+    await expect(cork).toHaveAttribute("src", "../" + illustrations.corkRiverLee.src);
+    await expectContextualImage(cork);
+    await expect(page.locator("img[src*='irish-village'], img[src*='dublin-bus'], " + retiredSelector)).toHaveCount(0);
+    await page.getByRole("button", { name: "Rights and advice", exact: true }).click();
+    await expect(cork).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   });
 }
 
-test("artwork remains decorative and reflows in RTL at enlarged text size", async ({ page }) => {
+test("contextual artwork remains decorative and reflows in RTL at enlarged text size", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./?lang=ar");
+  await page.goto("./resources/?lang=ar");
   await expect(page.locator("main")).toHaveAttribute("dir", "rtl");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-  await expect(page.locator("#home-title")).toBeVisible();
-  await expect(page.locator(".recovered-artwork-gallery img[alt=\"\"]")).toHaveCount(5);
-  await expect(page.locator(".recovered-artwork-gallery :is(a, button, input, select, [tabindex])")).toHaveCount(0);
+  const image = page.locator("#moving-to-ireland .editorial-artwork--orientation");
+  await expectContextualImage(image);
+  await expect(image).not.toHaveAttribute("tabindex", /.+/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 });
