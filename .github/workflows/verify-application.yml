@@ -48,7 +48,8 @@ jobs:
 
   browsers:
     name: Browser verification (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    # Keep browser dependencies on a fixed Ubuntu release instead of the moving latest image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
