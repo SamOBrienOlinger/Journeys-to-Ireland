@@ -96,7 +96,7 @@ test("renders the Ireland information hub", async () => {
   assert.match(html, /Independent status after domestic abuse/);
   assert.match(html, /is an interactive learning platform\. The goal is to educate everybody to empower everyone\./);
   assert.match(html, /Copyright © 2026\. All rights reserved/);
-  assert.match(html, /href="https:\/\/samobrienolinger\.github\.io\/SamOBrienOlinger\/"/);
+  assert.match(html, /href="https:\/\/www\.socialfabricsoftware\.com\/"/);
 });
 
 
