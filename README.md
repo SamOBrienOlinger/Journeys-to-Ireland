@@ -59,7 +59,7 @@ Regression coverage lives in `tests/browser/home-section-motion.spec.ts`, `tests
 
 ## Consistent site navigation
 
-The same seven navigation links now appear in the mobile menu and every page footer: Home, Journeys, About, Information Hub, Fact or Fiction, Search and Official guidance. Footer links use the matching language labels from all fifteen supported languages, and remain within the GitHub Pages site path. The **Back to the top** button is available in every footer, including the active five-stage journey. A matching floating shortcut becomes visible after scrolling and hides when the footer control is in view. Either button scrolls to the top, returns keyboard focus to the main landmark and preserves the current journey. Reduced-motion preferences are respected. All links and controls have touch-friendly targets and responsive wrapping.
+The same seven navigation links now appear in the mobile menu and every page footer: Home, Journeys, About, Information Hub, Fact or Fiction, Search and Official guidance. Footer links use the matching language labels from all fifteen supported languages, and remain within the GitHub Pages site path. The **Back to the top** button is available in every footer, including the active five-stage journey. Inline links follow long sections on smaller screens. At 1440 px and wider a labelled arrow appears in the outer margin after scrolling and hides when the footer control is in view. Each shortcut scrolls to the top, returns keyboard focus to the main landmark and preserves the current journey. Reduced-motion preferences are respected. All links and controls have touch-friendly targets and responsive wrapping.
 
 ## Using the project
 
@@ -91,8 +91,8 @@ Static GitHub Pages entry: `github-pages/fact-or-fiction/`; Next route: `app/fac
 
 **Plan → Prepare → Travel → Arrive → Build a life**
 
-1. **Choose a person.** Browse the carousel or select **View all people**, then use the card's single **Walk with [name]** or **Continue with [name]** action. Filtering announces the matching count, explains why those stories match and moves focus to the results heading. A translated loading message explains the brief wait while saved journeys are read.
-2. **Read the situation.** Each chapter has a compact illustration and the character's circumstances. Essential guidance stays beside the decision. **Reading and learning options** contains audio, reading mode, **With guidance / Try first**, useful words and restart. Choose **Try first** to make a decision before opening the guidance.
+1. **Choose a person.** Switch between **Carousel** and **Grid** without changing the route, or use **Show all journeys** to clear the filter, then use the card's single **Walk with [name]** or **Continue with [name]** action. Filtering announces the matching count, explains why those stories match and moves focus to the results heading. A translated loading message explains the brief wait while saved journeys are read.
+2. **Read the situation.** The stage label shows your position. The bar counts checked decisions, starting at zero. Editing a decision removes it from the count until you check it again. Each chapter has a compact illustration and the character's circumstances. Essential guidance stays beside the decision. **Reading and learning options** contains audio, reading mode, **With guidance / Try first**, useful words and restart. Choose **Try first** to make a decision before opening the guidance.
 3. **Make and check a decision.** Select a response, then choose **Check decision** to reveal the feedback and stated consequences.
 4. **Learn why it matters.** Read the learning point, common misunderstanding, practical next step and supporting sources. **What if I chose differently?** compares another answer's explanation without changing your saved choice. **Useful words** provides a small glossary with source links.
 5. **Continue through the five stages.** Select **Continue** after checking each decision. At the last stage, select **Complete journey**.
@@ -444,9 +444,9 @@ Before the first browser-test run, install the test browsers with `npx playwrigh
 
 After building Pages, run `npx playwright test tests/browser/responsive.spec.ts` for the focused responsive suite, or `npm run test:browser` for the complete regression suite. The responsive checks run in Chromium, Firefox and WebKit and cover:
 
-- Home, About and Information Hub pages, expanded decisions, completed journals and revealed comparisons at 16 viewport sizes from 320px to 2560px wide. The matrix includes both sides of the 760px, 900px and 1024px layout changes, plus short landscape views.
-- Component bounds and readable text, alongside document width, so hiding page overflow cannot conceal a broken card or control. The carousel and topic filters retain their intentional horizontal scrolling, with checks that their offscreen items remain reachable.
-- 200% root text size, including a 320px layout, Arabic and Farsi right-to-left layouts, and longer Dutch labels. Narrow viewport checks also exercise the reflow needed when browser zoom reduces the available CSS width.
+- Home, About, Search and Information Hub pages, expanded decisions, completed journals and revealed comparisons at 17 viewport sizes from 320px to 2560px wide. The matrix includes both sides of the 760px, 900px and 1024px layout changes, plus short landscape views.
+- Component bounds and readable text, alongside document width, so hiding page overflow cannot conceal a broken card or control. The carousel retains horizontal scrolling. The hub offers a topic selector next to search through 760 px and wrapping topic buttons on wider screens.
+- New route and topic controls at 200% root text size and 320px across all fifteen languages, including Arabic, Farsi and Pashto right-to-left layouts. Narrow viewport checks also exercise the reflow needed when browser zoom reduces the available CSS width.
 - Primary controls with at least 44px touch targets, menu scrolling, Escape and focus recovery when crossing into desktop navigation, and carousel position after rotation or switching views.
 - Preserved answers, answer ordering and unsaved journal text while the viewport changes.
 

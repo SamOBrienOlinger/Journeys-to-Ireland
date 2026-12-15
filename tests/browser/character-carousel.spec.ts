@@ -65,8 +65,9 @@ test("route filters reset the carousel bounds and a single result needs no scrol
   await expect(description).toBeVisible();
   await expect(description).toHaveText("Employment-permit journeys.");
   await expect(heading).toBeFocused();
-  await expect(heading).toHaveAttribute("aria-describedby", "character-result-count character-match-description");
-  await expect(heading).toHaveAccessibleDescription(/Journeys shown: 4.*Employment-permit journeys\./);
+  await expect(heading).toHaveAttribute("aria-describedby", "character-match-description");
+  await expect(count).toHaveText("Journeys shown: 4 · I want to work");
+  await expect(heading).toHaveAccessibleDescription("Employment-permit journeys.");
 
   await page.getByRole("button", { name: /^I want to study/ }).click();
   await expect(page.locator(".character-card")).toHaveCount(1);
@@ -132,8 +133,9 @@ for (const [language, workLabel, workDescription, workCount] of [
     await expect(description).toHaveText(workDescription);
     const heading = page.locator("#character-picker-title");
     await expect(heading).toBeFocused();
-    await expect(heading).toHaveAttribute("aria-describedby", "character-result-count character-match-description");
-    await expect(heading).toHaveAccessibleDescription(`${workCount} · ${workLabel} ${workDescription}`);
+    await expect(heading).toHaveAttribute("aria-describedby", "character-match-description");
+    await expect(page.getByRole("status").filter({ hasText: workCount })).toHaveText(`${workCount} · ${workLabel}`);
+    await expect(heading).toHaveAccessibleDescription(workDescription);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 }

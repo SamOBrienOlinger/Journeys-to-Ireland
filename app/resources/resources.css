@@ -46,3 +46,37 @@
   .hub-orientation { padding: 0 18px 36px; }
   .hub-orientation .moving-guide-intro { padding: 18px; }
 }
+
+.topic-picker, .resource-empty .mobile-retry { display: none; }
+@media (max-width: 760px) {
+  .resources-page .topic-tabs, .resource-empty .wide-retry { display: none; }
+  .resource-empty .mobile-retry { display: block; }
+  .topic-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    margin-block-start: 12px;
+    padding: 10px 16px;
+    border: 1px solid var(--maroon);
+    border-radius: 12px;
+    background: white;
+    font-weight: 700;
+    color: var(--maroon-dark);
+  }
+  /* Use the native picker for keyboard and touch. Its visible value can
+     wrap onto several lines with larger text or a long translation. */
+  .topic-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .topic-picker span { overflow-wrap: anywhere; }
+  .topic-picker svg { flex: none; }
+  .topic-picker:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+}

@@ -37,7 +37,7 @@ test("all retained illustration collections contain real, optimized same-origin 
   for (const asset of retained) {
     await expect(page.locator(`#information-hub-topics img[src="${asset.src}"]`)).toHaveCount(0);
   }
-  await page.getByRole("button", { name: "View all people", exact: true }).click();
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
   await expect(page.locator('.character-gallery img[data-illustration-collection="people"]')).toHaveCount(characters.length);
 });
 
@@ -75,14 +75,16 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     await expect(orientation).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
     await expectContextualImage(orientation);
     await expect(orientation).toHaveAttribute("data-illustration-collection", "places");
-    await page.getByRole("button", { name: "Daily life", exact: true }).click();
+    if (viewport.width <= 760) await page.locator(".topic-picker select").selectOption("daily-life");
+    else await page.getByRole("button", { name: "Daily life", exact: true }).click();
     await expect(orientation).toHaveCount(0);
     const settling = page.locator(".resource-card").filter({ has: page.getByRole("heading", { name: "Coming to live in Ireland", exact: true }) });
     const cork = settling.locator(".editorial-artwork--resource");
     await expect(cork).toHaveAttribute("src", "../" + illustrations.corkRiverLee.src);
     await expectContextualImage(cork);
     await expect(page.locator("img[src*='irish-village'], img[src*='dublin-bus'], " + retiredSelector)).toHaveCount(0);
-    await page.getByRole("button", { name: "Rights and advice", exact: true }).click();
+    if (viewport.width <= 760) await page.locator(".topic-picker select").selectOption("rights");
+    else await page.getByRole("button", { name: "Rights and advice", exact: true }).click();
     await expect(cork).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   });

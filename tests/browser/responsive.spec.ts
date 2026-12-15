@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { resourceTopicIds } from "../../app/resources/query-state";
 import { characters, stepsByRoute } from "../../app/journey-data";
 import { createSavedJourney, serialiseSavedJourneys } from "../../app/journey-progress";
 
@@ -16,6 +17,7 @@ const viewports = [
   { width: 901, height: 800 },
   { width: 1024, height: 768 },
   { width: 1025, height: 768 },
+  { width: 1366, height: 800 },
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
   { width: 2560, height: 1440 },
@@ -36,8 +38,8 @@ const publicPages = [
   },
   {
     name: "resources", path: "./resources/", ready: ".resources-hero h1",
-    content: ".home-nav, .nav-links, .brand-button, .resources-hero h1, .resources-hero, .moving-guide-intro, .moving-guide-actions, .resource-controls, .topic-tabs, .resource-grid, .resource-card, .resource-card h3, .source-details, .first-week-checklist, .site-footer",
-    controls: ".mobile-menu-button, .moving-guide-actions a, .resource-search input, .topic-tabs button",
+    content: ".home-nav, .nav-links, .brand-button, .resources-hero h1, .resources-hero, .moving-guide-intro, .moving-guide-actions, .resource-controls, .topic-picker, .topic-tabs, .resource-grid, .resource-card, .resource-card h3, .source-details, .first-week-checklist, .site-footer",
+    controls: ".mobile-menu-button, .moving-guide-actions a, .resource-search input, .topic-picker select, .topic-tabs button, .resource-clear",
   },
   {
     name: "search", path: "./search/", ready: ".search-hero h1",
@@ -98,7 +100,7 @@ async function expectReadableLayout(page: Page, selectors: string, description: 
         }
         // These are intentionally horizontally scrollable; their viewport bounds
         // are still checked, and tests below exercise the offscreen controls.
-        const scrollable = element.matches(".character-carousel-viewport, .topic-tabs");
+        const scrollable = element.matches(".character-carousel-viewport");
         // The learning sequence draws decorative connectors into the space between
         // its cards. Check card text separately so those arrows are not mistaken
         // for clipped reading content; the containing sequence still must fit.
@@ -154,7 +156,7 @@ async function preparePublicPage(page: Page, item: typeof publicPages[number]) {
   if (item.name === "home") {
     // The carousel deliberately scrolls horizontally; check its separate behavior
     // below, and check every person's complete card here using the grid view.
-    await page.locator(".character-view-tools button").click();
+    await page.locator(".journey-layout-switch button").last().click();
     await expect(page.locator(".character-gallery .character-card")).toHaveCount(characters.length);
   }
   if (item.name === "about") await page.locator(".learning-research > summary").click();
@@ -220,10 +222,19 @@ for (const item of publicPages) {
       await expectReadableLayout(page, item.content, item.name);
       await expectTouchTargets(page, item.controls, item.name);
       if (item.name === "resources") {
-        // Scrolling topics is an intentional narrow-screen interaction. Both
-        // ends must be reachable without introducing document-level scrolling.
-        await page.locator(".topic-tabs button").last().click({ trial: true });
-        await page.locator(".topic-tabs button").first().click({ trial: true });
+        const picker = page.locator(".topic-picker select");
+        if (viewport.width <= 760) {
+          await expect(page.locator(".topic-tabs")).toBeHidden();
+          await expect(picker.locator("option")).toHaveCount(resourceTopicIds.length);
+          for (const id of [resourceTopicIds.at(-1)!, resourceTopicIds[0]]) {
+            await picker.selectOption(id);
+            await expect(picker).toHaveValue(id);
+          }
+        } else {
+          await expect(picker).toBeHidden();
+          await page.locator(".topic-tabs button").last().click({ trial: true });
+          await page.locator(".topic-tabs button").first().click({ trial: true });
+        }
       }
       if (item.name === "home" && viewport.width === 390) {
         await page.evaluate(() => window.scrollTo(0, 0));
@@ -384,9 +395,9 @@ test("carousel browsing survives orientation, direction, and grid changes withou
     await expectMateoVisible();
     await expectReadableLayout(page, ".character-carousel-viewport, .character-carousel-controls", "carousel orientation");
   }
-  await page.getByRole("button", { name: "View all people", exact: true }).click();
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
   await expect(page.locator(".character-gallery")).toBeVisible();
-  await page.getByRole("button", { name: "Use the carousel", exact: true }).click();
+  await page.getByRole("button", { name: "Carousel", exact: true }).click();
   await expectMateoVisible();
   for (const language of ["ar", "en"]) {
     const menu = page.locator(".mobile-menu-button");

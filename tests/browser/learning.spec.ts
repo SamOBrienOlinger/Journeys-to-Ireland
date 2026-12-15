@@ -273,7 +273,8 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     await expect(intro.getByRole("link", { name: copy.movingGuide.beforeTravel, exact: true })).toHaveAttribute("href", "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/before-you-come-to-ireland/");
     await openGuide.focus();
     await expect(openGuide).toBeFocused();
-    await expect(page.locator(".topic-tabs").getByRole("button", { name: copy.movingGuide.arrivalTopic, exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".topic-picker select")).toHaveValue("arrival");
+    await expect(page.locator('.topic-picker span[aria-hidden="true"]')).toHaveText(copy.movingGuide.arrivalTopic);
     await expect(page.locator(".resource-card")).toHaveCount(6);
     const firstWeek = page.locator(".first-week-checklist");
     await expect(firstWeek).not.toHaveAttribute("open", "");

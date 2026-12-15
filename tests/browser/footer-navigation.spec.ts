@@ -160,11 +160,18 @@ test("all primary footer links resolve under the GitHub Pages base", async ({ pa
   await expect(anchors).toHaveCount(7);
 });
 
-test("a visible floating Back to the top shortcut is available after scrolling, without covering the footer button", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("the wide-screen shortcut stays in the margin and hides at the footer", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 844 });
   for (const location of ["./", "./about/", "./resources/", "./fact-or-fiction/", "./search/?q=work"]) {
     await test.step(location, async () => {
       await page.goto(location);
+      // Search restores its URL query on the next animation frame. Its
+      // initial suggestions are shorter than the results we need to measure.
+      const query = new URL(page.url()).searchParams.get("q");
+      if (query) {
+        await expect(page.locator("#search-results-title .search-quoted-query")).toContainText(query);
+        await expect(page.locator(".site-search-result").first()).toBeVisible();
+      }
       const floating = page.locator(".floating-back-to-top");
       await expect(floating).toBeHidden();
       await scrollBeforeFooter(page);
@@ -173,6 +180,15 @@ test("a visible floating Back to the top shortcut is available after scrolling, 
       const size = await floating.boundingBox();
       expect(size!.width).toBeGreaterThanOrEqual(44);
       expect(size!.height).toBeGreaterThanOrEqual(44);
+      expect(await floating.evaluate((button) => {
+        const rect = button.getBoundingClientRect();
+        return [...document.querySelectorAll("a, button, input, select, summary, [tabindex]")].some((el) => {
+          if (el === button || el.contains(button)) return false;
+          const box = el.getBoundingClientRect();
+          return box.width && box.height && box.left < rect.right && box.right > rect.left &&
+            box.top < rect.bottom && box.bottom > rect.top;
+        });
+      })).toBe(false);
       const url = page.url();
       await floating.click();
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(2);
@@ -186,6 +202,7 @@ test("a visible floating Back to the top shortcut is available after scrolling, 
 });
 
 test("the floating shortcut preserves an active journey and works with a keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 844 });
   await page.goto("./");
   await page.getByRole("link", { name: "Walk with Kwame", exact: true }).first().click();
   await page.locator('[id="0-verify"]').click();

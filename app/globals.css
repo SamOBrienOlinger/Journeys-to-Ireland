@@ -244,12 +244,6 @@ label:has([role="radio"]:focus-visible),
   .card-action:hover > .lucide-arrow-right { translate: var(--action-shift, 3px) 0; }
 }
 
-/* Feedback appears immediately, with a brief fade and no moving controls. */
-.feedback-card, .journey-insight { animation: feedback-arrive .18s ease-out; }
-@keyframes feedback-arrive {
-  from { opacity: .9; }
-  to { opacity: 1; }
-}
 .character-section { max-width: 1240px; margin: 0 auto; padding: 110px 30px 120px; }
 .section-heading {
   margin-bottom: 42px;
@@ -507,30 +501,43 @@ label:has([role="radio"]:focus-visible),
 .footer-back-to-top span { min-width: 0; }
 .footer-back-to-top svg { flex-shrink: 0; }
 .site-footer .footer-back-to-top:hover { background: #fff6e5; color: #4b1026; }
-/* A discoverable shortcut appears only after scrolling and disappears once
-   the equivalent footer control is in view. Inline-safe for RTL languages. */
-.site-footer .floating-back-to-top {
-  position: fixed;
-  z-index: 14;
-  inset-inline-end: max(15px, env(safe-area-inset-right));
-  bottom: max(17px, env(safe-area-inset-bottom));
-  display: inline-flex;
+/* Keep the shortcut in flow until there is an empty gutter on both
+   sides of even the widest (1320px) journey layout. */
+.inline-back-to-top {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  max-width: min(260px, calc(100vw - 30px));
-  min-height: 48px;
-  padding: 11px 17px;
-  border: 2px solid #e4b871;
-  border-radius: 999px;
-  background: #4b1026;
-  color: #fff;
-  font-size: .88rem;
-  font-weight: 800;
-  line-height: 1.35;
-  box-shadow: 0 6px 24px rgba(29,9,18,.26);
-  cursor: pointer;
-  touch-action: manipulation;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: 8px 16px;
+  color: var(--maroon-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inline-back-to-top svg { flex: none; }
+.site-footer .floating-back-to-top { display: none; }
+@media (min-width: 1440px) {
+  .inline-back-to-top { display: none; }
+  .site-footer .floating-back-to-top {
+    position: fixed;
+    z-index: 14;
+    inset-inline-end: 10px;
+    bottom: max(17px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #e4b871;
+    border-radius: 50%;
+    background: var(--maroon-dark);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(29,9,18,.2);
+    cursor: pointer;
+  }
 }
 .site-footer .floating-back-to-top:hover {
   background: #fff6e5;
@@ -929,6 +936,9 @@ label:has([role="radio"]:focus-visible),
   background: var(--paper-deep);
   border-block: 1px solid var(--line);
 }
+.route-finder, .character-section, .hub-preview, .moving-guide-intro, .resource-result-heading {
+  --muted-ink: #5d5156;
+}
 .route-finder-copy p:last-child { color: var(--muted-ink); line-height: 1.7; }
 .route-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px; }
 .route-filter {
@@ -960,7 +970,7 @@ label:has([role="radio"]:focus-visible),
 .character-section-expanded { padding-top: 100px; }
 .learning-progress-card { padding: 14px 16px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
 .learning-progress-card svg { flex: 0 0 auto; color: var(--gold); }
-.learning-progress-card div { min-width: 0; display: flex; flex-direction: column; }
+.learning-progress-card div { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; }
 .learning-progress-card span { color: var(--muted-ink); font-size: .8rem; }
 .completed-badge { width: fit-content; margin: 15px 0 -12px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; background: #ddf5f2; color: var(--teal-dark); font-size: .72rem; font-weight: 800; }
 
@@ -1025,6 +1035,12 @@ label:has([role="radio"]:focus-visible),
 .source-details time { white-space: normal; }
 .source-date-note { color: var(--muted-ink); font-size: .79rem; line-height: 1.65; }
 .source-date-note a, .source-method-link { color: var(--teal-dark); text-underline-offset: 3px; }
+.guidance-section .source-method-link:any-link {
+  color: #fff4ea;
+  text-decoration: underline;
+}
+.guidance-section .source-method-link:hover { text-decoration-thickness: 2px; }
+.guidance-section .source-method-link:focus-visible { outline-color: #fff4ea; }
 .source-method-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 750; }
 .law-card > div { min-width: 0; }
 .resource-card .source-details { margin-top: auto; }
@@ -1267,8 +1283,7 @@ label:has([role="radio"]:focus-visible),
   .moving-guide-actions { max-width: none; }
 }
 
-/* Keep the whole artwork in the reading flow and place the heading in its
-   upper-left clouds. The artwork's physical left stays the same in RTL. */
+/* Let the title wrap in its own row above the entire Dublin illustration. */
 @media (max-width: 1024px) {
   .journey-topbar .brand-button > span:last-child { display: none; }
   .journey-tools .compact-button { width: 44px; padding: 0; font-size: 0; }
@@ -1280,9 +1295,9 @@ label:has([role="radio"]:focus-visible),
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     max-width: 900px;
+    gap: 14px;
   }
   .hero-mobile-image {
-    grid-area: 1 / 1;
     align-self: start;
     display: block;
     width: 100%;
@@ -1291,15 +1306,11 @@ label:has([role="radio"]:focus-visible),
     border-radius: 22px;
   }
   .hero-content .hero-heading h1 {
-    grid-area: 1 / 1;
-    align-self: start;
-    justify-self: left;
-    z-index: 1;
-    width: 60%;
-    margin: clamp(12px, 2.8vw, 28px);
-    font-size: clamp(1.05rem, 4.8vw, 3rem);
-    line-height: 1.08;
+    margin: 0;
+    font-size: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);
+    line-height: 1.13;
     letter-spacing: -.035em;
+    text-wrap: balance;
     text-align: start;
   }
 }
@@ -1330,12 +1341,12 @@ label:has([role="radio"]:focus-visible),
   .hero-section {
     min-height: auto;
   }
-  .hero-heading { margin-bottom: 16px; }
+  .hero-heading { margin-block: 10px 14px; }
   .hero-mobile-image { border-radius: 18px; }
   .hero-content,
-  .hero-content-expanded { padding: 30px 20px 78px; }
+  .hero-content-expanded { padding: 18px 20px 50px; }
   .hero-content .eyebrow { max-width: 340px; font-size: 10px; line-height: 1.55; letter-spacing: .13em; }
-  .hero-copy { max-width: 350px; margin-bottom: 24px; font-size: 1rem; line-height: 1.55; }
+  .hero-copy { max-width: 38rem; margin-bottom: 16px; font-size: 1rem; line-height: 1.55; }
   .hero-copy p { margin: 0; }
   .hero-actions { width: 100%; padding: 7px; display: grid; grid-template-columns: 1fr; gap: 8px; border-radius: 22px; }
   .hero-actions .primary-button,
@@ -1373,9 +1384,10 @@ label:has([role="radio"]:focus-visible),
   .start-bar > div { display: flex; }
   .start-bar > .start-actions { width: 100%; }
   .start-bar .primary-button { width: 100%; }
-  .resume-banner { padding: 16px; flex-direction: column; align-items: stretch; gap: 14px; }
-  .resume-banner > div { flex-basis: auto; }
-  .resume-banner .primary-button { width: 100%; }
+  .resume-banner { padding: 12px; gap: 10px; margin-block-end: 14px; }
+  .resume-banner > div { flex-basis: 9rem; gap: 2px; }
+  .resume-banner .primary-button { flex: 1 1 9rem; padding-inline: 12px; font-size: .9rem; }
+  .resume-banner > div > span:last-child { color: #5d5156; }
   .guidance-section { grid-template-columns: 1fr; gap: 36px; padding: 64px 22px; }
   .site-footer {
     padding: 26px max(22px, env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
@@ -1432,8 +1444,6 @@ label:has([role="radio"]:focus-visible),
   .resource-controls { align-items: stretch; flex-direction: column; }
   .resource-controls > div, .resource-search { flex-basis: auto; }
   .resource-search { width: 100%; }
-  .topic-tabs { flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: 6px; padding: 6px; }
-  .topic-tabs button { flex: 0 0 auto; }
   .resource-grid { grid-template-columns: 1fr; }
   .resource-card { min-height: 0; }
   .first-week-checklist { padding: 58px 20px; grid-template-columns: 1fr; gap: 30px; }

@@ -94,8 +94,8 @@ test("normal motion preserves narrow RTL keyboard choices, stage focus and saved
     await page.keyboard.up("ArrowLeft");
   }
   expect(await choices.nth(1).evaluate((node) => getComputedStyle(node.closest("label")!).outlineStyle)).toBe("solid");
-  // Moving to a control cancels decorative copy motion, so reading and
-  // keyboard interaction do not compete with an unfinished entrance.
+  // Only the stage marker moves. The text is immediately readable and
+  // keyboard interaction remains available throughout.
   await expectReadableWithoutAnimation(page, "[data-stage-copy]");
   const selectedId = (await choices.nth(1).getAttribute("id"))!.slice(2);
   const selectedFeedback = (arabic as JourneyTranslationCatalog)["critical:Plan"].choices[selectedId].feedback;

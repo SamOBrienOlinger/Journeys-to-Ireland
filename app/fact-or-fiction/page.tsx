@@ -8,8 +8,9 @@ import {
 } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
+import { BrandMark } from "../brand-mark";
 import { FooterTagline } from "../footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factEntries, evidenceSources, editorialCheckDate, type FactTopic } from "./facts";
 import { localFact } from "./translations";
 import { factUi, factNavLabel } from "./locales";
@@ -69,7 +70,7 @@ export default function FactOrFictionPage() {
     <SkipLink language={language} targetId="facts-title" />
     <nav className="home-nav facts-nav" aria-label={shared.siteName + ": " + shared.menu}>
       <a className="brand-button" href={languageHref("../", navigationLanguage)} aria-label={shared.siteName + ": " + shared.home}>
-        <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
+        <BrandMark rootPrefix="../" />
         <span>{shared.siteName}</span>
       </a>
       <div className="nav-links"><a className="nav-link" href={languageHref("../", navigationLanguage)}>{shared.journeys}</a><a className="nav-link" href={languageHref("../resources/", navigationLanguage)}>{shared.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", navigationLanguage)}>{shared.official}</a><a className="nav-link facts-current" href={languageHref("./", navigationLanguage)} aria-current="page">{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("../about/", navigationLanguage)}>{shared.about}</a></div>
@@ -160,6 +161,7 @@ export default function FactOrFictionPage() {
       <p className="facts-editorial-translation"><Globe2 size={17} aria-hidden="true" />{t.translations}</p>
     </section>
 
+    <InlineBackToTop language={language} />
     <section className="facts-literacy" aria-labelledby="facts-literacy-title">
       <div className="facts-literacy-inner">
         <div className="facts-literacy-heading">

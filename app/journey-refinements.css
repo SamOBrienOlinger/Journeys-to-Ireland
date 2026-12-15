@@ -68,6 +68,60 @@
 .comparison-disclosure .comparison-heading .journal-kicker { display: none; }
 .story-journey .completion-actions { margin-block-start: 24px; }
 
+.character-view-tools { flex-wrap: wrap; }
+#character-result-count span { font-weight: 750; }
+.route-actions, .journey-layout-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  max-width: 100%;
+}
+.route-actions :is(a, button), .journey-layout-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--maroon);
+  background: transparent;
+  border: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.route-actions :is(a, button):hover { text-decoration-thickness: 2px; }
+.journey-layout-switch {
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.journey-layout-switch button {
+  flex: 1 1 auto;
+  border-radius: 12px;
+  padding-inline: 14px;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.journey-layout-switch svg { flex: none; }
+.journey-layout-switch button:hover { background: var(--paper-deep); }
+.journey-layout-switch button[aria-pressed="true"] { background: var(--maroon); color: white; }
+.story-journey .progress-row { flex-wrap: wrap; font-size: .875rem; }
+.checked-count { overflow-wrap: anywhere; font-weight: 500; }
+.decision-panel [data-slot="progress-indicator"] { transition: none; }
+@media (forced-colors: active) {
+  .journey-layout-switch button[aria-pressed="true"] { border: 2px solid Highlight; text-decoration: underline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-layout-switch button { transition: none !important; }
+}
+
 /* Space is recovered from repeated controls and artwork, not from small copy. */
 .story-journey .choice-card,
 .story-journey .scene,
@@ -84,6 +138,8 @@
 .story-journey .reading-audio__retry { font-size: .875rem; }
 
 @media (max-width: 760px) {
+  .character-section-expanded { padding-block-start: 36px; }
+  .character-section-expanded .section-heading { margin-block-end: 24px; }
   .character-view-tools { align-items: flex-start; flex-wrap: wrap; }
   .character-match-feedback { flex-basis: 12rem; }
   .story-journey .chapter-banner img { height: 76px; }

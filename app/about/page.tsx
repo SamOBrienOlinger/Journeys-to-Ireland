@@ -5,8 +5,9 @@ import { LanguageControl, ui, useLanguage } from "../i18n";
 import { additionalAboutCopy } from "../additional-page-copy";
 import { MobileNavigation } from "../mobile-navigation";
 import { learningCopy } from "../learning-copy";
+import { BrandMark } from "../brand-mark";
 import { FooterTagline } from "../footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
 import { searchText } from "../search/search-copy";
 import { Search } from "lucide-react";
@@ -31,7 +32,7 @@ export default function AboutPage() {
       <SkipLink language={language} targetId="about-title" />
       <header className="about-topbar">
         <a className="brand-button" href={languageHref("../", navigationLanguage)} aria-label={`${t.siteName}: ${t.home}`}>
-          <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
+          <BrandMark rootPrefix="../" />
           <span>{t.siteName}</span>
         </a>
         <div className="nav-links"><a className="nav-link" href={languageHref("../resources/", navigationLanguage)}>{t.hub}</a><a className="nav-link" href={languageHref("../#official-guidance", navigationLanguage)}>{t.official}</a><a className="nav-link" href={languageHref("../fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("../search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("./", navigationLanguage)} aria-current="page">{t.about}</a></div>
@@ -59,6 +60,7 @@ export default function AboutPage() {
 
         <AboutLearningSections language={language} navigationLanguage={navigationLanguage} />
 
+        <InlineBackToTop language={language} />
         <article className="about-card">
           <ShieldCheck size={24} aria-hidden="true" />
           <div>
