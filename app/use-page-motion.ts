@@ -91,9 +91,9 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>, contentKey
     if (preference.matches) return;
 
     // The focused heading, answer controls and live region remain stationary.
-    const animations = Array.from(root.querySelectorAll<HTMLElement>("[data-stage-copy]"))
+    const animations = Array.from(root.querySelectorAll<HTMLElement>(".current .chapter-marker"))
       .filter((target) => typeof target.animate === "function")
-      .map((target) => target.animate([{ opacity: .9 }, { opacity: 1 }], { duration: 180, easing: "ease-out" }));
+      .map((target) => target.animate([{ transform: "scale(.9)" }, { transform: "scale(1)" }], { duration: 180, easing: "ease-out" }));
     const stop = () => animations.forEach((animation) => animation.cancel());
     const stopForInteraction = (event: Event) => {
       if (event.target instanceof Element && event.target.matches("button, a, input, select, [role=radio]")) stop();

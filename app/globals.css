@@ -244,12 +244,6 @@ label:has([role="radio"]:focus-visible),
   .card-action:hover > .lucide-arrow-right { translate: var(--action-shift, 3px) 0; }
 }
 
-/* Feedback appears immediately, with a brief fade and no moving controls. */
-.feedback-card, .journey-insight { animation: feedback-arrive .18s ease-out; }
-@keyframes feedback-arrive {
-  from { opacity: .9; }
-  to { opacity: 1; }
-}
 .character-section { max-width: 1240px; margin: 0 auto; padding: 110px 30px 120px; }
 .section-heading {
   margin-bottom: 42px;

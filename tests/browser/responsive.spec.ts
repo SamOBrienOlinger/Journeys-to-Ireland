@@ -154,7 +154,7 @@ async function preparePublicPage(page: Page, item: typeof publicPages[number]) {
   if (item.name === "home") {
     // The carousel deliberately scrolls horizontally; check its separate behavior
     // below, and check every person's complete card here using the grid view.
-    await page.locator(".character-view-tools button").click();
+    await page.locator(".journey-layout-switch button").last().click();
     await expect(page.locator(".character-gallery .character-card")).toHaveCount(characters.length);
   }
   if (item.name === "about") await page.locator(".learning-research > summary").click();
@@ -384,9 +384,9 @@ test("carousel browsing survives orientation, direction, and grid changes withou
     await expectMateoVisible();
     await expectReadableLayout(page, ".character-carousel-viewport, .character-carousel-controls", "carousel orientation");
   }
-  await page.getByRole("button", { name: "View all people", exact: true }).click();
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
   await expect(page.locator(".character-gallery")).toBeVisible();
-  await page.getByRole("button", { name: "Use the carousel", exact: true }).click();
+  await page.getByRole("button", { name: "Carousel", exact: true }).click();
   await expectMateoVisible();
   for (const language of ["ar", "en"]) {
     const menu = page.locator(".mobile-menu-button");

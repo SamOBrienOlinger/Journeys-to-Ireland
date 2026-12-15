@@ -41,7 +41,7 @@ import { JourneyJournalEntry, JourneyJournalLibrary, useJourneyJournal } from ".
 import { journalCopy } from "./journal-copy";
 import { JourneyComparison } from "./journey-comparison";
 import { journeyRefinementsCopy } from "./journey-refinements-copy";
-import { loadingSavedJourneysText } from "./journey-selection-copy";
+import { journeySelectionCopy, loadingSavedJourneysText } from "./journey-selection-copy";
 import { SkipLink } from "./site-accessibility";
 import { languageHref } from "./url-state";
 import { journeyNavigationHref, landingHeadingId, landingTarget, linkedCharacterId, readJourneyHistory, withJourneyHistory, type JourneyHistoryEntry, type LandingTarget } from "./journey-navigation";
@@ -56,7 +56,7 @@ import { illustrations } from "./illustrations";
 const scrollBehavior = (): ScrollBehavior => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 type StoryView = { view: "story"; saved: SavedJourney; completed: boolean; reviewing: boolean; revealedGuidance: string };
-type LandingView = { view: "landing"; selectedId: string; filter: RouteFilter; showAllPeople: boolean };
+type LandingView = { view: "landing"; selectedId: string; filter: RouteFilter; gridView: boolean };
 
 const routeIcons: Record<RouteKey, typeof ShieldCheck> = {
   critical: BriefcaseBusiness, general: BriefcaseBusiness, protection: ShieldCheck,
@@ -78,6 +78,11 @@ const officialSourceDescriptions = {
   ...additionalOfficialSourceDescriptions,
 };
 
+// Both resuming and answering record the interaction before navigating away.
+function recordInteraction(saved: Omit<SavedJourney, "updatedAt">, updatedAt = Date.now()): SavedJourney {
+  return { ...saved, updatedAt };
+}
+
 export default function Home() {
   const [selectedId, setSelectedId] = useState("");
   const [filter, setFilter] = useState<RouteFilter>("all");
@@ -95,7 +100,7 @@ export default function Home() {
   const [plainLanguage, setPlainLanguage] = useState(true);
   const [guidanceMode, setGuidanceMode] = useState<"guided" | "practice">("guided");
   const [revealedGuidance, setRevealedGuidance] = useState("");
-  const [showAllPeople, setShowAllPeople] = useState(false);
+  const [gridView, setGridView] = useState(false);
   const pageRef = useRef<HTMLElement>(null);
   const decisionPanelRef = useRef<HTMLElement>(null);
   const stageHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -147,6 +152,9 @@ export default function Home() {
     return order ? { ...translated, choices: order.map((id) => translated.choices.find((choice) => choice.id === id)).filter((choice) => choice !== undefined) } : translated;
   }) : [];
   const step = steps[stepIndex];
+  const selection = journeySelectionCopy[language];
+  const stagePosition = step && `${controls.stage} ${stepIndex + 1} ${t.of} ${steps.length} · ${step.stage}`;
+  const decisionsChecked = selection.checked.replace("{count}", String(checkedSteps.length)).replace("{total}", String(steps.length));
   const checked = checkedSteps.includes(stepIndex);
   const choiceId = answers[stepIndex] || "";
   const choice = step?.choices.find((item) => item.id === choiceId);
@@ -216,13 +224,10 @@ export default function Home() {
   // Save within the interaction, before a link can leave the page.
   function saveActiveJourney(changes: Partial<SavedJourney>) {
     if (!baseCharacter || !storageReady) return;
-    // Called only by user-event handlers, including the recap's onClick callback.
-    // eslint-disable-next-line react-hooks/purity -- Timestamp the interaction before navigation; the custom callback is not a render call.
-    const updatedAt = Date.now();
-    persistJourneys({ ...savedJourneys, [baseCharacter.id]: {
+    persistJourneys({ ...savedJourneys, [baseCharacter.id]: recordInteraction({
       characterId: baseCharacter.id, route: baseCharacter.route, stepIndex,
-      answers, checkedSteps, choiceOrder, plainLanguage, guidanceMode, ...changes, updatedAt,
-    } });
+      answers, checkedSteps, choiceOrder, plainLanguage, guidanceMode, ...changes,
+    }) });
   }
 
   function rememberCurrentView() {
@@ -237,7 +242,7 @@ export default function Home() {
         },
       });
     } else if (!started && entry.view === "landing") {
-      navigationViewsRef.current.set(entry.id, { view: "landing", selectedId, filter, showAllPeople });
+      navigationViewsRef.current.set(entry.id, { view: "landing", selectedId, filter, gridView });
     }
   }
 
@@ -255,7 +260,7 @@ export default function Home() {
     const entry: JourneyHistoryEntry = { version: 1, id: window.crypto.randomUUID(), view: "landing", target };
     // Reload and fresh shared links still open the selector, even if this tab previously held a story.
     writeNavigation(entry, "replace", window.location.hash);
-    navigationViewsRef.current.set(entry.id, { view: "landing", selectedId: linkedCharacterId(target) ?? selectedId, filter, showAllPeople });
+    navigationViewsRef.current.set(entry.id, { view: "landing", selectedId: linkedCharacterId(target) ?? selectedId, filter, gridView });
   }
 
   function showStory(view: StoryView) {
@@ -285,7 +290,7 @@ export default function Home() {
     const view: StoryView = { view: "story", saved, completed: false, reviewing: false, revealedGuidance: "" };
     navigationViewsRef.current.set(entry.id, view);
     showStory(view);
-    persistJourneys({ ...savedJourneys, [saved.characterId]: { ...saved, updatedAt: Date.now() } });
+    persistJourneys({ ...savedJourneys, [saved.characterId]: recordInteraction(saved) });
   }
 
   function startCharacter(id: string) {
@@ -379,7 +384,7 @@ export default function Home() {
     landingFocusRef.current = focus ? focusTarget : null;
     const nextFilter = view?.filter ?? filter;
     setFilter(!view && linked && nextFilter !== "all" && nextFilter !== linked.filter ? "all" : nextFilter);
-    if (view) setShowAllPeople(view.showAllPeople);
+    if (view) setGridView(view.gridView);
     setStarted(false); setCompleted(false); setReviewing(false); setStepIndex(0); setAnswers({}); setCheckedSteps([]); setChoiceOrder({});
     setSelectedId(view?.selectedId ?? linked?.id ?? "");
     if (focus) setNavigationFocus((value) => value + 1);
@@ -389,10 +394,27 @@ export default function Home() {
     ensureLandingEntry();
     rememberCurrentView();
     const entry: JourneyHistoryEntry = { version: 1, id: window.crypto.randomUUID(), view: "landing", target };
-    const view: LandingView = { view: "landing", selectedId: "", filter, showAllPeople };
+    const view: LandingView = { view: "landing", selectedId: "", filter, gridView };
     writeNavigation(entry, "push", target);
     navigationViewsRef.current.set(entry.id, view);
     showLanding(target, view);
+  }
+
+  function selectRoute(next: RouteFilter) {
+    if (next !== filter) {
+      ensureLandingEntry();
+      rememberCurrentView();
+      // Keep direct character links intact. Other filter changes return to the
+      // results heading on Back, with layout and filter held in the existing view history.
+      const target = linkedCharacterId(window.location.hash) ? landingTarget(window.location.hash) : "#choose-character";
+      writeNavigation({ version: 1, id: window.crypto.randomUUID(), view: "landing", target }, "push", target);
+      setFilter(next);
+      if (next !== "all" && character?.filter !== next) setSelectedId("");
+    }
+    window.requestAnimationFrame(() => {
+      characterHeadingRef.current?.focus({ preventScroll: true });
+      document.querySelector("#choose-character")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    });
   }
 
   function navigateHomeSection(target: HomeSectionTarget) {
@@ -482,8 +504,12 @@ export default function Home() {
 
           <section className="decision-panel" ref={decisionPanelRef} aria-labelledby={completed ? "completion-title" : "decision-title"}>
             {!completed && step ? <>
-              <div className="progress-row"><span id="stage-progress">{controls.stage} {stepIndex + 1} {t.of} {steps.length} · {step.stage}</span><span aria-hidden="true">{Math.round(((stepIndex + 1) / steps.length) * 100)}%</span></div>
-              <Progress value={((stepIndex + 1) / steps.length) * 100} aria-label={t.progress} aria-valuetext={`${controls.stage} ${stepIndex + 1} ${t.of} ${steps.length}: ${step.stage}`} />
+              <div className="progress-row">
+                <span id="stage-progress">{stagePosition}</span>
+                <span className="checked-count">{decisionsChecked}</span>
+              </div>
+              <Progress value={100 * checkedSteps.length / steps.length} aria-label={t.progress}
+                aria-valuetext={`${stagePosition} · ${decisionsChecked}`} />
               <ChapterBanner route={character.route} index={stepIndex} stage={step.stage} language={language} />
               <div className="decision-heading">
                 <div className="decision-kicker"><p className="eyebrow">{step.eyebrow}</p><span>{step.stage}</span></div>
@@ -610,20 +636,39 @@ export default function Home() {
       <div className="route-filter-grid" role="group" aria-label={t.routeTitle}>{routeFilters.map((item) => {
         const local = localFilter(item.id, language);
         const selected = filter === item.id;
-        return <button type="button" className={"route-filter " + (selected ? "selected" : "")} aria-pressed={selected} key={item.id} onClick={() => {
-          setFilter(item.id);
-          if (selectedId && item.id !== "all" && character?.filter !== item.id) setSelectedId("");
-          window.requestAnimationFrame(() => {
-            characterHeadingRef.current?.focus({ preventScroll: true });
-            document.querySelector("#choose-character")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-          });
-        }}><span className="route-filter-heading"><span>{local.label}</span><span className="selection-indicator" aria-hidden="true">{selected ? <Check size={14} /> : null}</span></span><small>{local.description}</small></button>;
+        return <button type="button" className={"route-filter " + (selected ? "selected" : "")} aria-pressed={selected} key={item.id} onClick={() => selectRoute(item.id)}><span className="route-filter-heading"><span>{local.label}</span><span className="selection-indicator" aria-hidden="true">{selected ? <Check size={14} /> : null}</span></span><small>{local.description}</small></button>;
       })}</div>
     </section>
 
     <section className="character-section character-section-expanded" id="choose-character">
-      <div className="section-heading" data-reveal="character-heading"><div><p className="eyebrow">{t.chooseEyebrow}</p><h2 id="character-picker-title" ref={characterHeadingRef} tabIndex={-1} aria-describedby="character-result-count character-match-description">{t.chooseTitle}</h2></div><div className="learning-progress-card"><Sparkles size={20} aria-hidden="true" /><div><strong>{completedCharacters.length} {t.of} 12 {t.explored}</strong><span>{storageAvailable ? t.saved : controls.saveUnavailable}</span></div></div></div>
-      <div className="character-view-tools"><div className="character-match-feedback"><p id="character-result-count" role="status" aria-atomic="true">{refinements.journeysShown.replace("{count}", String(visibleCharacters.length))}<span> · {localFilter(filter, language).label}</span></p><p id="character-match-description">{localFilter(filter, language).description}</p></div><button className="quiet-button" type="button" aria-pressed={showAllPeople} onClick={() => setShowAllPeople(!showAllPeople)}>{showAllPeople ? <GalleryHorizontal size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}{showAllPeople ? experience.carousel : experience.allPeople}</button></div>
+      <div className="section-heading" data-reveal="character-heading"><div><p className="eyebrow">{t.chooseEyebrow}</p><h2 id="character-picker-title" ref={characterHeadingRef} tabIndex={-1} aria-describedby="character-match-description">{t.chooseTitle}</h2></div><div className="learning-progress-card"><Sparkles size={20} aria-hidden="true" /><div><strong>{completedCharacters.length} {t.of} {characters.length} {t.explored}</strong><span>{storageAvailable ? t.saved : controls.saveUnavailable}</span></div></div></div>
+      <div className="character-view-tools">
+        <div className="character-match-feedback">
+          <p id="character-result-count" role="status" aria-atomic="true">
+            {refinements.journeysShown.replace("{count}", String(visibleCharacters.length))}
+            <span> · {localFilter(filter, language).label}</span>
+          </p>
+          <p id="character-match-description">{localFilter(filter, language).description}</p>
+          <div className="route-actions">
+            <a href="#route-finder" onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              event.preventDefault();
+              resetJourney("#route-finder");
+            }}>{selection.changeRoute}</a>
+            {filter !== "all" && <button type="button" onClick={() => selectRoute("all")}>
+              {selection.showAll.replace("{count}", String(characters.length))}
+            </button>}
+          </div>
+        </div>
+        <div className="journey-layout-switch" role="group" aria-label={selection.layout}>
+          <button type="button" aria-pressed={!gridView} onClick={() => setGridView(false)}>
+            <GalleryHorizontal size={17} aria-hidden="true" />{selection.carousel}
+          </button>
+          <button type="button" aria-pressed={gridView} onClick={() => setGridView(true)}>
+            <LayoutGrid size={17} aria-hidden="true" />{selection.grid}
+          </button>
+        </div>
+      </div>
       {!storageReady ? <p id="character-loading-status" role="status">{loadingSavedJourneysText[language]}</p> : null}
       <CharacterCarousel
         itemIds={visibleCharacters.map((item) => item.id)}
@@ -631,7 +676,7 @@ export default function Home() {
         direction={dir}
         label={t.choose}
         copy={characterCarouselCopy(language)}
-        expanded={showAllPeople}
+        expanded={gridView}
       >
         <div className="character-grid character-carousel-track" dir={dir}>
           {visibleCharacters.map((item) => {

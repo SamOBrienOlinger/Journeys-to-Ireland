@@ -4,10 +4,10 @@ import { stepsByRoute } from "../../app/journey-data";
 const action = (page: Page) => page.locator(".decision-actions .primary-button");
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("mnli-journey-progress")!).journeys.kwame);
 
-test("view all people is keyboard accessible and a card starts its journey directly", async ({ page }) => {
+test("grid view is keyboard accessible and a card starts its journey directly", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.getByRole("button", { name: "View all people", exact: true }).press("Enter");
+  await page.getByRole("button", { name: "Grid", exact: true }).press("Enter");
   await expect(page.locator(".character-gallery .character-card")).toHaveCount(12);
   await expect(page.locator(".character-carousel-controls")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -21,7 +21,7 @@ test("view all people is keyboard accessible and a card starts its journey direc
   await expect(page.locator(".chapter-banner img")).toHaveCount(0);
   await expect(page.locator("#decision-title")).toBeFocused();
   await page.getByRole("button", { name: "Change character", exact: true }).click();
-  await page.getByRole("button", { name: "Use the carousel", exact: true }).click();
+  await page.getByRole("button", { name: "Carousel", exact: true }).click();
   await expect(page.getByRole("button", { name: "Next characters", exact: true })).toBeEnabled();
 });
 

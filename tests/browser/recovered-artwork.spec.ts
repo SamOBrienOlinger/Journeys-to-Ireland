@@ -37,7 +37,7 @@ test("all retained illustration collections contain real, optimized same-origin 
   for (const asset of retained) {
     await expect(page.locator(`#information-hub-topics img[src="${asset.src}"]`)).toHaveCount(0);
   }
-  await page.getByRole("button", { name: "View all people", exact: true }).click();
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
   await expect(page.locator('.character-gallery img[data-illustration-collection="people"]')).toHaveCount(characters.length);
 });
 
