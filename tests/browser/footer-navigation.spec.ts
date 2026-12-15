@@ -165,6 +165,13 @@ test("the wide-screen shortcut stays in the margin and hides at the footer", asy
   for (const location of ["./", "./about/", "./resources/", "./fact-or-fiction/", "./search/?q=work"]) {
     await test.step(location, async () => {
       await page.goto(location);
+      // Search restores its URL query on the next animation frame. Its
+      // initial suggestions are shorter than the results we need to measure.
+      const query = new URL(page.url()).searchParams.get("q");
+      if (query) {
+        await expect(page.locator("#search-results-title .search-quoted-query")).toContainText(query);
+        await expect(page.locator(".site-search-result").first()).toBeVisible();
+      }
       const floating = page.locator(".floating-back-to-top");
       await expect(floating).toBeHidden();
       await scrollBeforeFooter(page);
