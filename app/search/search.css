@@ -100,7 +100,7 @@
   .search-result-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .site-search-result { padding: 20px; }
   .search-result-filters button { flex: 0 1 auto; }
-  .home-search { width: 100%; }
+  .home-search { width: 100%; margin-top: 14px; }
   .home-search button { min-width: 48px; padding: 8px 12px; }
 }
 /* Keep the input usable and the submit label visible on narrow screens. */

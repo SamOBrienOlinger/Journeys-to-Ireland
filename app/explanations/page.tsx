@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { LanguageControl, localCharacter, localRoute, localStep, ui, useLanguage } from "../i18n";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
+import { BrandMark } from "../brand-mark";
 import { FooterTagline } from "../footer-tagline";
 import { MobileNavigation } from "../mobile-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
@@ -47,7 +48,7 @@ export default function ExplanationPage() {
   return <main className="explanation-page" lang={language} dir={dir}>
     <SkipLink language={language} targetId="explanation-title" />
     <nav className="home-nav explanation-nav" aria-label={`${t.siteName}: ${t.menu}`}>
-      <a className="brand-button" href={href("../")} aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a>
+      <a className="brand-button" href={href("../")} aria-label={`${t.siteName}: ${t.home}`}><BrandMark rootPrefix="../" /><span>{t.siteName}</span></a>
       <div className="nav-links"><a className="nav-link" href={href("../#choose-character")}>{t.journeys}</a><a className="nav-link" href={href("../resources/")}>{t.hub}</a><a className="nav-link" href={href("../#official-guidance")}>{t.official}</a><a className="nav-link" href={href("../fact-or-fiction/")}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={href("../search/")}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={href("../about/")}>{t.about}</a></div>
       <LanguageControl language={language} setLanguage={setLanguage} label={t.language} />
       <MobileNavigation links={primarySiteLinks(language, "../", "journeys", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} />

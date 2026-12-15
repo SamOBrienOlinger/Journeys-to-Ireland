@@ -28,6 +28,7 @@ import { SourceDetails } from "./source-details";
 import { JourneyInsight, JourneyRecap } from "./journey-learning-panels";
 import { resourceTopicForRoute } from "./journey-learning";
 import { usePageMotion } from "./use-page-motion";
+import { BrandMark } from "./brand-mark";
 import { FooterTagline } from "./footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks, type HomeSectionTarget } from "./footer-navigation";
 import { factNavLabel, factUi } from "./fact-or-fiction/locales";
@@ -488,7 +489,7 @@ export default function Home() {
         <SkipLink language={language} targetId={completed ? "completion-title" : "decision-title"} />
         <header className="journey-topbar">
           <button className="brand-button" type="button" aria-label={`${t.siteName}: ${controls.returnHome}`} onClick={() => resetJourney()}>
-            <img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span>
+            <BrandMark /><span>{t.siteName}</span>
           </button>
           <div className="journey-tools">
             <LanguageControl language={language} setLanguage={setLanguage} label={t.language} />
@@ -590,10 +591,11 @@ export default function Home() {
   return <main ref={pageRef} lang={language} dir={dir}>
     <SkipLink language={language} targetId="home-title" />
     <section className="hero-section hero-section-expanded" id="top">
-      <nav className="home-nav" aria-label={`${t.siteName}: ${t.menu}`}><a className="brand-button" href="#top" aria-label={`${t.siteName}: ${t.home}`}><img className="brand-mark" src="images/harp-heart-logo.png" alt="" aria-hidden="true" /><span>{t.siteName}</span></a><div className="nav-links"><a className="nav-link" href={languageHref("resources/", navigationLanguage)}>{t.hub}</a><a className="nav-link" href="#official-guidance">{t.official}</a><a className="nav-link" href={languageHref("fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("about/", navigationLanguage)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "", "home", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} /></nav>
+      <nav className="home-nav" aria-label={`${t.siteName}: ${t.menu}`}><a className="brand-button" href="#top" aria-label={`${t.siteName}: ${t.home}`}><BrandMark /><span>{t.siteName}</span></a><div className="nav-links"><a className="nav-link" href={languageHref("resources/", navigationLanguage)}>{t.hub}</a><a className="nav-link" href="#official-guidance">{t.official}</a><a className="nav-link" href={languageHref("fact-or-fiction/", navigationLanguage)}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={languageHref("search/", navigationLanguage)}><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={languageHref("about/", navigationLanguage)}>{t.about}</a></div><LanguageControl language={language} setLanguage={setLanguage} label={t.language} /><MobileNavigation links={primarySiteLinks(language, "", "home", navigationLanguage)} language={language} setLanguage={setLanguage} languageLabel={t.language} menuLabel={t.menu} closeLabel={t.closeMenu} /></nav>
       <div className="hero-content hero-content-expanded">
         <p className="eyebrow">{t.heroEyebrow}</p>
         <div className="hero-heading">
+          <h1 id="home-title" tabIndex={-1}>{t.heroTitle}</h1>
           <img
             className="hero-mobile-image"
             src={illustrations.hero.src}
@@ -604,7 +606,6 @@ export default function Home() {
             decoding="async"
             fetchPriority="high"
           />
-          <h1 id="home-title" tabIndex={-1}>{t.heroTitle}</h1>
         </div>
         <div className="hero-copy"><p>{t.heroIntro}</p></div>
         {recentJourney && recentCharacter ? <div className="resume-banner">

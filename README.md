@@ -444,9 +444,9 @@ Before the first browser-test run, install the test browsers with `npx playwrigh
 
 After building Pages, run `npx playwright test tests/browser/responsive.spec.ts` for the focused responsive suite, or `npm run test:browser` for the complete regression suite. The responsive checks run in Chromium, Firefox and WebKit and cover:
 
-- Home, About and Information Hub pages, expanded decisions, completed journals and revealed comparisons at 16 viewport sizes from 320px to 2560px wide. The matrix includes both sides of the 760px, 900px and 1024px layout changes, plus short landscape views.
-- Component bounds and readable text, alongside document width, so hiding page overflow cannot conceal a broken card or control. The carousel and topic filters retain their intentional horizontal scrolling, with checks that their offscreen items remain reachable.
-- 200% root text size, including a 320px layout, Arabic and Farsi right-to-left layouts, and longer Dutch labels. Narrow viewport checks also exercise the reflow needed when browser zoom reduces the available CSS width.
+- Home, About, Search and Information Hub pages, expanded decisions, completed journals and revealed comparisons at 17 viewport sizes from 320px to 2560px wide. The matrix includes both sides of the 760px, 900px and 1024px layout changes, plus short landscape views.
+- Component bounds and readable text, alongside document width, so hiding page overflow cannot conceal a broken card or control. The carousel retains horizontal scrolling. The hub offers a topic selector next to search through 760 px and wrapping topic buttons on wider screens.
+- New route and topic controls at 200% root text size and 320px across all fifteen languages, including Arabic, Farsi and Pashto right-to-left layouts. Narrow viewport checks also exercise the reflow needed when browser zoom reduces the available CSS width.
 - Primary controls with at least 44px touch targets, menu scrolling, Escape and focus recovery when crossing into desktop navigation, and carousel position after rotation or switching views.
 - Preserved answers, answer ordering and unsaved journal text while the viewport changes.
 

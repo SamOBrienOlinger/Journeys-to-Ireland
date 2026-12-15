@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
+import { BrandMark } from "../brand-mark";
 import { FooterTagline } from "../footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
@@ -108,7 +109,7 @@ export default function SiteSearchPage() {
     <SkipLink language={language} targetId="search-title" />
     <nav className="home-nav site-search-nav" aria-label={shared.siteName + ": " + shared.menu}>
       <a className="brand-button" href={href("../")} aria-label={shared.siteName + ": " + shared.home}>
-        <img className="brand-mark" src="../images/harp-heart-logo.png" alt="" aria-hidden="true" />
+        <BrandMark rootPrefix="../" />
         <span>{shared.siteName}</span>
       </a>
       <div className="nav-links"><a className="nav-link" href={href("../#choose-character")}>{shared.journeys}</a><a className="nav-link" href={href("../resources/")}>{shared.hub}</a><a className="nav-link" href={href("../#official-guidance")}>{shared.official}</a><a className="nav-link" href={href("../fact-or-fiction/")}>{factNavLabel(language)}</a><a className="nav-link site-search-link" href={href("./")} aria-current="page"><Search size={17} aria-hidden="true" />{searchText[language].nav}</a><a className="nav-link" href={href("../about/")}>{shared.about}</a></div>
