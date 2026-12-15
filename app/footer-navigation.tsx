@@ -61,6 +61,18 @@ function backToTop() {
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
 }
 
+export function InlineBackToTop({ language }: { language: Language }) {
+  return (
+    <a className="inline-back-to-top" href="#" onClick={(event) => {
+      event.preventDefault();
+      backToTop();
+    }}>
+      <ArrowUp size={18} aria-hidden="true" />
+      {footerCopy[language].backToTop}
+    </a>
+  );
+}
+
 export function FooterNavigation({
   language,
   navigationLanguage = language,
@@ -127,9 +139,9 @@ export function FooterNavigation({
       </nav>
       <TranslationReview language={language} />
       <button type="button" className="floating-back-to-top"
-        onClick={backToTop} hidden={!showFloating}>
+        title={labels.backToTop} onClick={backToTop} hidden={!showFloating}>
         <ArrowUp size={18} aria-hidden="true" />
-        <span>{labels.backToTop}</span>
+        <span className="sr-only">{labels.backToTop}</span>
       </button>
     </section>
   );

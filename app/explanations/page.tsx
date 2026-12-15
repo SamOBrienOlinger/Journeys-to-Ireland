@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { LanguageControl, localCharacter, localRoute, localStep, ui, useLanguage } from "../i18n";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { FooterTagline } from "../footer-tagline";
 import { MobileNavigation } from "../mobile-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
@@ -78,6 +78,7 @@ export default function ExplanationPage() {
         <section className="explanation-guidance" aria-labelledby="explanation-guidance-title"><h2 id="explanation-guidance-title">{t.rule}</h2><p>{step.plainLaw}</p><details><summary>{t.detailed}<ChevronDown size={17} aria-hidden="true" /></summary><p>{step.law}</p></details></section>
         <JourneyInsight character={character} step={step} index={route.stageIndex} language={language} />
         <section className="explanation-choices" aria-labelledby="explanation-choices-title"><h2 id="explanation-choices-title">{copy.choices}</h2><p className="explanation-question">{step.question}</p>{step.choices.map((choice) => <details className="explanation-choice" key={`${character.id}:${route.stageIndex}:${choice.id}`} open={Boolean(choice.correct)}><summary><span>{choice.label}</span><ChevronDown size={18} aria-hidden="true" /></summary><div>{choice.correct ? <p className="explanation-informed">{learning.informedChoice}</p> : null}<h3>{experience.whatMeans}</h3><p>{choice.feedback}</p><p><strong>{t.changes}: </strong>{choice.consequence}</p></div></details>)}</section>
+        <InlineBackToTop language={language} />
         <section className="explanation-sources" aria-labelledby="explanation-sources-title"><h2 id="explanation-sources-title">{learning.relatedResources}</h2><a className="explanation-source-link" href={step.sourceUrl} target="_blank" rel="noreferrer">{step.sourceLabel}<ExternalLink size={17} aria-hidden="true" /></a><SourceDetails href={step.sourceUrl} language={language} /><p className="source-date-note">{learning.sourceDateMeaning} <a href={href("../about/#source-method")}>{learning.sourceMethodLink}</a></p></section>
         <p className="explanation-disclaimer">{t.disclaimer}</p>
         <div className="explanation-actions"><a className="primary-button" href={journeyHref}>{journeyLabel}<ArrowRight size={17} aria-hidden="true" /></a><a className="quiet-button" href={href("../resources/")}>{t.hub}</a></div>

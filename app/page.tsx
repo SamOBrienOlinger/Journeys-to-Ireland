@@ -29,7 +29,7 @@ import { JourneyInsight, JourneyRecap } from "./journey-learning-panels";
 import { resourceTopicForRoute } from "./journey-learning";
 import { usePageMotion } from "./use-page-motion";
 import { FooterTagline } from "./footer-tagline";
-import { FooterNavigation, primarySiteLinks, type HomeSectionTarget } from "./footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks, type HomeSectionTarget } from "./footer-navigation";
 import { factNavLabel, factUi } from "./fact-or-fiction/locales";
 import { searchText } from "./search/search-copy";
 import { engagementCopy } from "./engagement-copy";
@@ -555,6 +555,7 @@ export default function Home() {
             </div>}
           </section>
         </div>
+        <InlineBackToTop language={language} />
         <footer className="site-footer journey-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="journeys" onHomeNavigation={navigateHomeSection} /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
       </main>
     );
@@ -664,6 +665,7 @@ export default function Home() {
       </CharacterCarousel>
     </section>
 
+    <InlineBackToTop language={language} />
     <JourneyJournalLibrary journal={journal} language={language} onExplore={startCharacter} />
 
     <section className="fact-home-teaser" aria-labelledby="fact-home-teaser-title">
@@ -674,6 +676,7 @@ export default function Home() {
     <section className="hub-preview" id="information-hub-topics" aria-labelledby="hub-title"><div data-reveal="hub-introduction"><p className="eyebrow">{t.afterStory}</p><h2 id="hub-title">{t.practicalTitle}</h2><p>{t.practicalText}</p><a className="primary-button" href={languageHref("resources/", navigationLanguage)}>{t.openHub} <ArrowRight size={18} aria-hidden="true" /></a></div><nav className="hub-topic-grid" data-reveal="hub-topics" aria-label={t.hub}><a href={languageHref("resources/?topic=work#resource-browser", navigationLanguage)}><BriefcaseBusiness aria-hidden="true" /><span>{t.workPermits}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=protection#resource-browser", navigationLanguage)}><ShieldCheck aria-hidden="true" /><span>{t.protectionSafety}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=study#resource-browser", navigationLanguage)}><GraduationCap aria-hidden="true" /><span>{t.studyEducation}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=family#resource-browser", navigationLanguage)}><HeartHandshake aria-hidden="true" /><span>{t.familyCommunity}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=arrival#resource-browser", navigationLanguage)}><MapPin aria-hidden="true" /><span>{t.arrivalRegistration}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a><a href={languageHref("resources/?topic=rights#resource-browser", navigationLanguage)}><Scale aria-hidden="true" /><span>{t.rightsAdvice}</span><ArrowRight className="hub-topic-arrow" size={18} aria-hidden="true" /></a></nav>
     </section>
 
+    <InlineBackToTop language={language} />
     <section className="guidance-section" id="official-guidance"><div className="guidance-intro" data-reveal="guidance-introduction"><p className="eyebrow">{t.checkEyebrow}</p><h2 id="official-guidance-title" tabIndex={-1}>{t.checkTitle}</h2><p>{t.checkText}</p><a className="source-method-link" href={languageHref("about/#source-method", navigationLanguage)}>{learning.sourceMethodLink}</a></div><div className="source-list source-list-detailed">{officialSources.map(([label, description, href], index) => <a href={href} target="_blank" rel="noreferrer" key={href}><span><strong>{label}</strong><small>{language === "en" ? description : officialSourceDescriptions[language][index]}</small></span><ExternalLink size={17} aria-hidden="true" /></a>)}</div></section>
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="home" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;

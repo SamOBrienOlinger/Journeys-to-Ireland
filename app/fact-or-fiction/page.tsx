@@ -9,7 +9,7 @@ import {
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
 import { FooterTagline } from "../footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factEntries, evidenceSources, editorialCheckDate, type FactTopic } from "./facts";
 import { localFact } from "./translations";
 import { factUi, factNavLabel } from "./locales";
@@ -160,6 +160,7 @@ export default function FactOrFictionPage() {
       <p className="facts-editorial-translation"><Globe2 size={17} aria-hidden="true" />{t.translations}</p>
     </section>
 
+    <InlineBackToTop language={language} />
     <section className="facts-literacy" aria-labelledby="facts-literacy-title">
       <div className="facts-literacy-inner">
         <div className="facts-literacy-heading">

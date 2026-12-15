@@ -507,30 +507,43 @@ label:has([role="radio"]:focus-visible),
 .footer-back-to-top span { min-width: 0; }
 .footer-back-to-top svg { flex-shrink: 0; }
 .site-footer .footer-back-to-top:hover { background: #fff6e5; color: #4b1026; }
-/* A discoverable shortcut appears only after scrolling and disappears once
-   the equivalent footer control is in view. Inline-safe for RTL languages. */
-.site-footer .floating-back-to-top {
-  position: fixed;
-  z-index: 14;
-  inset-inline-end: max(15px, env(safe-area-inset-right));
-  bottom: max(17px, env(safe-area-inset-bottom));
-  display: inline-flex;
+/* Keep the shortcut in flow until there is an empty gutter on both
+   sides of even the widest (1320px) journey layout. */
+.inline-back-to-top {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  max-width: min(260px, calc(100vw - 30px));
-  min-height: 48px;
-  padding: 11px 17px;
-  border: 2px solid #e4b871;
-  border-radius: 999px;
-  background: #4b1026;
-  color: #fff;
-  font-size: .88rem;
-  font-weight: 800;
-  line-height: 1.35;
-  box-shadow: 0 6px 24px rgba(29,9,18,.26);
-  cursor: pointer;
-  touch-action: manipulation;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: 8px 16px;
+  color: var(--maroon-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inline-back-to-top svg { flex: none; }
+.site-footer .floating-back-to-top { display: none; }
+@media (min-width: 1440px) {
+  .inline-back-to-top { display: none; }
+  .site-footer .floating-back-to-top {
+    position: fixed;
+    z-index: 14;
+    inset-inline-end: 10px;
+    bottom: max(17px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #e4b871;
+    border-radius: 50%;
+    background: var(--maroon-dark);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(29,9,18,.2);
+    cursor: pointer;
+  }
 }
 .site-footer .floating-back-to-top:hover {
   background: #fff6e5;
@@ -929,6 +942,9 @@ label:has([role="radio"]:focus-visible),
   background: var(--paper-deep);
   border-block: 1px solid var(--line);
 }
+.route-finder, .character-section, .hub-preview, .moving-guide-intro, .resource-result-heading {
+  --muted-ink: #5d5156;
+}
 .route-finder-copy p:last-child { color: var(--muted-ink); line-height: 1.7; }
 .route-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px; }
 .route-filter {
@@ -1025,6 +1041,12 @@ label:has([role="radio"]:focus-visible),
 .source-details time { white-space: normal; }
 .source-date-note { color: var(--muted-ink); font-size: .79rem; line-height: 1.65; }
 .source-date-note a, .source-method-link { color: var(--teal-dark); text-underline-offset: 3px; }
+.guidance-section .source-method-link:any-link {
+  color: #fff4ea;
+  text-decoration: underline;
+}
+.guidance-section .source-method-link:hover { text-decoration-thickness: 2px; }
+.guidance-section .source-method-link:focus-visible { outline-color: #fff4ea; }
 .source-method-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 750; }
 .law-card > div { min-width: 0; }
 .resource-card .source-details { margin-top: auto; }

@@ -15,7 +15,7 @@ import { MobileNavigation } from "../mobile-navigation";
 import { resourceDescription } from "../journey-translations";
 import { learningCopy } from "../learning-copy";
 import { FooterTagline } from "../footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
 import { searchText } from "../search/search-copy";
 import { practicalResources } from "../journey-learning";
@@ -200,6 +200,7 @@ export default function ResourcesPage() {
       </details>
     </section>
 
+    <InlineBackToTop language={language} />
     <section className="hub-orientation" aria-labelledby="moving-guide-title">
       <div className="moving-guide-intro" id="moving-to-ireland">
         <div><p className="eyebrow"><bdi>Citizens Information</bdi></p><h2 id="moving-guide-title">{learning.movingGuide.title}</h2><p>{learning.movingGuide.intro}</p></div>

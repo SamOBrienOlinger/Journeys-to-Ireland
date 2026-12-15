@@ -8,7 +8,7 @@ import {
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
 import { FooterTagline } from "../footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
 import { searchText, suggestedQueries, type SearchGroup } from "./search-copy";
 import { buildSearchDocuments, searchDocuments, searchExcerpt } from "./search-index";
@@ -177,6 +177,7 @@ export default function SiteSearchPage() {
                 </article>;
               })}
             </div>
+            <InlineBackToTop language={language} />
             {shown.length > visible ? <button className="quiet-button search-load-more" type="button" onClick={() => setVisible((count) => count + resultPageSize)}>
               {t.more} ({shown.length - visible})<ArrowRight size={16} aria-hidden="true" />
             </button> : null}

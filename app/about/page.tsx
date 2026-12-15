@@ -6,7 +6,7 @@ import { additionalAboutCopy } from "../additional-page-copy";
 import { MobileNavigation } from "../mobile-navigation";
 import { learningCopy } from "../learning-copy";
 import { FooterTagline } from "../footer-tagline";
-import { FooterNavigation, primarySiteLinks } from "../footer-navigation";
+import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
 import { searchText } from "../search/search-copy";
 import { Search } from "lucide-react";
@@ -59,6 +59,7 @@ export default function AboutPage() {
 
         <AboutLearningSections language={language} navigationLanguage={navigationLanguage} />
 
+        <InlineBackToTop language={language} />
         <article className="about-card">
           <ShieldCheck size={24} aria-hidden="true" />
           <div>
