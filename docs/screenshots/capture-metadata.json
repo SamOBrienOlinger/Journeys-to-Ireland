@@ -1,0 +1,88 @@
+{
+  "capturedAt": "2026-12-19T09:50:15.362Z",
+  "baseURL": "https://journeystoireland.socialfabricsoftware.com/",
+  "browser": "156.0.8078.79",
+  "captures": [
+    {
+      "file": "home-desktop.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "English homepage; fresh browser context"
+    },
+    {
+      "file": "character-grid.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "All twelve fictional journeys; Grid selected; first three cards and the next row appear in the viewport"
+    },
+    {
+      "file": "journey-desktop.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en#character-kwame",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "Kwame, Stage 1 of 5: Plan; guidance visible; no decision selected"
+    },
+    {
+      "file": "decision-feedback.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en#character-kwame",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "Kwame Plan; check job, pay, contract and employer answer selected and checked; explanation and next step"
+    },
+    {
+      "file": "journey-journal.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en#learning-journal",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "Completed Kwame journey; saved example reflection; journal expanded"
+    },
+    {
+      "file": "information-hub.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/resources/?lang=en&topic=work#resource-browser",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "Information Hub with Work topic selected; official and specialist resource cards"
+    },
+    {
+      "file": "search-results.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/search/?lang=en&q=PPS+number",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": "Site search for PPS number; source-linked results"
+    },
+    {
+      "file": "home-mobile.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "English mobile homepage; fresh browser context"
+    },
+    {
+      "file": "reading-tools.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en#character-kwame",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "Mobile Kwame Plan; Reading and learning options expanded, showing audio, reading mode and guidance controls"
+    }
+  ]
+}
