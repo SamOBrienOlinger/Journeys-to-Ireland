@@ -17,9 +17,15 @@
 
 <p align="center">
   <a href="https://journeystoireland.socialfabricsoftware.com/">
-    <img src="public/images/ireland-rural-dublin-hero.webp" width="880" alt="Visit Journeys to Ireland: eight people walking beside a river, with rural fields on the left and Dublin landmarks on the right.">
+    <img src="docs/screenshots/home-desktop.png" width="1000" alt="Journeys to Ireland homepage in a desktop browser, with the current introduction, illustrated hero and journey entry points.">
   </a>
 </p>
+
+<p align="center"><em>Current interface screenshots captured on 19 December 2026 from revision <a href="https://github.com/SamOBrienOlinger/Journeys-to-Ireland/commit/04e09488aa821e09b532efdad122798cfe43b12c"><code>04e0948</code></a>. Screenshots document the interface; source consultation dates below describe separate content checks.</em></p>
+
+| Mobile homepage | Interactive journey |
+| --- | --- |
+| [<img src="docs/screenshots/home-mobile.png" width="240" alt="Journeys to Ireland homepage at phone width, with responsive navigation and the illustrated introduction.">](docs/screenshots/home-mobile.png) | [<img src="docs/screenshots/journey-desktop.png" width="640" alt="A fictional character journey showing the character context, current stage and decision controls.">](docs/screenshots/journey-desktop.png) |
 
 <p align="center">
   <strong>12 fictional characters</strong> &nbsp; · &nbsp; <strong>5 stages per journey</strong> &nbsp; · &nbsp; <strong>15 languages</strong><br>
@@ -47,19 +53,16 @@ Follow a fictional person's circumstances from planning a move to building a lif
 > [!NOTE]
 > **An educational experience.** The characters and stories are fictional. The journeys and route finder cannot determine anyone's eligibility or legal status, and do not provide legal advice. Follow the official sources for current guidance about a real situation.
 
-## Staggered lower-page entrances
+## Current experience
 
-The Journey Journal, Fact or Fiction teaser, Practical Information and Official Guidance sections use the dedicated `app/home-section-motion.ts` module introduced in PR #13. Each section enters once per mounted homepage, with a 700 ms fade and 14 px rise. Its content follows in 100 ms steps, with delays capped at 500 ms. The shared page-motion hook excludes these sections from its generic entrances, preventing competing animations.
+- **Twelve fictional characters across eight shared routes**, with five stages covering planning, preparation, travel, arrival and building a life. Choices reveal explanations and consequences; the next stage follows a fixed sequence.
+- **A route finder and two character views**—Carousel and Grid—plus independent saved attempts and a local learning journal with reflections and downloadable summaries.
+- **A searchable Information Hub with 40 resources**, ten source-linked Fact or Fiction entries, site search and direct, read-only decision explanations.
+- **Fifteen learning languages**, including right-to-left layouts for Arabic, Farsi and Pashto, with reading options, browser speech, useful words and reduced-motion support.
+- **Consistent navigation** across mobile menus and footers. Home, Journal and Change character update the visible screen and address; browser Back and Forward restore the active journey while the page remains open.
+- **People, Places and Experiences artwork**: consistent fictional portraits, Irish settings and route-aware chapter illustrations. See the [illustration guide](public/images/README.md) for asset placement and production notes.
 
-Keyboard focus or pointer interaction immediately settles the relevant section. Reduced-motion preferences skip the entrances; switching to reduced motion cancels active animations and pending delays. Missing IntersectionObserver or Web Animations support leaves the content readable. The effect does not change layout, links, translations or saved journeys.
-
-The server-rendered version includes the lower sections before JavaScript runs. The GitHub Pages version mounts the interactive app in the browser; its homepage has a separate `<noscript>` fallback with section summaries and direct guidance links. Journeys, translations, the evidence hub and saved journals still require JavaScript on GitHub Pages. The fallback cannot read or alter saved progress.
-
-Regression coverage lives in `tests/browser/home-section-motion.spec.ts`, `tests/browser/home-no-script.spec.ts` and `tests/rendered-html.test.mjs`. Browser tests check the actual GitHub Pages build in Chromium, Firefox and WebKit; server-rendered checks run with `npm test`.
-
-## Consistent site navigation
-
-The same seven navigation links now appear in the mobile menu and every page footer: Home, Journeys, About, Information Hub, Fact or Fiction, Search and Official guidance. Footer links use the matching language labels from all fifteen supported languages, and remain within the GitHub Pages site path. The **Back to the top** button is available in every footer, including the active five-stage journey. Inline links follow long sections on smaller screens. At 1440 px and wider a labelled arrow appears in the outer margin after scrolling and hides when the footer control is in view. Each shortcut scrolls to the top, returns keyboard focus to the main landmark and preserves the current journey. Reduced-motion preferences are respected. All links and controls have touch-friendly targets and responsive wrapping.
+The GitHub Pages site runs in the browser. Its homepage includes a no-JavaScript introduction and direct guidance links; interactive journeys, translations, search, the evidence hub and saved journals require JavaScript. The separate Vinext build also supports server rendering.
 
 ## Using the project
 
@@ -164,11 +167,11 @@ The current language appears in `?lang=` and is retained in internal page links.
 
 Arabic, Farsi and Pashto use right-to-left layouts. Changing language keeps your chosen answers and decision results. Translations are learning aids, not official translations of the underlying guidance. Available voices and speech support vary by browser and language.
 
-Lingala (`ln`), Yoruba (`yo`), Swahili (`sw`), Turkish (`tr`) and Pashto (`ps`) have interface packs in `app/language-packs/`, with separate journey and learning catalogs loaded when selected. Coverage includes navigation, all 40 decision stages, answer feedback, the journal, reading tools, the information hub, Fact or Fiction, Search and About. The new translations were prepared with AI assistance and have not been independently reviewed by fluent speakers. Automated checks verify completeness, placeholders and behaviour; they do not certify linguistic or legal accuracy. No visitor text is sent to a translation service.
+Lingala (`ln`), Yoruba (`yo`), Swahili (`sw`), Turkish (`tr`) and Pashto (`ps`) have interface packs in `app/language-packs/`, with separate journey and learning catalogs loaded when selected. Coverage includes navigation, all 40 decision stages, answer feedback, the journal, reading tools, the information hub, Fact or Fiction, Search and About. These translations were prepared with AI assistance and have not been independently reviewed by fluent speakers. Automated checks verify completeness, placeholders and behaviour; they do not certify linguistic or legal accuracy. No visitor text is sent to a translation service.
 
 The interface includes keyboard controls, visible focus, stage-heading focus and feedback announcements. Motion effects respect reduced-motion preferences. Automated checks do not replace fluent-speaker review or manual accessibility testing, and do not certify the experience for every person or device.
 
-Each public page has a **Skip to content** link. Its footer also includes **About translations**, with review limitations, documentation and a correction route. New interface translations in this refinement were AI-assisted and await independent fluent-speaker review; no source consultation dates have been advanced as part of the interface work.
+Each public page has a **Skip to content** link. Its footer also includes **About translations**, with review limitations, documentation and a correction route. Additional interface translations were AI-assisted and await independent fluent-speaker review; no source consultation dates have been advanced as part of the interface work.
 
 ## Save and return
 
@@ -389,7 +392,7 @@ Potential contributions include facilitated discussion, a more nuanced compariso
 
 ## Getting started
 
-**For developers and maintainers.** Built with **React, TypeScript and Vite**, with a separate static build for GitHub Pages.
+**For developers and maintainers.** Built with **React 19 and TypeScript**. Vite produces the static GitHub Pages site; a separate Vinext configuration builds the Next-compatible application.
 
 To use the learning experience, [visit the live website](https://journeystoireland.socialfabricsoftware.com/). Local setup, test commands and publishing details are below. Repository access and any proposed reuse remain subject to [LICENSE.md](LICENSE.md).
 
@@ -413,10 +416,12 @@ Open the local address printed by the Vite development server.
 
 | Path | Purpose |
 | --- | --- |
-| [app/](app/) | Application routes and shared content |
+| [app/](app/) | React pages, journey interactions, translations and shared content |
 | [public/](public/) | Static files served with the app |
 | [tests/](tests/) | Automated test source |
-| [github-pages/](github-pages/) | Static GitHub Pages entry points |
+| [github-pages/](github-pages/) | Browser app entry points for Home, About, Information Hub, Fact or Fiction, Search and Explanations |
+| [docs/screenshots/](docs/screenshots/) | Current desktop, mobile and journey screenshots shown above |
+| [docs/diagrams/](docs/diagrams/) | Story-content and local-learning data diagram |
 | [.github/workflows/](.github/workflows/) | Build, test or deployment workflows |
 | [package.json](package.json) | Package dependencies and available commands |
 
@@ -476,7 +481,7 @@ Generate fresh results from the revision you are working on; historical test rep
 
 ### Deployment
 
-GitHub Pages uses `npm run build:pages`, [vite.pages.config.ts](vite.pages.config.ts) and [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). Home, About and Resources have static entry points under [github-pages/](github-pages/); output goes to `dist-pages/`.
+GitHub Pages uses `npm run build:pages`, [vite.pages.config.ts](vite.pages.config.ts) and [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). Home, About, Information Hub, Fact or Fiction, Search and Explanations have static entry points under [github-pages/](github-pages/); output goes to `dist-pages/`. These entries are defined in [vite.pages.config.ts](vite.pages.config.ts).
 
 The canonical production address is `https://journeystoireland.socialfabricsoftware.com/`. Pages builds use the root base path (`/`). Configure the custom domain in GitHub Settings → Pages and the corresponding DNS CNAME at the DNS provider; an Actions-based deployment does not require a repository CNAME file. Verify DNS, HTTPS and rendered production routes before publishing new links. Browser-local progress is origin-specific and will not automatically transfer to the new hostname. The repository is now named `Journeys-to-Ireland`. Existing local clones can update their remote with `git remote set-url origin https://github.com/SamOBrienOlinger/Journeys-to-Ireland.git`. Renaming the repository does not change the custom-domain browser origin or its saved progress. The current `Journeys-to-Ireland` GitHub Pages project URL redirects to the custom domain. The retired `My-New-Life-in-Ireland` Pages URL returned HTTP 404 in the 8 December 2026 production audit: [GitHub does not automatically redirect project site URLs when a repository is renamed](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository). Use the permanent custom domain for public links. Do not recreate the old repository name, because this would disrupt GitHub repository redirects.
 
@@ -535,8 +540,3 @@ See [LICENSE.md](LICENSE.md) for the project’s proprietary terms.
   <a href="https://journeystoireland.socialfabricsoftware.com/resources/">Visit the Information Hub</a> ·
   <a href="#journeys-to-ireland">Back to top ↑</a>
 </p>
-
-
-### Editorial illustration collections
-
-See the [People, Places and Experiences illustration guide](public/images/README.md) for the current asset inventory, placement rules, route-aware decisions and planned illustration briefs.
