@@ -27,10 +27,10 @@ async function align(page, selector, offset = 32) {
     window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - top, behavior: 'instant' });
   }, offset);
 }
-async function capture(page, name, state) {
+async function capture(page, name, state, clip) {
   await settle(page);
-  await page.screenshot({ path: `${output}${name}.png` });
-  captures.push({ file: `${name}.png`, url: page.url(), viewport: page.viewportSize(), state });
+  await page.screenshot({ path: `${output}${name}.png`, ...(clip ? { clip } : {}) });
+  captures.push({ file: `${name}.png`, url: page.url(), viewport: page.viewportSize(), state, ...(clip ? { clip } : {}) });
 }
 async function beginKwame(page) {
   await page.goto(new URL('#character-kwame', baseURL).href, { waitUntil: 'networkidle' });
@@ -44,6 +44,11 @@ try {
   await page.goto(baseURL, { waitUntil: 'networkidle' });
   await page.locator('#character-picker-title').waitFor();
   await capture(page, 'home-desktop', 'English homepage; fresh browser context');
+  const heroClip = await page.locator('.hero-section').evaluate(element => ({
+    x: 0, y: 0, width: innerWidth,
+    height: Math.ceil(scrollY + element.getBoundingClientRect().bottom),
+  }));
+  await capture(page, 'home-hero', 'English homepage hero, including navigation, heading, scene and search; clipped at the actual hero bottom', heroClip);
 
   await page.getByRole('button', { name: 'Grid', exact: true }).click();
   await align(page, '#choose-character');

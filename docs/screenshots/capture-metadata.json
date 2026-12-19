@@ -13,6 +13,23 @@
       "state": "English homepage; fresh browser context"
     },
     {
+      "file": "home-hero.png",
+      "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 780
+      },
+      "state": "English homepage hero, including navigation, heading, scene and search; clipped at the actual hero bottom",
+      "capturedAt": "2026-12-19T13:34:50.667Z",
+      "browser": "156.0.8078.79"
+    },
+    {
       "file": "character-grid.png",
       "url": "https://journeystoireland.socialfabricsoftware.com/?lang=en",
       "viewport": {

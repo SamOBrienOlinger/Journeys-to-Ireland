@@ -5,6 +5,7 @@ Captured directly from **[journeystoireland.socialfabricsoftware.com](https://jo
 | Image | Viewport | Live page and state |
 | --- | --- | --- |
 | [Desktop homepage](home-desktop.png) | 1440 × 1000 | [`/?lang=en`](https://journeystoireland.socialfabricsoftware.com/?lang=en); fresh browser context |
+| [Homepage hero](home-hero.png) | 1440 × 1000; output 1440 × 780 | Same live homepage; bounded capture from `(0, 0)` to the hero's actual bottom at `y = 780`, keeping the complete navigation, heading, scene and search; excludes the next section. Captured at 13:34:50 UTC on 19 December 2026. |
 | [Mobile homepage](home-mobile.png) | 390 × 844 | Same homepage on a phone-sized viewport |
 | [Character grid](character-grid.png) | 1440 × 1000 | Homepage, **Grid** selected, all twelve fictional journeys available; first three cards and the next row appear in the viewport |
 | [Character journey](journey-desktop.png) | 1440 × 1000 | [`/?lang=en#character-kwame`](https://journeystoireland.socialfabricsoftware.com/?lang=en#character-kwame), after **Walk with Kwame**; Stage 1 of 5, **Plan**; no decision selected |
@@ -16,7 +17,7 @@ Captured directly from **[journeystoireland.socialfabricsoftware.com](https://jo
 
 The journal example is fictional: “Example reflection: I will check official guidance before making decisions.” It was entered through the live interface in an isolated browser context and saved only in that context's local browser storage. The script makes no contact-form submissions or account changes.
 
-Captures use Chromium 156, device scale factor 1 and the reduced-motion preference. Fonts and visible artwork were allowed to load. Every image was visually reviewed. Images show the viewport, rather than the entire long page. Exact capture URLs, viewport sizes, browser version and UTC time are recorded in [capture-metadata.json](capture-metadata.json).
+Captures use Chromium 156, device scale factor 1 and the reduced-motion preference. Fonts and visible artwork were allowed to load. Every image was visually reviewed. Images show the viewport, rather than the entire long page; `home-hero.png` is clipped directly during browser capture to the live hero's DOM bounds, with no top or side crop and no raster editing. Exact capture URLs, viewport sizes, clip bounds, browser version and UTC time are recorded in [capture-metadata.json](capture-metadata.json).
 
 To refresh them after installing the project's dependencies and Playwright's Chromium:
 

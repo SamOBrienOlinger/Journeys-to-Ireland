@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="public/images/harp-heart-logo.png" width="80" alt="Journeys to Ireland harp-heart logo">
-</p>
-
 <h1 align="center">Journeys to Ireland</h1>
 
 <p align="center">
@@ -19,10 +15,7 @@
 
 <p align="center">
   <a href="https://journeystoireland.socialfabricsoftware.com/">
-    <picture>
-      <source media="(max-width: 600px)" srcset="docs/screenshots/home-mobile.png">
-      <img src="docs/screenshots/home-desktop.png" width="960" alt="The live Journeys to Ireland homepage with illustrated Irish scenery and clear actions to explore a journey or find practical information">
-    </picture>
+    <img src="docs/screenshots/home-hero.png" width="960" alt="The Journeys to Ireland homepage hero, cropped to its navigation, illustrated Irish scenery, introduction, journey actions and search">
   </a>
 </p>
 
