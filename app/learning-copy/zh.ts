@@ -1,6 +1,28 @@
 import type { LearningCopy } from "./en";
 
 const copy = {
+  protectionGuidance: {
+    temporary: {
+      title: "逃离乌克兰人士的临时保护",
+      description: "了解哪些人可以在爱尔兰申请临时保护，以及你和家人可能需要提供哪些证明材料。",
+    },
+    renewal: {
+      title: "临时保护持有人的爱尔兰居留许可卡（IRP）续期",
+      description: "要将爱尔兰居留许可卡（IRP）续期至2028年，请先阅读2026年12月14日发布的关于续期专用表格的通知。",
+    },
+    labour: {
+      title: "国际保护申请人的劳动力市场准入许可",
+      description: "正在等待申请结果？了解何时可以申请劳动力市场准入许可、需要哪些文件，以及如何续期。",
+    },
+    temporaryWork: {
+      title: "获得临时保护后如何工作",
+      description: "已在爱尔兰获得临时保护？了解如何向雇主证明你有权工作，以及如何获取个人公共服务号码（PPS）。",
+    },
+    family: {
+      title: "已获国际保护人士的家庭团聚",
+      description: "如果你已获得难民身份或辅助保护，请查阅哪些家人可以来与你团聚、需要等待多久、可能有哪些例外情况，以及如何申请。",
+    },
+  },
   movingGuide: {
     title: "规划移居爱尔兰",
     intro: "通过 Citizens Information 了解移居准备、居留、学习和日常服务。",

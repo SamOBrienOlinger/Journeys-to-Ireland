@@ -204,7 +204,7 @@ const catalog = {
     "question": "Kufuneka enze ntoni umfaki-sicelo?",
     "law": "Ukufikelela kwimarike yezabasebenzi kuxhomekeke kumthetho, ixesha nemiqathango esebenza kwisicelo somntu. Imfundo, impilo, izikhalazo nenkxaso yabantwana zinemigaqo yazo eyahlukileyo.",
     "plainLaw": "Hlola ukufaneleka kwakho ngoku uze ufumane imvume efunekayo ngaphambi kokuqalisa umsebenzi.",
-    "sourceLabel": "Iziko lolwazi leBhunga laseIreland leembacu",
+    "sourceLabel": "Imvume yokungena kwimarike yezabasebenzi (ISD)",
     "choices": {
       "current": { "label": "Hlola umgaqo wangoku wesi sicelo uze uqale kuphela emva kokunikwa kwayo nayiphi na imvume efunekayo.", "feedback": "Oku kuthintela ukusebenzisa umgaqo omdala okanye iimeko zomnye umntu kwityala lakho.", "consequence": "Isigqibo somsebenzi sisekelwe kulwazi lwangoku lomntu lowo." },
       "rumour": { "label": "Qala kuba omnye umhlali wavunyelwa ukuba asebenze.", "feedback": "Omnye umntu usenokuba wafaka isicelo phantsi kwemigaqo eyahlukileyo okanye ngelinye ixesha.", "consequence": "Umfaki-sicelo unokwenza into engenayo imvume efunwa lityala lakhe." },
@@ -570,7 +570,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Indlela inombolo ye-PPS esetyenziswa ngayo kwiinkonzo zoluntu nakwimisebenzi esemthethweni. Ayiyomvume yokufudukela nokuhlala elizweni.",
   "Choose an immigration purpose": "Iindawo zokuqala ezisemthethweni zokutyelela, ukusebenza, ukufunda, ukuhlala eIreland okanye ukujoyina usapho.",
   "Immigration permission stamps": "Qonda ukuba isitampu esikwikhadi lemvume yokuhlala eIreland sivumela ntoni kwaye sifuna ntoni.",
-  "Applying for international protection": "Ulwazi olusemthethweni ngenkqubo yaseIreland yokufaka nokuhlola isicelo.",
+  "Applying for international protection": "Kwizicelo ezenziwa emva komhla we-12 kuJuni 2026, jonga indlela yokufaka isicelo neyokufika kwiziko lolwamkelo laseCitywest.",
   "Applications made after 12 June 2026": "Ulwazi ngolwimi olulula ngoMthetho woKhuseleko lwaMazwe ngaMazwe ka-2026 nemigaqo esebenza kwizicelo ezitsha.",
   "Accommodation and reception supports": "Ulwazi ngeendawo zokuhlala ze-IPAS, iinkonzo, impilo-ntle yabahlali nezikhalazo.",
   "Vulnerability and accommodation needs": "Indlela abafaki-zicelo abanokuchaza ngayo ukukhubazeka, impilo, ubuzali nezinye iimfuno ezikhethekileyo zokwamkelwa, nendlela eziqwalaselwa ngayo iinkxalabo zendawo yokuhlala.",

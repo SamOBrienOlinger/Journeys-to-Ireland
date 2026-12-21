@@ -15,7 +15,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Como se utiliza o número PPS nos serviços públicos e nas transações oficiais. Não é uma autorização de imigração.",
   "Choose an immigration purpose": "Pontos de partida oficiais para visitar, trabalhar, estudar, viver na Irlanda ou juntar-se à família.",
   "Immigration permission stamps": "Compreender o que permite e exige a categoria de autorização, designada «Stamp», registada no título de residência irlandês.",
-  "Applying for international protection": "Informação oficial sobre o processo de pedido e análise de proteção internacional na Irlanda.",
+  "Applying for international protection": "Para pedidos após 12 de junho de 2026, consulte o procedimento e as indicações para chegar ao centro de acolhimento de Citywest.",
   "Applications made after 12 June 2026": "Informação em linguagem simples sobre a Lei de Proteção Internacional de 2026 e as regras aplicáveis aos pedidos mais recentes.",
   "Accommodation and reception supports": "Informação sobre alojamento IPAS, serviços, bem-estar dos residentes e reclamações.",
   "Vulnerability and accommodation needs": "Como os requerentes podem identificar necessidades relacionadas com deficiência, saúde, responsabilidades parentais e outras necessidades especiais de acolhimento, e como são consideradas as dificuldades de alojamento.",
@@ -241,7 +241,7 @@ const catalog = {
     question: "O que deve fazer a pessoa requerente?",
     law: "O acesso ao mercado de trabalho depende da lei, dos prazos e das condições aplicáveis ao pedido individual. A educação, a saúde, as reclamações e os apoios às crianças têm regras próprias.",
     plainLaw: "Verifique a elegibilidade atual e obtenha a autorização necessária antes de começar a trabalhar.",
-    sourceLabel: "Centro de informação do Irish Refugee Council",
+    sourceLabel: "Autorização de acesso ao mercado de trabalho (ISD)",
     choices: {
       current: { label: "Verificar a regra atual para este pedido e começar apenas depois de ser concedida qualquer autorização necessária.", feedback: "Isto evita aplicar ao caso uma regra antiga ou as circunstâncias de outra pessoa.", consequence: "A decisão sobre o emprego assenta em informação atual e individual." },
       rumour: { label: "Começar porque outro residente teve autorização para trabalhar.", feedback: "A outra pessoa pode ter apresentado o pedido ao abrigo de regras diferentes ou noutra altura.", consequence: "A pessoa requerente pode agir sem a autorização exigida no seu próprio caso." },

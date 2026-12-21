@@ -215,15 +215,15 @@ test("Priya keeps professional and tax guidance while moving guides join the tra
   await page.locator(".completion-actions a").click();
   await expect(page).toHaveURL((url) => url.pathname.endsWith("/resources/") && url.searchParams.get("topic") === "work" && url.searchParams.get("lang") === "en" && url.hash === "#resource-browser");
   await expect(page.locator(".topic-tabs").getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".resource-card")).toHaveCount(7);
+  await expect(page.locator(".resource-card")).toHaveCount(10);
   await page.locator(".topic-tabs").getByRole("button", { name: "Study", exact: true }).click();
   await expect(page.locator(".resource-card")).toHaveCount(3);
   await page.locator(".topic-tabs").getByRole("button", { name: en.movingGuide.arrivalTopic, exact: true }).click();
   await expect(page.locator(".resource-card")).toHaveCount(6);
   await expect(page.locator(".resource-grid").getByRole("heading", { name: en.movingGuide.resources.beforeArrival.title, exact: true })).toBeVisible();
   await page.locator(".topic-tabs").getByRole("button", { name: "All information", exact: true }).click();
-  await expect(page.locator(".resource-card")).toHaveCount(40);
-  await expect(page.locator(".result-count")).toContainText("40");
+  await expect(page.locator(".resource-card")).toHaveCount(45);
+  await expect(page.locator(".result-count")).toContainText("45");
 
   await page.locator(".resources-nav > .language-control select").selectOption("fr");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
@@ -241,7 +241,7 @@ test("Priya keeps professional and tax guidance while moving guides join the tra
     await expect(card.locator("a")).toHaveAttribute("href", href);
   }
   await search.fill("");
-  await expect(page.locator(".resource-card")).toHaveCount(40);
+  await expect(page.locator(".resource-card")).toHaveCount(45);
 });
 
 async function expectReadableWidth(page: Page, width: number, selector: string) {

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("hub filters survive refresh and browser history without losing language or other URL state", async ({ page }) => {
   await page.goto("./resources/?lang=en&ref=discovery#resource-browser");
   const search = page.getByRole("searchbox", { name: "Search resources", exact: true });
-  await expect(page.locator(".resource-card")).toHaveCount(40);
+  await expect(page.locator(".resource-card")).toHaveCount(45);
   await page.getByRole("button", { name: "Work", exact: true }).click();
   await search.fill("work permit");
   await expect(page.locator(".resource-card")).not.toHaveCount(0);
@@ -16,13 +16,13 @@ test("hub filters survive refresh and browser history without losing language or
   await expect(page.getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.locator(".resource-result-heading").getByRole("button", { name: "Clear filters", exact: true }).click();
   await expect(search).toHaveValue("");
-  await expect(page.locator(".resource-card")).toHaveCount(40);
+  await expect(page.locator(".resource-card")).toHaveCount(45);
   await page.goBack();
   await expect(search).toHaveValue("work permit");
   await expect(page.getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.goForward();
   await expect(search).toHaveValue("");
-  await expect(page.locator(".resource-card")).toHaveCount(40);
+  await expect(page.locator(".resource-card")).toHaveCount(45);
 });
 
 test("hub search recognises PPS aliases and keeps unverified source dates honest", async ({ page }) => {
@@ -98,4 +98,33 @@ test("mobile topic, query, result count and language follow the same history", a
   });
   await page.setViewportSize({ width: 1024, height: 768 });
   await expect(page.locator('.topic-tabs [aria-pressed="true"]')).toHaveText("الأسرة");
+});
+
+test("protection guidance is reachable by task from the Hub and site search", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./resources/?lang=en");
+  const search = page.getByRole("searchbox");
+  const topics = page.locator(".topic-picker select");
+  for (const [topic, query, path] of [
+    ["protection", "temporary protection", "/information-on-temporary-protection-for-people-fleeing-the-conflict-in-ukraine/"],
+    ["protection", "IRP renewal", "/irp-card-renewal-update-for-beneficiaries-of-temporary-protection-ukraine-response/"],
+    ["work", "Can I work in Ireland as a refugee?", "/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/"],
+    ["work", "Can I work while waiting for asylum?", "/my-situation-has-changed-since-i-arrived-in-ireland/labour-market-access-permission/"],
+    ["rights", "LMAP", "/my-situation-has-changed-since-i-arrived-in-ireland/labour-market-access-permission/"],
+    ["work", "temporary protection", "/faqs-for-ukraine-nationals-and-residents-of-ukraine/"],
+    ["family", "family reunification", "/coming-to-join-family-in-ireland/family-reunification-of-international-protection-holders/"],
+  ]) {
+    await topics.selectOption(topic);
+    await search.fill(query);
+    const cards = page.locator(".resource-card");
+    await expect(cards.first().getByRole("link")).toHaveAttribute("href", "https://www.irishimmigration.ie" + path);
+    await expect(cards.first()).toContainText("Immigration Service Delivery");
+    if (query === "IRP renewal") await expect(cards.first()).toContainText("14 December 2026");
+  }
+  await page.goto("./search/?lang=en&q=labour+market+access");
+  const result = page.locator(".site-search-result").first();
+  await expect(result.getByRole("link", { name: /Open resource/ })).toHaveAttribute("href", /\/labour-market-access-permission\/$/);
+  await result.locator("h3 a").click();
+  await expect(page.locator(".resource-card")).toHaveCount(1);
+  await expect(page.locator(".resource-card a")).toHaveAttribute("href", /\/labour-market-access-permission\/$/);
 });

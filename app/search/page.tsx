@@ -16,6 +16,7 @@ import { buildSearchDocuments, searchDocuments, searchExcerpt } from "./search-i
 import { explanationCopy } from "../explanations/explanation-copy";
 import { languageHref } from "../url-state";
 import { SkipLink } from "../site-accessibility";
+import { learningCopy } from "../learning-copy";
 import { searchTerms } from "./query-matching";
 import "./search.css";
 
@@ -174,6 +175,9 @@ export default function SiteSearchPage() {
                   <div className="search-result-meta"><span className="search-result-group"><Icon size={15} aria-hidden="true" />{t.groups[item.group]}</span><span>{item.meta}</span></div>
                   <h3><a href={href(item.href)}><span className="search-result-title">{highlighted(item.title, query)}<span className="sr-only"> · {t.open}</span></span><ArrowRight size={18} aria-hidden="true" /></a></h3>
                   <p>{highlighted(searchExcerpt(item, query), query)}</p>
+                  {item.sourceUrl && <a className="search-stage-note" href={item.sourceUrl} target="_blank" rel="noreferrer">
+                    {learningCopy(language).openResource}<span className="sr-only">: {item.title}</span><ExternalLink size={15} aria-hidden="true" />
+                  </a>}
                   {item.stage ? <a className="search-stage-note" href={href(item.href)}><BookOpen size={15} aria-hidden="true" />{explanationCopy[language].readLink}<ArrowRight size={15} aria-hidden="true" /></a> : null}
                 </article>;
               })}

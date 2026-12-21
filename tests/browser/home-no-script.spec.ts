@@ -1,3 +1,4 @@
+import { protectionUrls } from "../../app/protection-guidance";
 import { expect, test } from "@playwright/test";
 
 test.describe("GitHub Pages homepage without JavaScript", () => {
@@ -14,7 +15,7 @@ test.describe("GitHub Pages homepage without JavaScript", () => {
     ]);
     await expect(fallback.getByRole("button")).toHaveCount(0);
     const sources = fallback.locator("#official-guidance a");
-    await expect(sources).toHaveCount(5);
+    await expect(sources).toHaveCount(10);
     for (const link of await sources.all()) {
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute("href", /^https:\/\//);
@@ -38,11 +39,11 @@ test.describe("GitHub Pages homepage without JavaScript", () => {
     await expect(sources.first()).toBeFocused();
     await expect(sources.first()).toHaveCSS("outline-style", "solid");
     // Check activation without depending on availability of an external site.
-    await page.route("https://www.irishimmigration.ie/", (route) => route.fulfill({
+    await page.route(protectionUrls.temporary, (route) => route.fulfill({
       contentType: "text/html", body: "<h1>Guidance destination reached</h1>",
     }));
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL("https://www.irishimmigration.ie/");
+    await expect(page).toHaveURL(protectionUrls.temporary);
     await expect(page.getByRole("heading")).toHaveText("Guidance destination reached");
   });
 });

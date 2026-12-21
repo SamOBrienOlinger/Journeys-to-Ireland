@@ -1,3 +1,5 @@
+import { protectionUrls } from "./protection-guidance.ts";
+
 export type RouteKey = "critical" | "general" | "protection" | "study" | "family" | "protection-access" | "eu-mobility" | "family-safety";
 export type RouteFilter = "all" | "work" | "study" | "family" | "protection" | "eu";
 
@@ -409,7 +411,7 @@ export const stepsByRoute: Record<RouteKey, Step[]> = {
       scene: "An employer offers work, while other residents disagree about when applicants may enter the labour market.",
       question: "What should the applicant do?",
       law: "Labour-market access depends on the law, timing and conditions applying to the individual application. Education, health, complaints and child supports have separate rules.",
-      plainLaw: "Check current eligibility and obtain the required permission before starting work.", sourceLabel: "Irish Refugee Council Information Hub", sourceUrl: official.refugeeCouncil,
+      plainLaw: "Check current eligibility and obtain the required permission before starting work.", sourceLabel: "Labour Market Access Permission (ISD)", sourceUrl: protectionUrls.labour,
       choices: [
         { id: "current", label: "Check the current rule for this application and start only after any required permission is granted.", correct: true, feedback: "This avoids applying an old rule or another person’s circumstances to the case.", consequence: "The job decision rests on current, individual information." },
         { id: "rumour", label: "Start because another resident was allowed to work.", feedback: "Another person may have applied under different rules or at a different time.", consequence: "The applicant may act without the permission their own case requires." },

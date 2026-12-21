@@ -16,7 +16,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "PPS numarasının kamu hizmetleri ve resmî işlemlerde nasıl kullanıldığı. Bu numara göçmenlik izni değildir.",
   "Choose an immigration purpose": "İrlanda'yı ziyaret etmek, çalışmak, okumak, burada yaşamak veya aileye katılmak için resmî başlangıç noktaları.",
   "Immigration permission stamps": "İrlanda Oturum İzni üzerinde kayıtlı damganın nelere izin verdiğini ve hangi yükümlülükleri getirdiğini öğrenin.",
-  "Applying for international protection": "İrlanda'daki başvuru ve inceleme sürecine ilişkin resmî bilgiler.",
+  "Applying for international protection": "12 Haziran 2026’dan sonraki başvurular için nasıl başvuracağınızı ve Citywest Kabul Merkezine nasıl gideceğinizi öğrenin.",
   "Applications made after 12 June 2026": "2026 Uluslararası Koruma Yasası ve daha yeni başvurulara uygulanan kurallar hakkında sade dille bilgiler.",
   "Accommodation and reception supports": "IPAS barınması, hizmetleri, sakinlerin refahı ve şikâyetler hakkında bilgiler.",
   "Vulnerability and accommodation needs": "Başvuru sahiplerinin engellilik, sağlık, ebeveynlik ve diğer özel kabul ihtiyaçlarını nasıl belirtebileceği ve barınma sorunlarının nasıl değerlendirildiği.",
@@ -410,7 +410,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Başvuru sahibi ne yapmalı?",
     "law": "İşgücü piyasasına erişim, bireysel başvuruya uygulanan hukuka, zamanlamaya ve koşullara bağlıdır. Eğitim, sağlık, şikâyetler ve çocuk destekleri için ayrı kurallar vardır.",
     "plainLaw": "İşe başlamadan önce güncel uygunluk koşullarını kontrol edin ve gerekli izni alın.",
-    "sourceLabel": "Irish Refugee Council Bilgi Merkezi",
+    "sourceLabel": "İşgücü piyasasına erişim izni (ISD)",
     "choices": {
       "current": {
         "label": "Bu başvuru için güncel kuralı kontrol edin ve ancak gerekli izin verildikten sonra başlayın.",

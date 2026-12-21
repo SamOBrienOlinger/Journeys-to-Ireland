@@ -1,4 +1,26 @@
 const en = {
+  protectionGuidance: {
+    temporary: {
+      title: "Temporary protection for people fleeing Ukraine",
+      description: "Check who can apply in Ireland and what evidence you and your family may need.",
+    },
+    renewal: {
+      title: "IRP card renewal under temporary protection",
+      description: "Before renewing your Irish Residence Permit (IRP) for 2028, read the 14 December 2026 notice about the dedicated form.",
+    },
+    labour: {
+      title: "Labour Market Access Permission for international protection applicants",
+      description: "Waiting for a decision? Check when you can apply for permission to work, what documents you need and how to renew.",
+    },
+    temporaryWork: {
+      title: "Working with temporary protection",
+      description: "Already granted temporary protection in Ireland? Check how to show an employer that you can work and how to get a PPS number.",
+    },
+    family: {
+      title: "Family reunification for people granted international protection",
+      description: "If you have refugee status or subsidiary protection, check who can join you, waiting periods, possible exceptions and how to apply.",
+    },
+  },
   movingGuide: {
     title: "Plan your move to Ireland",
     intro: "Explore preparation, residence, study and everyday services with Citizens Information.",

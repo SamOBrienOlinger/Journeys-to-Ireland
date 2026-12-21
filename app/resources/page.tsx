@@ -19,6 +19,7 @@ import { FooterTagline } from "../footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel, factUi } from "../fact-or-fiction/locales";
 import { searchText } from "../search/search-copy";
+import { ipoApplicationUrl, protectionResources } from "../protection-guidance";
 import { practicalResources } from "../journey-learning";
 import { SourceDetails } from "../source-details";
 import { movingGuideDefinitions, movingGuideResources } from "../moving-guide";
@@ -48,8 +49,8 @@ export const resources = [
   { topic: "arrival", title: "Registering immigration permission", description: "Who must register, what registration records and how to use the official process.", organisation: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/", icon: MapPin },
   { topic: "arrival", title: "Personal Public Service number", description: "How a PPS number is used for public services and official transactions. It is not immigration permission.", organisation: "Department of Social Protection", href: "https://www.gov.ie/en/department-of-social-protection/services/get-a-personal-public-service-pps-number/", icon: MapPin },
   { topic: "immigration", title: "Choose an immigration purpose", description: "Official starting points for visiting, working, studying, living in Ireland or joining family.", organisation: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/", icon: BookOpen },
-  { topic: "immigration", title: "Immigration permission stamps", description: "Understand what the stamp recorded on an Irish Residence Permit allows and requires.", organisation: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/", icon: BookOpen },
-  { topic: "protection", title: "Applying for international protection", description: "Official information about the Irish application and examination process.", organisation: "International Protection Office", href: "https://ipo.irishimmigration.ie/", icon: ShieldCheck },
+  { topic: "immigration", title: "Immigration permission stamps", alsoIn: ["work", "rights"], keywords: "stamp 4 refugee status subsidiary protection right to work in Ireland", description: "Understand what the stamp recorded on an Irish Residence Permit allows and requires.", organisation: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/", icon: BookOpen },
+  { topic: "protection", title: "Applying for international protection", description: "For applications after 12 June 2026, check how to apply and find directions to Citywest Reception Centre.", organisation: "International Protection Office", href: ipoApplicationUrl, icon: ShieldCheck },
   { topic: "protection", title: "Applications made after 12 June 2026", description: "Plain-language information on the International Protection Act 2026 and the rules applying to newer applications.", organisation: "Irish Refugee Council", href: "https://www.irishrefugeecouncil.ie/get-help/information-hub/after-12-june-2026/", icon: ShieldCheck },
   { topic: "protection", title: "Accommodation and reception supports", description: "Information about IPAS accommodation, services, resident welfare and complaints.", organisation: "International Protection Accommodation Services", href: "https://ipas.irishimmigration.ie/", icon: Home },
   { topic: "protection", title: "Vulnerability and accommodation needs", description: "How applicants can identify disability, health, parenting and other special reception needs, and how accommodation concerns are considered.", organisation: "International Protection Accommodation Services", href: "https://ipas.irishimmigration.ie/accommodation/securing-accommodation/", icon: ShieldCheck },
@@ -112,6 +113,59 @@ export const translatedTitles: Record<Exclude<Language,"en">, string[]> = {
   ...additionalTranslatedTitles,
 };
 
+type HubResource = {
+  id: string;
+  topic: Exclude<Topic, "all">;
+  alsoIn: Topic[];
+  title: string;
+  description: string;
+  organisation: string;
+  href: string;
+  icon: typeof BookOpen;
+  canonicalTitle: string;
+  keywords: string;
+};
+
+// Keep translated and English search terms together. The original 24 titles
+// are positional, so add related links only after resolving their translations.
+export function hubResources(language: Language): HubResource[] {
+  const copy = learningCopy(language);
+  const english = learningCopy("en");
+  const cards: HubResource[] = [];
+  const guidance = protectionResources(copy);
+  const seen = new Set<Topic>();
+  resources.forEach((item, index) => {
+    cards.push({
+      ...item, id: "resource-" + index, canonicalTitle: item.title,
+      title: language === "en" ? item.title : translatedTitles[language][index],
+      description: resourceDescription(item.title, item.description, language),
+      alsoIn: "alsoIn" in item ? [...item.alsoIn] : rightsAndAdviceTitles.has(item.title) ? ["rights"] : [],
+      keywords: "keywords" in item ? item.description + " " + item.keywords : item.description,
+    });
+    // Place specific tasks immediately after the first source for their topic.
+    if (seen.has(item.topic)) return;
+    seen.add(item.topic);
+    for (const link of guidance.filter((entry) => entry.topic === item.topic)) {
+      const original = english.protectionGuidance[link.id];
+      cards.push({
+        ...link, id: "guidance-" + link.id, icon: topicIcons[link.topic],
+        canonicalTitle: original.title, keywords: [original.description, "ISD", link.keywords].join(" "),
+      });
+    }
+  });
+  const extras = [...practicalResources(english), ...movingGuideResources(english)];
+  const originals = new Map(extras.map((item) => [item.href, item]));
+  [...practicalResources(copy), ...movingGuideResources(copy)].forEach((item, index) => {
+    const original = originals.get(item.href)!;
+    cards.push({
+      ...item, id: "extra-resource-" + index, icon: topicIcons[item.topic],
+      canonicalTitle: original.title, keywords: original.description,
+      alsoIn: "rightsAndAdvice" in item && item.rightsAndAdvice ? ["rights"] : [],
+    });
+  });
+  return cards;
+}
+
 export default function ResourcesPage() {
   const { language, navigationLanguage, setLanguage, dir } = useLanguage();
   const t = ui[language];
@@ -155,22 +209,15 @@ export default function ResourcesPage() {
     updateFilters({ topic: "all", query: "" });
     searchInput.current?.focus();
   };
-  const filtered = useMemo(() => {
-    return resources.filter((item, index) => {
-      const title = language === "en" ? item.title : translatedTitles[language][index];
-      const description = resourceDescription(item.title, item.description, language);
-      const searchable = [title, description, item.title, item.description, item.organisation, topicLabels[item.topic]];
-      return (topic === "all" || item.topic === topic || (topic === "rights" && rightsAndAdviceTitles.has(item.title))) && matchesSearchQuery(query, searchable);
-    });
-  }, [topic, query, language, topicLabels]);
-  const englishLearning = learningCopy("en");
-  const englishExtraResources = [...practicalResources(englishLearning), ...movingGuideResources(englishLearning)];
-  const extraResources = [...practicalResources(learning), ...movingGuideResources(learning)].filter((item) => {
-    const english = englishExtraResources.find((entry) => entry.href === item.href);
-    const searchable = [item.title, item.description, item.organisation, topicLabels[item.topic], english?.title ?? "", english?.description ?? ""];
-    return (topic === "all" || topic === item.topic || (topic === "rights" && "rightsAndAdvice" in item && item.rightsAndAdvice)) && matchesSearchQuery(query, searchable);
+  const cards = useMemo(() => hubResources(language), [language]);
+  const filtered = cards.filter((item) => {
+    if (topic !== "all" && item.topic !== topic && !item.alsoIn.includes(topic)) return false;
+    return matchesSearchQuery(query, [
+      item.title, item.description, item.canonicalTitle, item.keywords,
+      item.organisation, topicLabels[item.topic],
+    ]);
   });
-  const resultCount = filtered.length + extraResources.length;
+  const resultCount = filtered.length;
 
   return <main className="resources-page" lang={language} dir={dir}>
     <SkipLink language={language} targetId="resources-title" />
@@ -206,7 +253,22 @@ export default function ResourcesPage() {
         <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
         {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
       </div>
-      {resultCount ? <div className="resource-grid">{filtered.map((item) => { const Icon = item.icon; const index=resources.findIndex((entry)=>entry.href===item.href); const title=language === "en" ? item.title : translatedTitles[language][index]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{title}</h3><p>{resourceDescription(item.title, item.description, language)}</p><SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}{extraResources.map((item) => { const Icon = topicIcons[item.topic]; return <article className="resource-card" key={item.href}><div className="resource-card-topic"><div className="resource-icon"><Icon size={19} aria-hidden="true" /></div><span className="resource-topic">{topicLabels[item.topic]}</span></div><h3>{item.title}</h3><p>{item.description}</p>{topic === "daily-life" && !query.trim() && item.href === settlingGuideUrl ? <EditorialIllustration artwork={illustrations.corkRiverLee} rootPrefix="../" className="editorial-artwork--resource" /> : null}<SourceDetails href={item.href} language={language} publisher={item.organisation} compact /><a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a></article>; })}</div>
+      {resultCount ? <div className="resource-grid">
+        {filtered.map((item) => {
+          const Icon = item.icon;
+          return <article className="resource-card" key={item.href}>
+            <div className="resource-card-topic">
+              <div className="resource-icon"><Icon size={19} aria-hidden="true" /></div>
+              <span className="resource-topic">{topicLabels[item.topic]}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            {topic === "daily-life" && !query.trim() && item.href === settlingGuideUrl ? <EditorialIllustration artwork={illustrations.corkRiverLee} rootPrefix="../" className="editorial-artwork--resource" /> : null}
+            <SourceDetails href={item.href} language={language} publisher={item.organisation} compact />
+            <a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a>
+          </article>;
+        })}
+      </div>
         : <div className="resource-empty"><Search size={28} aria-hidden="true" /><h3>{r.none}</h3><p className="wide-retry">{r.retry}</p><p className="mobile-retry">{r.retry.replace(topicLabels.all, factUi[language].topics.all)}</p><button type="button" className="quiet-button" onClick={clearFilters}>{r.clear}</button></div>}
       <details className="hub-source-method">
         <summary><ShieldCheck size={18} aria-hidden="true" /><span>{r.cautionTitle}</span><ChevronDown size={18} aria-hidden="true" /></summary>

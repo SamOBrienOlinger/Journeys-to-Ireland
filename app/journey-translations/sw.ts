@@ -16,7 +16,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Jinsi nambari ya PPS inavyotumika kwa huduma za umma na shughuli rasmi. Si ruhusa ya uhamiaji.",
   "Choose an immigration purpose": "Mahali rasmi pa kuanzia kwa kutembelea, kufanya kazi, kusoma, kuishi Ireland au kujiunga na familia.",
   "Immigration permission stamps": "Elewa kile ambacho muhuri uliorekodiwa kwenye Kibali cha Ukaaji cha Ireland unaruhusu na unahitaji.",
-  "Applying for international protection": "Taarifa rasmi kuhusu mchakato wa kuomba na kuchunguza maombi nchini Ireland.",
+  "Applying for international protection": "Kwa maombi ya baada ya tarehe 12 Juni 2026, angalia jinsi ya kutuma ombi na kufika katika Kituo cha Mapokezi cha Citywest.",
   "Applications made after 12 June 2026": "Taarifa kwa lugha rahisi kuhusu Sheria ya Ulinzi wa Kimataifa ya 2026 na kanuni zinazohusu maombi mapya zaidi.",
   "Accommodation and reception supports": "Taarifa kuhusu makazi ya IPAS, huduma, ustawi wa wakazi na malalamiko.",
   "Vulnerability and accommodation needs": "Jinsi waombaji wanavyoweza kutambua ulemavu, afya, malezi na mahitaji mengine maalumu ya mapokezi, na jinsi masuala ya makazi yanavyozingatiwa.",
@@ -410,7 +410,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Mwombaji anapaswa kufanya nini?",
     "law": "Ufikiaji wa soko la ajira hutegemea sheria, muda na masharti yanayohusu ombi binafsi. Elimu, afya, malalamiko na misaada ya watoto vina kanuni tofauti.",
     "plainLaw": "Hakikisha ustahiki wa sasa na upate ruhusa inayohitajika kabla ya kuanza kazi.",
-    "sourceLabel": "Kituo cha Taarifa cha Irish Refugee Council",
+    "sourceLabel": "Ruhusa ya kuingia katika soko la ajira (ISD)",
     "choices": {
       "current": {
         "label": "Angalia kanuni ya sasa ya ombi hili na uanze tu baada ya ruhusa yoyote inayohitajika kutolewa.",

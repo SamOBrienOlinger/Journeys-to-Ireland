@@ -1,3 +1,4 @@
+import { ipoApplicationUrl, isdPublisher, protectionUrls } from "../protection-guidance.ts";
 import { matchesSearchQuery } from "../search/query-matching.ts";
 
 /** Editorial learning guide, not a prevalence ranking or an eligibility assessment. */
@@ -26,25 +27,28 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
     explanation: "Moving to Ireland does not put everyone into one legal category. Someone applying for international protection is not in the same position as someone already granted refugee status or subsidiary protection. Temporary protection is a separate system. Work, study and family routes have their own conditions.",
     forNewcomers: "Use the wording on your own permission or decision when seeking advice. A neighbour's experience may involve a different route.",
     forOthers: "Do not infer a person's status or citizenship from their name, appearance or accent. Ask about status only when it is relevant to the service or task, and explain why.",
-    nextStep: "Identify the relevant route before discussing entitlements. Ask a qualified adviser where the documents or terminology are unclear.",
+    nextStep: "For temporary protection, check the eligibility guidance first. For the extension to 4 March 2028, ISD’s 14 December 2026 notice says to wait for a dedicated IRP renewal form and avoid the standard renewal form. Check for updated instructions before acting. A new permission already granted under the Temporary Protection Transition Scheme follows a separate process.",
     sources: [
       { title: "Asylum and refugee status", publisher: "UNHCR", href: "https://help.unhcr.org/global/asylum-and-refugee-status/" },
-      { title: "Temporary protection for people fleeing Ukraine", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/information-on-temporary-protection-for-people-fleeing-the-conflict-in-ukraine/" },
+      { title: "Temporary protection for people fleeing Ukraine – eligibility and evidence", publisher: isdPublisher, href: protectionUrls.temporary },
+      { title: "Temporary protection – IRP renewal notice of 14 December 2026", publisher: isdPublisher, href: protectionUrls.renewal },
+      { title: "Applying for international protection after 12 June 2026 – directions to Citywest", publisher: "International Protection Office", href: ipoApplicationUrl },
       { title: "Immigration permission stamps", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/" },
     ],
   },
   {
     id: "documents-and-services",
     title: "Visa, residence permission, IRP or PPS number: which document does what?",
-    topics: ["arrival", "immigration", "family"],
+    topics: ["arrival", "immigration", "family", "protection"],
     keywords: "documents visa passport IRP Irish Residence Permit PPS PPSN registration public services family reunification",
     explanation: "A visa, permission to enter or remain, an Irish Residence Permit (IRP) and a Personal Public Service (PPS) number serve different purposes. An IRP records a registered immigration permission. A PPS number is an identifier for public services and official transactions, not a substitute for immigration permission or a benefit award.",
     forNewcomers: "Ask which document is needed for the particular application and why. Keep your immigration, employment and public-service paperwork distinct.",
     forOthers: "Do not treat a PPS number as proof of a right to work, or assume that every person must hold an IRP. Check the requirements for their route.",
-    nextStep: "Use the official registration and PPS guidance separately. For joining family, check the route that applies to the sponsor rather than assuming one universal rule.",
+    nextStep: "Use the registration and PPS guides for the documents you need. For family reunification, check the status of the person in Ireland. Refugees and people with subsidiary protection should check the protection guidance, including waiting periods and possible waivers. Check the general family guide if the relationship began after arrival in Ireland. Different rules apply to family reunification applications made before 12 June 2026.",
     sources: [
       { title: "Irish Residence Permit", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/irish-residence-permit/" },
       { title: "Get a Personal Public Service number", publisher: "Department of Social Protection", href: "https://www.gov.ie/en/department-of-social-protection/services/get-a-personal-public-service-pps-number/" },
+      { title: "Family reunification for refugees and people with subsidiary protection", publisher: isdPublisher, href: protectionUrls.family },
       { title: "Coming to join family in Ireland", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/coming-to-join-family-in-ireland/" },
     ],
   },
@@ -52,13 +56,16 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
     id: "work-permission-and-rights",
     title: "Who may work, and do the same workplace protections apply?",
     topics: ["work", "immigration", "protection", "rights"],
-    keywords: "employment job employer permit salary wages exploitation student work labour labor market access",
+    keywords: "employment job employer permit salary wages exploitation student work labour market access LMAP asylum seeker",
     explanation: "Permission to work and rights at work are separate questions. Some people need an employment permit; others have a different basis for working. Immigration permissions can also restrict work. Employers still need to follow the employment-rights rules that apply to the job, including pay, working time and written terms.",
     forNewcomers: "Check your own permission before accepting work. Seek independent advice about withheld pay, unsafe conditions or an employer controlling your documents.",
     forOthers: "Check the actual permission and any conditions. Do not assume all non-Irish workers need the same permit or that migrant status justifies poorer conditions.",
-    nextStep: "Use the WRC for workplace rules and the relevant immigration or permit authority for work permission. Get specialist advice where status or exploitation is involved.",
+    nextStep: "Waiting for an international protection decision? Check when you can apply for Labour Market Access Permission and wait for permission before starting work. If you already have temporary protection, use the Ukraine guidance to check how to prove your right to work. Use the WRC for pay, working hours and complaints.",
     sources: [
-      { title: "Employment permits", publisher: "Workplace Relations Commission", href: "https://www.workplacerelations.ie/en/what_you_should_know/coming_to_work_in_ireland/employment-permits/" },
+      { title: "Labour Market Access Permission for international protection applicants", publisher: isdPublisher, href: protectionUrls.labour },
+      { title: "Working with temporary protection – evidence and PPS numbers", publisher: isdPublisher, href: protectionUrls.temporaryWork },
+      { title: "Work conditions on your immigration stamp, including Stamp 4 for refugees", publisher: isdPublisher, href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/" },
+      { title: "Who needs an employment permit?", publisher: "Department of Enterprise, Tourism and Employment", href: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/who-needs-an-employment-permit-/" },
       { title: "Rights and obligations at work", publisher: "Workplace Relations Commission", href: "https://www.workplacerelations.ie/en/what_you_should_know/" },
       { title: "Information for migrant workers", publisher: "Migrant Rights Centre Ireland", href: "https://www.mrci.ie/get-info/" },
     ],

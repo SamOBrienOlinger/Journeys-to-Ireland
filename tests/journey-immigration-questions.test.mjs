@@ -57,3 +57,22 @@ test("the resource page connects the guide to the existing controls", () => {
   assert.match(page, /import \{ ImmigrationQuestionsPanel \} from "\.\/immigration-questions-panel"/);
   assert.match(page, /<ImmigrationQuestionsPanel topic=\{topic\} query=\{query\} language=\{language\} \/>/);
 });
+
+test("the learning guide, work decision and fact checks lead to the relevant official procedure", async () => {
+  const { protectionUrls, ipoApplicationUrl } = await import("../app/protection-guidance.ts");
+  const { stepsByRoute } = await import("../app/journey-data.ts");
+  const { factEntries, evidenceSources } = await import("../app/fact-or-fiction/facts.ts");
+  const questionUrls = (id) => immigrationQuestions.find((item) => item.id === id).sources.map(({ href }) => href);
+  const identity = questionUrls("status-and-identity");
+  assert.ok(identity.includes(protectionUrls.temporary) && identity.includes(protectionUrls.renewal));
+  assert.ok(identity.includes(ipoApplicationUrl));
+  const family = questionUrls("documents-and-services");
+  assert.ok(family.includes(protectionUrls.family));
+  assert.ok(family.includes("https://www.irishimmigration.ie/coming-to-join-family-in-ireland/"));
+  const work = questionUrls("work-permission-and-rights");
+  assert.ok(work.includes(protectionUrls.labour) && work.includes(protectionUrls.temporaryWork));
+  assert.ok(work.includes("https://www.workplacerelations.ie/en/what_you_should_know/"));
+  assert.equal(stepsByRoute.protection[4].sourceUrl, protectionUrls.labour);
+  const fact = factEntries.find(({ id }) => id === "asylum-employment");
+  assert.equal(evidenceSources[fact.evidenceIds[0]].url, protectionUrls.labour);
+});

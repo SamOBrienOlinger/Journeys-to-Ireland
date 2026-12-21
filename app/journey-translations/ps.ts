@@ -16,7 +16,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "د عامه خدمتونو او رسمي معاملو لپاره د PPS شمېره څنګه کارول کېږي. دا د کډوالۍ اجازه نه ده.",
   "Choose an immigration purpose": "ایرلنډ ته د لیدنې، کار، زده کړې، استوګنې یا له کورنۍ سره د یوځای کېدو لپاره رسمي لومړني لارښودونه.",
   "Immigration permission stamps": "پوه شئ چې د ایرلنډ د استوګنې پر جواز ثبت شوې ټاپه د څه اجازه ورکوي او څه شرطونه لري.",
-  "Applying for international protection": "په ایرلنډ کې د غوښتنلیک او ارزونې د بهیر په اړه رسمي معلومات.",
+  "Applying for international protection": "د ۲۰۲۶ کال د جون له ۱۲مې وروسته د غوښتنلیکونو لپاره، د غوښتنلیک سپارلو طریقه او د سيټي وېسټ (Citywest) د هرکلي مرکز ته د تګ لاره وګورئ.",
   "Applications made after 12 June 2026": "د International Protection Act 2026 او پر نویو غوښتنلیکونو د پلي کېدونکو مقرراتو په اړه په ساده ژبه معلومات.",
   "Accommodation and reception supports": "د IPAS د استوګنځي، خدمتونو، د اوسېدونکو د هوساینې او شکایتونو په اړه معلومات.",
   "Vulnerability and accommodation needs": "غوښتونکي څنګه معلولیت، روغتیا، د ماشومانو پالنه او د هرکلي نورې ځانګړې اړتیاوې څرګندولی شي، او د استوګنځي ستونزې څنګه ارزول کېږي.",
@@ -410,7 +410,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "غوښتونکی باید څه وکړي؟",
     "law": "د کار بازار ته لاسرسی په هغه قانون، وخت او شرطونو پورې تړلی دی چې د شخص پر غوښتنلیک پلي کېږي. زده کړه، روغتیا، شکایتونه او د ماشومانو ملاتړ جلا مقررات لري.",
     "plainLaw": "اوسنۍ وړتیا وڅېړئ او د کار له پیل مخکې اړینه اجازه ترلاسه کړئ.",
-    "sourceLabel": "د Irish Refugee Council د معلوماتو مرکز",
+    "sourceLabel": "د کار بازار ته د لاسرسي اجازه (ISD)",
     "choices": {
       "current": {
         "label": "د دې غوښتنلیک لپاره اوسني مقررات وڅېړئ او یوازې د اړینې اجازې له ترلاسه کولو وروسته کار پیل کړئ.",

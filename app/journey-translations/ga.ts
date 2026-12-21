@@ -182,7 +182,7 @@ const catalog = {
     scene: "Tairgeann fostóir obair, agus easaontaíonn cónaitheoirí eile faoin uair is féidir le hiarratasóirí dul isteach sa mhargadh saothair.",
     question: "Cad ba cheart don iarratasóir a dhéanamh?",
     law: "Braitheann rochtain ar an margadh saothair ar an dlí, an t-uainiú agus na coinníollacha a bhaineann leis an iarratas aonair. Tá rialacha ar leith ag oideachas, sláinte, gearáin agus tacaíochtaí leanaí.",
-    plainLaw: "Seiceáil incháilitheacht reatha agus faigh an cead riachtanach sula dtosaíonn tú ag obair.", sourceLabel: "Mol Eolais Chomhairle Dídeanaithe na hÉireann",
+    plainLaw: "Seiceáil incháilitheacht reatha agus faigh an cead riachtanach sula dtosaíonn tú ag obair.", sourceLabel: "Cead rochtana ar an margadh saothair (ISD)",
     choices: {
       current: c("Seiceáil an riail reatha don iarratas seo agus ná tosaigh go dtí go ndeonaítear aon chead riachtanach.", "Seachnaíonn sé seo seanriail nó cúinsí duine eile a chur i bhfeidhm ar an gcás.", "Bunaítear an cinneadh oibre ar eolas reatha faoin duine féin."),
       rumour: c("Tosaigh mar gur ceadaíodh do chónaitheoir eile obair.", "D’fhéadfadh duine eile iarratas a dhéanamh faoi rialacha eile nó ag am eile.", "D’fhéadfadh an t-iarratasóir gníomhú gan an cead atá riachtanach ina chás féin."),
@@ -496,7 +496,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Conas a úsáidtear uimhir PSP do sheirbhísí poiblí agus idirbhearta oifigiúla. Ní cead inimirce í.",
   "Choose an immigration purpose": "Pointí tosaithe oifigiúla chun cuairt, obair, staidéar, cónaí in Éirinn nó teacht chun bheith le teaghlach a phleanáil.",
   "Immigration permission stamps": "Tuig cad a cheadaíonn agus a éilíonn an stampa atá taifeadta ar Chead Cónaithe Éireannach.",
-  "Applying for international protection": "Eolas oifigiúil faoi phróiseas iarratais agus scrúdaithe na hÉireann.",
+  "Applying for international protection": "Maidir le hiarratais tar éis an 12 Meitheamh 2026, seiceáil conas iarratas a dhéanamh agus conas dul go dtí Ionad Fáiltithe Citywest.",
   "Applications made after 12 June 2026": "Eolas i dteanga shimplí faoin Acht um Chosaint Idirnáisiúnta 2026 agus na rialacha a bhaineann le hiarratais níos nuaí.",
   "Accommodation and reception supports": "Eolas faoi chóiríocht IPAS, seirbhísí, leas cónaitheoirí agus gearáin.",
   "Vulnerability and accommodation needs": "Conas is féidir le hiarratasóirí riachtanais mhíchumais, shláinte, thuismitheoireachta agus speisialta ghlactha eile a aithint, agus conas a mheasann IPAS ábhair imní cóiríochta.",
