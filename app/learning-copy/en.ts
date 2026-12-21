@@ -61,6 +61,8 @@ const en = {
   professionalTitle: "Nursing and midwifery registration",
   professionalDescription: "For nurses and midwives who qualified outside the EU: check qualification recognition and professional registration with NMBI, alongside the relevant immigration requirements.",
   professionalAction: "Check the professional registration steps for this nursing role.",
+  housingComplaintTitle: "Housing discrimination complaints",
+  housingComplaintDescription: "The WRC explains how to notify a landlord in writing, when to make an Equal Status complaint and which time limits apply.",
   taxTitle: "Registering your first job for tax",
   taxDescription: "For people starting their first job in Ireland: Revenue explains how to register the job using a PPS number and myAccount, and how this helps avoid emergency tax.",
   taxAction: "Check Revenue's first-job registration steps when preparing to start work.",

@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "Inscription des infirmiers, infirmières et sages-femmes",
   professionalDescription: "Pour les infirmiers, infirmières et sages-femmes ayant obtenu leur qualification hors de l’UE : vérifiez la reconnaissance des qualifications et l’inscription professionnelle auprès du NMBI, ainsi que les exigences d’immigration applicables.",
   professionalAction: "Vérifiez les étapes d’inscription professionnelle pour ce poste en soins infirmiers.",
+  housingComplaintTitle: "Porter plainte pour discrimination au logement",
+  housingComplaintDescription: "La WRC explique comment informer le propriétaire par écrit, quand déposer une plainte au titre des lois sur l’égalité de statut (Equal Status Acts) et quels délais respecter.",
   taxTitle: "Enregistrer son premier emploi auprès des services fiscaux",
   taxDescription: "Pour les personnes qui commencent leur premier emploi en Irlande : Revenue explique comment enregistrer cet emploi à l’aide d’un numéro PPS et de myAccount, et comment cela aide à éviter la retenue d’impôt d’urgence.",
   taxAction: "Consultez les étapes d’enregistrement d’un premier emploi auprès de Revenue lorsque vous vous préparez à commencer à travailler.",

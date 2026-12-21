@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "Registo profissional de enfermagem e obstetrícia",
   professionalDescription: "Para enfermeiros e parteiras que obtiveram a sua qualificação fora da UE: verifique o reconhecimento das qualificações e o registo profissional junto do NMBI, bem como os requisitos de imigração aplicáveis.",
   professionalAction: "Verifique as etapas do registo profissional para este posto de enfermagem.",
+  housingComplaintTitle: "Queixas de discriminação no acesso à habitação",
+  housingComplaintDescription: "A WRC explica como notificar o senhorio por escrito, quando apresentar uma queixa ao abrigo das leis sobre a igualdade de estatuto (Equal Status Acts) e quais os prazos aplicáveis.",
   taxTitle: "Registar o primeiro emprego para efeitos fiscais",
   taxDescription: "Para quem começa o primeiro emprego na Irlanda: a Revenue explica como registar o emprego com um número PPS e o myAccount, e como isso ajuda a evitar a retenção de imposto de emergência.",
   taxAction: "Consulte as etapas de registo do primeiro emprego na Revenue ao preparar-se para começar a trabalhar.",

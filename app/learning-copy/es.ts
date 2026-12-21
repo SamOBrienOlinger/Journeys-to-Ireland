@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "Registro profesional de enfermería y matronas",
   professionalDescription: "Para profesionales de enfermería y matronas que obtuvieron su titulación fuera de la UE: comprueba el reconocimiento de las titulaciones y el registro profesional ante el NMBI, junto con los requisitos de inmigración aplicables.",
   professionalAction: "Comprueba los pasos del registro profesional para este puesto de enfermería.",
+  housingComplaintTitle: "Denuncias por discriminación en el acceso a la vivienda",
+  housingComplaintDescription: "La WRC explica cómo notificar al arrendador por escrito, cuándo presentar una denuncia al amparo de las leyes de igualdad de trato (Equal Status Acts) y qué plazos se aplican.",
   taxTitle: "Registrar tu primer empleo a efectos fiscales",
   taxDescription: "Para quienes empiezan su primer empleo en Irlanda: Revenue explica cómo registrar el empleo con un número PPS y myAccount, y cómo esto ayuda a evitar la retención fiscal de emergencia.",
   taxAction: "Consulta los pasos de Revenue para registrar el primer empleo cuando te prepares para empezar a trabajar.",

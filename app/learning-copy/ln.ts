@@ -106,6 +106,8 @@ const copy: LearningCopy = {
   "professionalTitle": "Kokomisa nkombo mpo na mosala ya bokɛngɛli ya bato ya maladi mpe kobotisa",
   "professionalDescription": "Mpo na banganga ya bokɛngɛli mpe babotisi oyo bazwaki diplôme libándá ya EU: talá kondimama ya diplôme mpe bokomisi na mosala na NMBI, elongo na masɛngami ya kokɔta mpe kofanda oyo etali yo.",
   "professionalAction": "Talá makambo ya kosala mpo na kokomisa nkombo na mosala oyo ya bokɛngɛli ya bato ya maladi.",
+  "housingComplaintTitle": "Kofunda mpo na bokeseni na kofutela ndako",
+  "housingComplaintDescription": "WRC elimboli ndenge ya koyebisa nkolo ndako na mokanda, ntango ya kofunda na kolanda mibeko ya Equal Status mpe mikolo ya nsuka oyo esengeli kotosa.",
   "taxTitle": "Kokomisa mosala na yo ya liboso mpo na mpako",
   "taxDescription": "Mpo na bato oyo bazali kobanda mosala na bango ya liboso na Ireland: Revenue elimbolaka ndenge ya kokomisa mosala na kosalela nimero ya PPS mpe myAccount, mpe ndenge yango esalisaka koboya mpako ya urgence (emergency tax).",
   "taxAction": "Talá makambo ya Revenue mpo na kokomisa mosala ya liboso ntango ozali kobongama mpo na kobanda kosala.",

@@ -3,7 +3,7 @@ import test from "node:test";
 import { characters, stepsByRoute } from "../app/journey-data.ts";
 import {
   buildJourneyRecap, guidanceForRecap, insightKeysByRoute,
-  practicalResourceUrls, practicalResourcesForCharacter, takeawaysForRecap,
+  practicalResourceUrls, practicalResourcesForCharacter, practicalResourcesForStage, takeawaysForRecap,
 } from "../app/journey-learning.ts";
 import { createChoiceOrder } from "../app/journey-progress.ts";
 import { loadJourneyLanguage } from "../app/journey-translations/index.ts";
@@ -137,6 +137,26 @@ test("nursing guidance is specific to Priya and tax guidance follows the work ro
     assert.equal(urls.includes(practicalResourceUrls.nursing), character.id === "priya", character.id);
     assert.equal(urls.includes(practicalResourceUrls.tax), workRoutes.has(character.route), character.id);
     assert.equal(new Set(urls).size, urls.length);
+  }
+});
+
+test("Elena sees tax guidance at work and localised Equal Status guidance when housing is refused", async () => {
+  const elena = characters.find(({ id }) => id === "elena");
+  for (const language of languages) {
+    await loadLearningLanguage(language);
+    const copy = learningCopy(language);
+    const cards = stepsByRoute[elena.route].map((_, index) => practicalResourcesForStage(elena, index, copy));
+    assert.deepEqual(cards.map((stage) => stage.map(({ href }) => href)), [
+      [], [], [practicalResourceUrls.tax],
+      ["https://www.workplacerelations.ie/en/what_you_should_know/equal-status-and-employment-equality/equal-status/"], [],
+    ], language);
+    const [housing] = cards[3];
+    assert.equal(housing.organisation, "Workplace Relations Commission");
+    assert.equal(sourceInfo(housing.href).scope, "equality");
+    if (language !== "en") {
+      assert.notEqual(housing.title, en.housingComplaintTitle);
+      assert.notEqual(housing.description, en.housingComplaintDescription);
+    }
   }
 });
 

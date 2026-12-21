@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "Clárú altranais agus cnáimhseachais",
   professionalDescription: "D’altraí agus do chnáimhseacha a cháiligh lasmuigh den AE: seiceáil aitheantas cáilíochtaí agus clárú gairmiúil le NMBI, chomh maith leis na riachtanais ábhartha inimirce.",
   professionalAction: "Seiceáil na céimeanna clárúcháin ghairmiúil don phost altranais seo.",
+  housingComplaintTitle: "Gearáin faoi idirdhealú i gcúrsaí tithíochta",
+  housingComplaintDescription: "Míníonn an WRC conas fógra i scríbhinn a thabhairt do thiarna talún, cathain is féidir gearán a dhéanamh faoi na hAchtanna um Stádas Comhionann agus cad iad na teorainneacha ama.",
   taxTitle: "Do chéad phost a chlárú chun críocha cánach",
   taxDescription: "Do dhaoine atá ag tosú ar a gcéad phost in Éirinn: míníonn na Coimisinéirí Ioncaim conas an post a chlárú le huimhir PPS agus myAccount, agus conas a chabhraíonn sé seo le cáin éigeandála a sheachaint.",
   taxAction: "Seiceáil céimeanna na gCoimisinéirí Ioncaim chun an chéad phost a chlárú agus tú ag ullmhú le tosú ag obair.",
