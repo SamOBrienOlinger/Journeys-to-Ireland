@@ -440,6 +440,7 @@ label:has([role="radio"]:focus-visible),
 .guidance-intro span { display: block; margin-top: 25px; color: #d3bcc4; font-size: .85rem; }
 .source-list { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.2); }
 .source-list a {
+  min-width: 0;
   overflow-wrap: anywhere;
   padding: 19px 2px;
   display: flex;
@@ -1190,7 +1191,6 @@ label:has([role="radio"]:focus-visible),
 .character-card,
 .hub-topic-grid > a,
 .resource-card,
-.source-list a,
 .about-card,
 .decision-panel {
   min-width: 0;
