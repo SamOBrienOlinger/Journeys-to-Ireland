@@ -2,6 +2,28 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "protectionGuidance": {
+    "temporary": {
+      "title": "Ulinzi wa muda kwa watu wanaokimbia kutoka Ukraine",
+      "description": "Angalia ni nani anayeweza kuomba ulinzi huu nchini Ireland na ni ushahidi gani ambao wewe na familia yako mnaweza kuhitaji kuwasilisha."
+    },
+    "renewal": {
+      "title": "Kuhuisha kadi ya IRP kwa walio na ulinzi wa muda",
+      "description": "Kabla ya kuhuisha kibali chako cha kuishi Ireland (IRP) kwa mwaka 2028, soma tangazo la tarehe 14 Desemba 2026 kuhusu fomu maalumu."
+    },
+    "labour": {
+      "title": "Ruhusa ya kuingia katika soko la ajira kwa waombaji wa ulinzi wa kimataifa",
+      "description": "Unasubiri uamuzi? Angalia lini unaweza kuomba ruhusa ya kufanya kazi, nyaraka unazohitaji na jinsi ya kuhuisha ruhusa hiyo."
+    },
+    "temporaryWork": {
+      "title": "Kufanya kazi ukiwa na ulinzi wa muda",
+      "description": "Je, tayari umepewa ulinzi wa muda nchini Ireland? Angalia jinsi ya kumwonyesha mwajiri kuwa una ruhusa ya kufanya kazi na jinsi ya kupata nambari ya PPS."
+    },
+    "family": {
+      "title": "Kuungana tena na familia kwa waliopewa ulinzi wa kimataifa",
+      "description": "Ikiwa una hadhi ya mkimbizi au umepewa ulinzi wa nyongeza (subsidiary protection), angalia nani anaweza kuja kuishi nawe, muda wa kusubiri, hali zinazoweza kuruhusu msamaha wa masharti na jinsi ya kutuma ombi."
+    }
+  },
   "movingGuide": {
     "title": "Panga kuhamia Ireland",
     "intro": "Chunguza maandalizi, ukaaji, masomo na huduma za kila siku kupitia Citizens Information.",

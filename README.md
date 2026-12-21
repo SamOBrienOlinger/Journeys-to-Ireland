@@ -89,7 +89,7 @@ You can explore the subject without starting a character journey.
 
 | Looking for… | Open… |
 | --- | --- |
-| A practical starting point | **[Information Hub](https://journeystoireland.socialfabricsoftware.com/resources/)** — search 40 resources or filter by need, from work and housing to family, health and rights. Source cards identify the organisation and link to its guidance. |
+| A practical starting point | **[Information Hub](https://journeystoireland.socialfabricsoftware.com/resources/)** — search 45 resources or filter by need. Open official guidance on [temporary protection](https://journeystoireland.socialfabricsoftware.com/resources/?q=temporary+protection#resource-browser), [permission to work while seeking protection](https://journeystoireland.socialfabricsoftware.com/resources/?q=LMAP#resource-browser) and [family reunification](https://journeystoireland.socialfabricsoftware.com/resources/?q=family+reunification#resource-browser). |
 | A character, topic or explanation | **[Search](https://journeystoireland.socialfabricsoftware.com/search/)** — find the site's own stories, decision explanations, resources and learning topics. Shareable filters help you return to the same results. |
 | Evidence behind a repeated claim | **[Fact or Fiction](https://journeystoireland.socialfabricsoftware.com/fact-or-fiction/)** — reveal ten source-linked answers, with **Fact**, **Fiction** or **Needs context** verdicts and the qualifications behind them. |
 

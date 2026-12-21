@@ -1,6 +1,28 @@
 import type { LearningCopy } from "./en";
 
 const copy = {
+  protectionGuidance: {
+    temporary: {
+      title: "Cosaint shealadach do dhaoine atá ag teitheadh ón Úcráin",
+      description: "Seiceáil cé atá in ann iarratas a dhéanamh in Éirinn agus cén fhianaise a d’fhéadfadh a bheith ag teastáil uait féin agus ó do theaghlach.",
+    },
+    renewal: {
+      title: "Cárta IRP a athnuachan faoi chosaint shealadach",
+      description: "Sula ndéanfaidh tú do Chead Cónaithe Éireannach (IRP) a athnuachan do 2028, léigh an fógra ón 14 Nollaig 2026 faoin bhfoirm ar leith.",
+    },
+    labour: {
+      title: "Cead rochtana ar an margadh saothair d’iarratasóirí ar chosaint idirnáisiúnta",
+      description: "An bhfuil tú ag fanacht le cinneadh? Seiceáil cathain is féidir leat iarratas a dhéanamh ar chead oibre, cé na doiciméid a theastaíonn uait agus conas an cead a athnuachan.",
+    },
+    temporaryWork: {
+      title: "Ag obair faoi chosaint shealadach",
+      description: "Ar deonaíodh cosaint shealadach duit in Éirinn cheana féin? Faigh amach conas a thaispeáint d’fhostóir go bhfuil cead agat obair agus conas uimhir PSP a fháil.",
+    },
+    family: {
+      title: "Athaontú teaghlaigh do dhaoine ar deonaíodh cosaint idirnáisiúnta dóibh",
+      description: "Má tá stádas dídeanaí nó cosaint choimhdeach agat, seiceáil cé atá in ann teacht chun cónaí leat, na tréimhsí feithimh, na heisceachtaí a d’fhéadfadh a bheith i gceist agus conas iarratas a dhéanamh.",
+    },
+  },
   movingGuide: {
     title: "Pleanáil do bhogadh go hÉirinn",
     intro: "Faigh eolas ó Citizens Information ar ullmhú don bhogadh, ar chónaí agus ar staidéar in Éirinn, agus ar sheirbhísí laethúla.",

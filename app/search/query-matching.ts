@@ -17,8 +17,8 @@ export function canonicalSearch(value: string): string {
     .replace(/\birish residence permits?\b/g, "irp")
     .replace(/\birp cards?\b/g, "irp")
     .replace(/\b(?:work|employment) permits?\b/g, "employment permit")
-    .replace(/\binternational protection\b/g, "protection")
-    .replace(/\basylum\b/g, "protection")
+    .replace(/\basylum\b/g, "international protection")
+    .replace(/\blabor market\b/g, "labour market")
     .replace(/\bhealth care\b/g, "healthcare")
     .replace(/\b(?:register|registering|registered)\b/g, "registration");
 }
@@ -55,7 +55,7 @@ export function searchMatchScore(query: string, fields: { title: string; summary
   const body = canonicalSearch(fields.text ?? "");
   if (!terms.every((term) => title.includes(term) || summary.includes(term) || body.includes(term))) return null;
   const phrase = terms.join(" ");
-  let score = title === phrase ? 80 : title.startsWith(phrase) ? 60 : title.includes(phrase) ? 45 : 0;
+  let score = title === phrase ? 80 : title.startsWith(phrase) ? 70 : title.includes(phrase) ? 45 : 0;
   if (summary.includes(phrase)) score += 15;
   for (const term of terms) {
     if (title.includes(term)) score += 12;

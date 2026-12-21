@@ -15,7 +15,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "À quoi sert le numéro PPS pour les services publics et les démarches officielles. Il ne constitue pas une autorisation d’immigration.",
   "Choose an immigration purpose": "Les points de départ officiels pour visiter l’Irlande, y travailler, y étudier, y vivre ou y rejoindre sa famille.",
   "Immigration permission stamps": "Comprendre ce qu’autorise et exige la catégorie d’autorisation, appelée « Stamp », inscrite sur un titre de séjour irlandais.",
-  "Applying for international protection": "Informations officielles sur la procédure de demande et d’examen de la protection internationale en Irlande.",
+  "Applying for international protection": "Pour les demandes déposées après le 12 juin 2026, consultez la procédure et les indications pour vous rendre au centre d’accueil de Citywest.",
   "Applications made after 12 June 2026": "Informations en langage clair sur la loi de 2026 relative à la protection internationale et les règles applicables aux demandes plus récentes.",
   "Accommodation and reception supports": "Informations sur l’hébergement IPAS, les services, le bien-être des résidents et les réclamations.",
   "Vulnerability and accommodation needs": "Comment les demandeurs peuvent signaler un handicap, des problèmes de santé, des responsabilités parentales et d’autres besoins particuliers d’accueil, et comment les difficultés d’hébergement sont examinées.",
@@ -241,7 +241,7 @@ const catalog = {
     question: "Que doit faire la personne qui demande une protection ?",
     law: "L’accès au marché du travail dépend de la loi, des délais et des conditions applicables à la demande individuelle. L’éducation, la santé, les réclamations et les aides aux enfants obéissent à des règles distinctes.",
     plainLaw: "Vérifiez les conditions actuelles d’admissibilité et obtenez l’autorisation requise avant de commencer à travailler.",
-    sourceLabel: "Centre d’information de l’Irish Refugee Council",
+    sourceLabel: "Autorisation d’accès au marché du travail (ISD)",
     choices: {
       current: { label: "Vérifier la règle actuelle applicable à cette demande et commencer seulement après l’octroi de toute autorisation nécessaire.", feedback: "Cela évite d’appliquer une ancienne règle ou la situation d’une autre personne au dossier.", consequence: "La décision d’emploi repose sur des informations actuelles et propres à la personne." },
       rumour: { label: "Commencer parce qu’un autre résident a été autorisé à travailler.", feedback: "Cette autre personne a peut-être déposé sa demande sous des règles différentes ou à une autre date.", consequence: "Le demandeur peut agir sans l’autorisation exigée dans son propre cas." },

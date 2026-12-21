@@ -16,7 +16,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Bí a ṣe ń lo nọ́ńbà PPS fún àwọn iṣẹ́ ìjọba àti ìbáṣepọ̀ pẹ̀lú àwọn aláṣẹ. Kì í ṣe àṣẹ ìṣílọ.",
   "Choose an immigration purpose": "Àwọn ojú òpó ìjọba láti bẹ̀rẹ̀ àbẹ̀wò, iṣẹ́, ẹ̀kọ́, ìgbé ní Ireland tàbí dídarapọ̀ mọ́ ẹbí.",
   "Immigration permission stamps": "Lóye ohun tí èdìdì tí a kọ sórí Irish Residence Permit ń gbà láàyè àti ohun tí ó ń béèrè.",
-  "Applying for international protection": "Àlàyé ìjọba nípa ìlànà fífi ìbéèrè sílẹ̀ àti ṣíṣàyẹ̀wò rẹ̀ ní Ireland.",
+  "Applying for international protection": "Fún àwọn ìbéèrè tí a fi sílẹ̀ lẹ́yìn ọjọ́ 12 Oṣù Kẹfà 2026, wo bí o ṣe lè fi ìbéèrè sílẹ̀ àti bí o ṣe lè dé ibi ìgbàlejò Citywest.",
   "Applications made after 12 June 2026": "Àlàyé ní èdè tó rọrùn lórí International Protection Act 2026 àti àwọn òfin tí ó kan àwọn ìbéèrè tuntun.",
   "Accommodation and reception supports": "Àlàyé nípa ibùgbé IPAS, àwọn iṣẹ́, àlàáfíà àwọn olùgbé àti fífi ẹ̀sùn ìṣòro hàn.",
   "Vulnerability and accommodation needs": "Bí àwọn olùbéèrè ṣe lè sọ àìlera ara, ìlera, títọ́ ọmọ àti àwọn àìní pàtàkì mìíràn nígbà ìgbàlejò, àti bí a ṣe ń gbé ìṣòro ibùgbé yẹ̀ wò.",
@@ -410,7 +410,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Kí ló yẹ kí olùbéèrè ṣe?",
     "law": "Ààyè sínú ọjà iṣẹ́ dá lórí òfin, àkókò àti àdéhùn tó kan ìbéèrè ẹni náà. Ẹ̀kọ́, ìlera, fífi ẹ̀sùn ìṣòro hàn àti ìrànlọ́wọ́ ọmọ ní òfin ọ̀tọ̀.",
     "plainLaw": "Ṣàyẹ̀wò yíyẹ lọ́wọ́lọ́wọ́, kí o sì gba àṣẹ tí a nílò kí o tó bẹ̀rẹ̀ iṣẹ́.",
-    "sourceLabel": "Ibùdó Àlàyé Irish Refugee Council",
+    "sourceLabel": "Àṣẹ láti wọ ọjà iṣẹ́ (ISD)",
     "choices": {
       "current": {
         "label": "Ṣàyẹ̀wò òfin lọ́wọ́lọ́wọ́ fún ìbéèrè yìí, kí o sì bẹ̀rẹ̀ lẹ́yìn tí a bá fún ọ ní àṣẹ èyíkéyìí tí ó yẹ nìkan.",

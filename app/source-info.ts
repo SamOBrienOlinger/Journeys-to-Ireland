@@ -1,3 +1,4 @@
+import { ipoApplicationUrl, isdPublisher as isd, protectionUrls } from "./protection-guidance.ts";
 import { movingGuideDefinitions } from "./moving-guide.ts";
 
 export type SourceScope =
@@ -34,7 +35,6 @@ export type SourceVerification = SourceInfo & {
  */
 const checkedOn = "2026-10-18";
 
-const isd = "Immigration Service Delivery";
 const dete = "Department of Enterprise, Tourism and Employment";
 const ipo = "International Protection Office";
 const ipas = "International Protection Accommodation Service";
@@ -74,6 +74,18 @@ export const equalStatusSource: SourceVerification = {
 /** Maintainer evidence log; notes describe the limited scope of each check. */
 export const sourceVerificationLog: readonly SourceVerification[] = [
   equalStatusSource,
+  {
+    url: ipoApplicationUrl, publisher: ipo, scope: "protection",
+    status: "retrieved", checkedAt: "2026-12-21",
+    note: "The IPO's Before you apply page covers new applications after 12 June 2026 and includes directions to Citywest Reception Centre.",
+  },
+  // 21 December 2026: ISD's indexed guidance identified these pages but
+  // direct retrieval was blocked. A notice date is not a consultation date.
+  notVerified(protectionUrls.temporary, isd, "immigration", "Temporary protection eligibility and evidence for people fleeing Ukraine."),
+  notVerified(protectionUrls.renewal, isd, "immigration", "14 December 2026 notice on the dedicated IRP process for 2028. Check for replacement instructions when the form becomes available."),
+  notVerified(protectionUrls.labour, isd, "protection", "Labour Market Access Permission for international protection applicants. IPAS also links directly to this page."),
+  notVerified(protectionUrls.temporaryWork, isd, "immigration", "Ukraine FAQ for evidence of permission to work and PPS numbers. Use the separate notice for IRP renewal."),
+  notVerified(protectionUrls.family, isd, "protection", "Protection-specific family reunification, including the distinction for applications made before 12 June 2026."),
   ...movingGuideDefinitions.map(({ href, scope }) => notVerified(
     href,
     citizensInformation,

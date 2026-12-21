@@ -1,6 +1,28 @@
 import type { LearningCopy } from './en';
 
 const copy = {
+  protectionGuidance: {
+    temporary: {
+      title: "Tijdelijke bescherming voor mensen die uit Oekraïne vluchten",
+      description: "Ga na wie in Ierland een aanvraag kan indienen en welke bewijsstukken jij en je gezin mogelijk nodig hebben.",
+    },
+    renewal: {
+      title: "Je IRP-kaart vernieuwen bij tijdelijke bescherming",
+      description: "Wil je je Ierse verblijfskaart (IRP) voor 2028 vernieuwen? Lees dan eerst het bericht van 14 december 2026 over het speciale formulier.",
+    },
+    labour: {
+      title: "Toestemming voor toegang tot de arbeidsmarkt voor aanvragers van internationale bescherming",
+      description: "Wacht je op een beslissing? Bekijk wanneer je toestemming kunt aanvragen om te werken, welke documenten je nodig hebt en hoe je de toestemming kunt verlengen.",
+    },
+    temporaryWork: {
+      title: "Werken met tijdelijke bescherming",
+      description: "Heb je al tijdelijke bescherming gekregen in Ierland? Bekijk hoe je aan een werkgever kunt laten zien dat je mag werken en hoe je een PPS-nummer krijgt.",
+    },
+    family: {
+      title: "Gezinshereniging voor mensen die internationale bescherming hebben gekregen",
+      description: "Heb je de vluchtelingenstatus of subsidiaire bescherming? Bekijk welke gezinsleden bij je mogen komen wonen, welke wachttijden en uitzonderingen er kunnen gelden en hoe je een aanvraag indient.",
+    },
+  },
   movingGuide: {
     title: "Plan je verhuizing naar Ierland",
     intro: "Bekijk informatie over voorbereiding, verblijf, studie en dagelijkse voorzieningen bij Citizens Information.",

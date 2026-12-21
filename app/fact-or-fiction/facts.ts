@@ -1,3 +1,5 @@
+import { isdPublisher, protectionUrls } from "../protection-guidance.ts";
+
 /* Editorially curated Irish myth-busters. Source dates are publication dates,
    not invented access or update dates. Re-check rules before publication. */
 export type FactTopic = "protection" | "welfare" | "housing" | "work" | "community";
@@ -40,13 +42,19 @@ export const evidenceSources: Record<string, EvidenceSource> = {
     url: "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/collections/how-our-immigration-system-works/",
     kind: "official",
   },
+  labourAccess: {
+    id: "labourAccess",
+    title: "Labour Market Access Permission",
+    publisher: isdPublisher,
+    url: protectionUrls.labour,
+    kind: "official",
+  },
   temporary: {
     id: "temporary",
-    title: "Temporary Protection and Ukraine",
-    publisher: "Department of Justice, Home Affairs and Migration",
-    url: "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/collections/temporary-protection-and-ukraine/",
+    title: "Temporary protection for people fleeing Ukraine",
+    publisher: isdPublisher,
+    url: protectionUrls.temporary,
     kind: "official",
-    published: "2026-06-12",
   },
   refugeeCouncil: {
     id: "refugeeCouncil",
@@ -141,7 +149,7 @@ export const factEntries: FactEntry[] = [
     claim: "Are people seeking international protection prohibited from working for the entire application process?",
     answer: "No. Applicants may become eligible for labour market access after six months without a first decision. They need permission before starting work.",
     context: "Eligibility and procedure depend on the application and the rules in force. Having applied for protection is not itself permission to work. People who have been granted protection are in a different legal position. The International Protection Act 2026 changed aspects of the process from 12 June 2026.",
-    evidenceIds: ["reception", "refugeeCouncil"],
+    evidenceIds: ["labourAccess", "reception", "refugeeCouncil"],
   },
   {
     id: "automatic-social-housing",

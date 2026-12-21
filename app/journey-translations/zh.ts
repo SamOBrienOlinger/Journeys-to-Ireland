@@ -204,7 +204,7 @@ const catalog = {
     "question": "申请人应该怎么做？",
     "law": "能否进入劳动力市场，取决于适用于个人申请的法律、时间和条件。教育、医疗、投诉和儿童支持分别适用不同规定。",
     "plainLaw": "开始工作前，核查现行资格并取得所需许可。",
-    "sourceLabel": "爱尔兰难民委员会信息中心",
+    "sourceLabel": "劳动力市场准入许可（ISD）",
     "choices": {
       "current": { "label": "核查适用于这份申请的现行规定，并在所需许可获批后才开始工作。", "feedback": "这样可避免把旧规定或他人的情况套用到自己的案件。", "consequence": "就业决定建立在当前、针对个人的信息之上。" },
       "rumour": { "label": "因为另一名住户获准工作，就直接开始工作。", "feedback": "对方可能在不同时间或不同规定下提出申请。", "consequence": "申请人可能尚未取得自己案件所要求的许可就采取行动。" },
@@ -570,7 +570,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "了解个人公共服务号码（PPS）如何用于公共服务和官方事务。它不是移民居留许可。",
   "Choose an immigration purpose": "查找来爱尔兰访问、工作、学习、生活或与家人团聚的官方起点。",
   "Immigration permission stamps": "了解爱尔兰居留证上的签注允许哪些活动，以及附带哪些要求。",
-  "Applying for international protection": "有关爱尔兰国际保护申请与审查程序的官方信息。",
+  "Applying for international protection": "如在2026年6月12日之后申请，请查看申请步骤和前往 Citywest 接待中心的路线。",
   "Applications made after 12 June 2026": "以浅显语言说明《2026年国际保护法》及适用于较新申请的规定。",
   "Accommodation and reception supports": "有关IPAS住宿、服务、住户福利和投诉的信息。",
   "Vulnerability and accommodation needs": "申请人如何说明残障、健康、育儿及其他特殊接待需求，以及住宿问题如何得到考虑。",

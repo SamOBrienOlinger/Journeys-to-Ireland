@@ -16,7 +16,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Ndenge nimero ya PPS esalelamaka mpo na misala ya Leta mpe misala ya bakonzi. Ezali ndingisa ya kofanda te.",
   "Choose an immigration purpose": "Bisika ya bakonzi mpo na kobanda botali, mosala, boyekoli, kofanda na Ireland to kosangana na libota.",
   "Immigration permission stamps": "Sosolá nini Stamp oyo ekomami na Irish Residence Permit epesaka nzela mpe esɛngaka.",
-  "Applying for international protection": "Makambo ya bakonzi na ntina ya bosɛngi mpe botali na Ireland.",
+  "Applying for international protection": "Mpo na masɛngi oyo esalemi nsima ya mokolo ya 12 Yuni 2026, talá ndenge ya kosɛnga mpe nzela ya kokende na esika ya boyambi ya Citywest.",
   "Applications made after 12 June 2026": "Makambo na maloba ya pɛtɛɛ na ntina ya International Protection Act 2026 mpe mibeko oyo etali bosɛngi ya sika.",
   "Accommodation and reception supports": "Makambo na ntina ya ndako ya IPAS, misala, bolamu ya bafandi mpe bareklamasyo.",
   "Vulnerability and accommodation needs": "Ndenge basɛngi bakoki koyebisa bokono oyo epekisaka kosala makambo, kolɔngɔnɔ, kobɔkɔla bana mpe bamposa mosusu ya sipesiale ya boyambi, mpe ndenge mitungisi ya ndako etalelamaka.",
@@ -410,7 +410,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Mosɛngi asengeli kosala nini?",
     "law": "Kokɔta na zando ya mosala etali mobeko, ntango mpe masɛngami oyo etali bosɛngi ya moto mokomoko. Kelasi, kolɔngɔnɔ, bareklamasyo mpe lisungi ya bana ezali na mibeko ekeseni.",
     "plainLaw": "Talá soki okokisi masɛngami ya sikoyo mpe zwá ndingisa oyo esengeli liboso ya kobanda mosala.",
-    "sourceLabel": "Irish Refugee Council Information Hub",
+    "sourceLabel": "Ndingisa ya kokɔta na zando ya mosala (ISD)",
     "choices": {
       "current": {
         "label": "Talá mobeko ya sikoyo mpo na bosɛngi oyo mpe bandá kaka nsima ya kozwa ndingisa nyonso oyo esengeli.",

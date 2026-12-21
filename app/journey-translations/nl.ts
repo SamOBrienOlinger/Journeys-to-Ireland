@@ -204,7 +204,7 @@ const catalog = {
     "question": "Wat moet de aanvrager doen?",
     "law": "Toegang tot de arbeidsmarkt hangt af van het recht, de termijnen en de voorwaarden die op de individuele aanvraag van toepassing zijn. Onderwijs, zorg, klachten en ondersteuning voor kinderen hebben afzonderlijke regels.",
     "plainLaw": "Controleer de huidige voorwaarden en verkrijg de vereiste toestemming voordat je begint te werken.",
-    "sourceLabel": "Informatiecentrum van de Ierse Vluchtelingenraad",
+    "sourceLabel": "Toestemming voor toegang tot de arbeidsmarkt (ISD)",
     "choices": {
       "current": { "label": "Controleer de huidige regel voor deze aanvraag en begin pas nadat alle vereiste toestemming is verleend.", "feedback": "Zo worden oude regels of de omstandigheden van een ander niet op deze zaak toegepast.", "consequence": "De beslissing over werk berust op actuele, individuele informatie." },
       "rumour": { "label": "Begin omdat een andere bewoner toestemming had om te werken.", "feedback": "Die persoon kan onder andere regels of op een ander tijdstip hebben aangevraagd.", "consequence": "De aanvrager kan handelen zonder de toestemming die voor de eigen zaak nodig is." },
@@ -570,7 +570,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Hoe een PPS-nummer wordt gebruikt voor overheidsdiensten en officiële transacties. Het is geen immigratietoestemming.",
   "Choose an immigration purpose": "Officiële startpunten voor bezoeken, werken, studeren, wonen in Ierland of gezinshereniging.",
   "Immigration permission stamps": "Begrijp wat de stempel op een Ierse verblijfskaart toestaat en vereist.",
-  "Applying for international protection": "Officiële informatie over de Ierse aanvraag- en onderzoeksprocedure.",
+  "Applying for international protection": "Voor aanvragen na 12 juni 2026 vind je hier de aanvraagprocedure en de route naar het opvangcentrum in Citywest.",
   "Applications made after 12 June 2026": "Begrijpelijke informatie over de Wet internationale bescherming 2026 en de regels voor nieuwere aanvragen.",
   "Accommodation and reception supports": "Informatie over IPAS-accommodatie, diensten, bewonerswelzijn en klachten.",
   "Vulnerability and accommodation needs": "Hoe aanvragers beperking, gezondheid, ouderschap en andere bijzondere opvangbehoeften kunnen aangeven en hoe accommodatiezorgen worden beoordeeld.",

@@ -440,6 +440,8 @@ label:has([role="radio"]:focus-visible),
 .guidance-intro span { display: block; margin-top: 25px; color: #d3bcc4; font-size: .85rem; }
 .source-list { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.2); }
 .source-list a {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 19px 2px;
   display: flex;
   align-items: center;
@@ -450,7 +452,10 @@ label:has([role="radio"]:focus-visible),
   text-decoration: none;
   font-weight: 680;
 }
-.source-list a:hover { color: var(--teal); }
+.guidance-publisher { margin: 28px 0 12px; font-size: 1rem; color: var(--gold); }
+.protection-links a { min-height: 44px; padding-block: 12px; line-height: 1.4; font-size: .94rem; }
+.source-list-detailed > a { flex: 1 0 auto; }
+.source-list a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
 .site-footer {
   padding: 28px max(30px, calc((100vw - 1180px) / 2));
   border-top: 1px solid rgba(255,255,255,.1);
@@ -1186,7 +1191,6 @@ label:has([role="radio"]:focus-visible),
 .character-card,
 .hub-topic-grid > a,
 .resource-card,
-.source-list a,
 .about-card,
 .decision-panel {
   min-width: 0;

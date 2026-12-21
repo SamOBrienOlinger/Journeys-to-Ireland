@@ -15,7 +15,7 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Cómo se utiliza el número PPS para los servicios públicos y los trámites oficiales. No es una autorización de inmigración.",
   "Choose an immigration purpose": "Puntos de partida oficiales para visitar Irlanda, trabajar, estudiar, vivir allí o reunirse con familiares.",
   "Immigration permission stamps": "Entender qué permite y exige la categoría de autorización, denominada «Stamp», que figura en el permiso de residencia irlandés.",
-  "Applying for international protection": "Información oficial sobre el proceso irlandés de solicitud y examen de protección internacional.",
+  "Applying for international protection": "Para solicitudes posteriores al 12 de junio de 2026, consulta cómo presentar la solicitud y cómo llegar al centro de acogida de Citywest.",
   "Applications made after 12 June 2026": "Información en lenguaje claro sobre la Ley de Protección Internacional de 2026 y las normas aplicables a las solicitudes más recientes.",
   "Accommodation and reception supports": "Información sobre alojamiento de IPAS, servicios, bienestar de las personas residentes y reclamaciones.",
   "Vulnerability and accommodation needs": "Cómo pueden las personas solicitantes identificar necesidades relacionadas con discapacidad, salud, crianza y otras necesidades especiales de acogida, y cómo se consideran los problemas de alojamiento.",
@@ -241,7 +241,7 @@ const catalog = {
     question: "¿Qué debe hacer la persona solicitante?",
     law: "El acceso al mercado laboral depende de la ley, los plazos y las condiciones aplicables a la solicitud individual. La educación, la salud, las reclamaciones y los apoyos a menores tienen reglas propias.",
     plainLaw: "Comprueba los requisitos actuales y obtén la autorización necesaria antes de comenzar a trabajar.",
-    sourceLabel: "Centro de información del Irish Refugee Council",
+    sourceLabel: "Autorización de acceso al mercado laboral (ISD)",
     choices: {
       current: { label: "Comprobar la norma actual para esta solicitud y empezar solo después de que se conceda cualquier autorización necesaria.", feedback: "Así se evita aplicar una norma antigua o las circunstancias de otra persona al caso.", consequence: "La decisión laboral se basa en información actual e individual." },
       rumour: { label: "Empezar porque a otra persona residente se le permitió trabajar.", feedback: "Otra persona puede haber solicitado protección con reglas diferentes o en otro momento.", consequence: "La persona solicitante puede actuar sin la autorización que exige su propio caso." },

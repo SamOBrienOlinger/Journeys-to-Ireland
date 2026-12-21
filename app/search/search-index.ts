@@ -5,10 +5,7 @@ import { characters, stepsByRoute } from "../journey-data";
 import { factEntries, evidenceSources } from "../fact-or-fiction/facts";
 import { localFact } from "../fact-or-fiction/translations";
 import { factUi } from "../fact-or-fiction/locales";
-import { resources, translatedTitles } from "../resources/page";
-import { practicalResources } from "../journey-learning";
-import { movingGuideResources } from "../moving-guide";
-import { resourceDescription } from "../journey-translations";
+import { hubResources } from "../resources/page";
 import { learningCopy } from "../learning-copy";
 import { aboutCopy } from "../about/page";
 import { englishLearningCopy } from "../about/learning-content";
@@ -29,6 +26,7 @@ export type SearchDocument = {
   meta: string;
   href: string;
   stage?: boolean;
+  sourceUrl?: string;
 };
 
 export type SearchMatch = SearchDocument & { score: number };
@@ -43,11 +41,6 @@ const learningLocales = { ...packedLanguageCopy("aboutLearning"), ...learningLoc
 export function buildSearchDocuments(language: Language): SearchDocument[] {
   const documents: SearchDocument[] = [];
   const learning = learningCopy(language);
-  const englishLearning = learningCopy("en");
-  const canonicalExtraTitles = new Map(
-    [...practicalResources(englishLearning), ...movingGuideResources(englishLearning)]
-      .map((resource) => [resource.href, resource.title]),
-  );
 
   for (const originalPerson of characters) {
     const person = localCharacter(originalPerson, language);
@@ -96,33 +89,19 @@ export function buildSearchDocuments(language: Language): SearchDocument[] {
     });
   }
 
-  resources.forEach((resource, index) => {
-    const title = language === "en" ? resource.title : translatedTitles[language][index];
-    const description = resourceDescription(resource.title, resource.description, language);
+  for (const card of hubResources(language)) {
     documents.push({
-      id: "resource-" + index,
+      id: card.id,
       group: "resources",
-      title,
-      summary: description,
-      text: [resource.title, resource.description, resource.organisation, resource.topic].join(" "),
-      meta: resource.organisation,
-      // The hub always indexes canonical English metadata. Keep the destination
-      // stable if a different language is requested before its pack finishes.
-      href: languageHref("../resources/?q=" + encodeURIComponent(resource.title) + "#resource-browser", language),
+      title: card.title,
+      summary: card.description,
+      text: [card.canonicalTitle, card.keywords, card.organisation, card.topic].join(" "),
+      meta: card.organisation,
+      sourceUrl: card.href,
+      // Preserve a shareable Hub link across language changes.
+      href: languageHref("../resources/?q=" + encodeURIComponent(card.canonicalTitle) + "#resource-browser", language),
     });
-  });
-
-  [...practicalResources(learning), ...movingGuideResources(learning)].forEach((resource, index) => {
-    documents.push({
-      id: "extra-resource-" + index,
-      group: "resources",
-      title: resource.title,
-      summary: resource.description,
-      text: [resource.title, resource.description, resource.organisation, resource.topic].join(" "),
-      meta: resource.organisation,
-      href: languageHref("../resources/?q=" + encodeURIComponent(canonicalExtraTitles.get(resource.href) ?? resource.organisation) + "#resource-browser", language),
-    });
-  });
+  }
 
   const about = aboutCopy[language];
   const education = language === "en" ? englishLearningCopy : learningLocales[language];
@@ -203,7 +182,7 @@ export function searchExcerpt(document: SearchDocument, query: string, maxLength
   const bodyMatches = terms.some((term) => canonicalSearch(body).includes(term));
   // The index often repeats titles/descriptions in its body for discovery.
   // Show one useful source of preview text, never concatenate both copies.
-  const text = summaryMatches || !bodyMatches ? summary || body : body;
+  const text = document.group === "resources" || summaryMatches || !bodyMatches ? summary || body : body;
   if (text.length <= maxLength) return text;
   const folded = normaliseSearch(text);
   const first = terms.reduce((best, term) => {

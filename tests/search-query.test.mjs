@@ -53,3 +53,9 @@ test("empty filters show their list while site search needs a meaningful term", 
   assert.equal(searchMatchScore("  ", ppsSource), null);
   assert.equal(searchMatchScore("how do I", ppsSource), null);
 });
+
+test("an asylum query does not direct applicants to the temporary protection work route", () => {
+  assert.equal(matchesSearchQuery("asylum work", "Working with temporary protection"), false);
+  assert.equal(matchesSearchQuery("international protection work", "Working with temporary protection"), false);
+  assert.ok(matchesSearchQuery("labor market access", "Labour Market Access Permission"));
+});

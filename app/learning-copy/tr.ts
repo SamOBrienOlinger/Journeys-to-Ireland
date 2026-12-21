@@ -2,6 +2,28 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "protectionGuidance": {
+    "temporary": {
+      "title": "Ukrayna’dan kaçanlar için geçici koruma",
+      "description": "İrlanda’da kimlerin başvurabileceğini ve ailenle birlikte hangi belgeleri sunman gerekebileceğini öğren.",
+    },
+    "renewal": {
+      "title": "Geçici koruma kapsamında IRP kartı yenileme",
+      "description": "İrlanda Oturum İzni (IRP) kartını 2028 için yenilemeden önce bu işleme özel formla ilgili 14 Aralık 2026 tarihli duyuruyu oku.",
+    },
+    "labour": {
+      "title": "Uluslararası koruma başvuru sahipleri için işgücü piyasasına erişim izni",
+      "description": "Başvurunun sonuçlanmasını mı bekliyorsun? Çalışabilmek için ne zaman izin başvurusunda bulunabileceğini, hangi belgelerin gerektiğini ve iznini nasıl yenileyeceğini öğren.",
+    },
+    "temporaryWork": {
+      "title": "Geçici koruma kapsamında çalışma",
+      "description": "İrlanda’da sana geçici koruma sağlandı mı? Çalışma hakkını işverene nasıl kanıtlayacağını ve nasıl PPS numarası alacağını öğren.",
+    },
+    "family": {
+      "title": "Uluslararası koruma alan kişiler için aile birleşimi",
+      "description": "Mülteci veya ikincil koruma statüsündeysen hangi aile üyelerinin yanına gelebileceğini, bekleme sürelerini, olası istisnaları ve nasıl başvuracağını öğren.",
+    },
+  },
   "movingGuide": {
     "title": "İrlanda’ya taşınmanı planla",
     "intro": "Citizens Information ile hazırlık, oturum, öğrenim ve günlük hizmetleri keşfet.",

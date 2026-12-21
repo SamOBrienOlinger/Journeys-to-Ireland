@@ -50,7 +50,7 @@ test("all ten questions render with both perspectives and original source links"
   const guide = await openLearningGuide(page);
   await expect(guide.locator("details")).toHaveCount(10);
   await expect(guide.getByRole("status")).toContainText("Showing 10 of 10");
-  await expect(page.locator(".resource-card")).toHaveCount(40);
+  await expect(page.locator(".resource-card")).toHaveCount(45);
   await expect(guide).toHaveCSS("border-top-style", "solid");
   for (const question of await guide.locator("details").all()) {
     await question.locator("summary").click();
@@ -101,7 +101,7 @@ test("search and topic filters combine and empty results can be cleared", async 
   await page.locator(".resource-result-heading").getByRole("button", { name: "Clear filters", exact: true }).click();
   await expect(search).toHaveValue("");
   await expect(guide.locator("details")).toHaveCount(10);
-  await expect(page.locator(".resource-card")).toHaveCount(40);
+  await expect(page.locator(".resource-card")).toHaveCount(45);
 });
 
 test("resource URL parameters initialise the guide without changing the source count", async ({ page }) => {

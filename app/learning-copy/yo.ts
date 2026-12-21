@@ -2,6 +2,28 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "protectionGuidance": {
+    "temporary": {
+      "title": "Ààbò ìgbà díẹ̀ fún àwọn tó ń sá kúrò ní Ukraine",
+      "description": "Ṣàyẹ̀wò ẹni tó lè béèrè fún ààbò yìí ní Ireland àti ẹ̀rí tí ìwọ àti ìdílé rẹ lè ní láti fi hàn."
+    },
+    "renewal": {
+      "title": "Ìsọ̀tun káàdì IRP fún àwọn tó ní ààbò ìgbà díẹ̀",
+      "description": "Kí o tó tún ìwé àṣẹ ìgbé ní Ireland (IRP) rẹ ṣe fún ọdún 2028, ka àkíyèsí ọjọ́ 14 Oṣù Kejìlá 2026 nípa fọ́ọ̀mù àkànṣe náà."
+    },
+    "labour": {
+      "title": "Àṣẹ láti wọ ọjà iṣẹ́ fún àwọn tó ń béèrè ààbò àgbáyé",
+      "description": "Ṣé o ń dúró de ìpinnu? Ṣàyẹ̀wò ìgbà tí o lè béèrè fún àṣẹ láti ṣiṣẹ́, àwọn ìwé tí o nílò àti bí o ṣe lè tún àṣẹ náà ṣe."
+    },
+    "temporaryWork": {
+      "title": "Ṣíṣiṣẹ́ lábẹ́ ààbò ìgbà díẹ̀",
+      "description": "Ṣé o ti gba ààbò ìgbà díẹ̀ ní Ireland? Wo bí o ṣe lè fi hàn agbanisíṣẹ́ pé o ní ẹ̀tọ́ láti ṣiṣẹ́ àti bí o ṣe lè gba nọ́ńbà PPS."
+    },
+    "family": {
+      "title": "Bí àwọn tó ti gba ààbò àgbáyé ṣe lè tún darapọ̀ mọ́ ìdílé wọn",
+      "description": "Tí o bá ní ipò olùsádi tàbí ààbò àfikún (subsidiary protection), ṣàyẹ̀wò ẹni tó lè wá bá ọ gbé, bí àkókò ìdúró ṣe gùn tó, àwọn ipò tí àwọn ìlànà kan lè má kàn ọ́ àti bí o ṣe lè fi ìwé ìbéèrè sílẹ̀."
+    }
+  },
   "movingGuide": {
     "title": "Ṣètò bí o ṣe máa ṣí lọ sí Ireland",
     "intro": "Ṣàyẹ̀wò ìmúrasílẹ̀, gbígbé, ẹ̀kọ́ àti àwọn iṣẹ́ ojoojúmọ́ pẹ̀lú Citizens Information.",

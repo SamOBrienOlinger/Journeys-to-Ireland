@@ -2,6 +2,28 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "protectionGuidance": {
+    "temporary": {
+      "title": "Libateli ya ntango moke mpo na bato oyo bazali kokima Ukraine",
+      "description": "Talá soki nani akoki kosɛnga libateli yango na Ireland mpe bilembeteli nini yo ná libota na yo bokoki kosengela kopesa."
+    },
+    "renewal": {
+      "title": "Kozongisa sika karte IRP mpo na bato oyo bazali na libateli ya ntango moke",
+      "description": "Liboso ya kozongisa sika ndingisa na yo ya kofanda na Ireland (IRP) mpo na 2028, tángá liyebisi ya mokolo ya 14 Desɛmbɛ 2026 oyo etali formilɛrɛ ya sipesiale."
+    },
+    "labour": {
+      "title": "Ndingisa ya kokɔta na zando ya mosala mpo na basɛngi ya libateli ya mokili mobimba",
+      "description": "Ozali kozela ekateli? Talá ntango nini okoki kosɛnga ndingisa ya kosala, mikanda nini osengeli kopesa mpe ndenge ya kozongisa ndingisa yango sika."
+    },
+    "temporaryWork": {
+      "title": "Kosala ntango ozali na libateli ya ntango moke",
+      "description": "Osilá kozwa libateli ya ntango moke na Ireland? Talá ndenge ya kolakisa patrɔ ete ozali na lotomo ya kosala mpe ndenge ya kozwa nimero PPS."
+    },
+    "family": {
+      "title": "Koyangana lisusu ya mabota ya bato oyo bazwi libateli ya mokili mobimba",
+      "description": "Soki ondimami lokola mokimi-mboka to ozwi libateli ya kobakisa (subsidiary protection), talá nani akoki koya kofanda na yo, ntango boni osengeli kozela, makambo oyo ekoki kosala ete masɛngami mosusu etalela yo te mpe ndenge ya kosɛnga."
+    }
+  },
   "movingGuide": {
     "title": "Bongisá kokende na yo na Ireland",
     "intro": "Talá komibongisa, kofanda, boyekoli mpe misala ya mokolo na mokolo elongo na Citizens Information.",

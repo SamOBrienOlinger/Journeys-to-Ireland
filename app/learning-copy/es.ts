@@ -1,6 +1,28 @@
 import type { LearningCopy } from './en';
 
 const copy = {
+  protectionGuidance: {
+    temporary: {
+      title: "Protección temporal para quienes huyen de Ucrania",
+      description: "Consulta quién puede solicitar protección temporal en Irlanda y qué justificantes pueden pedirte a ti y a tu familia.",
+    },
+    renewal: {
+      title: "Renovación de la tarjeta IRP con protección temporal",
+      description: "Antes de renovar tu permiso de residencia irlandés (IRP) para 2028, lee el aviso del 14 de diciembre de 2026 sobre el formulario específico para este trámite.",
+    },
+    labour: {
+      title: "Autorización de acceso al mercado laboral para solicitantes de protección internacional",
+      description: "¿Estás esperando una decisión? Consulta cuándo puedes solicitar autorización para trabajar, qué documentos necesitas y cómo renovarla.",
+    },
+    temporaryWork: {
+      title: "Trabajar con protección temporal",
+      description: "¿Ya te han concedido protección temporal en Irlanda? Consulta cómo demostrar a un empleador que tienes derecho a trabajar y cómo obtener un número PPS.",
+    },
+    family: {
+      title: "Reagrupación familiar para personas que han obtenido protección internacional",
+      description: "Si tienes el estatuto de refugiado o protección subsidiaria, consulta qué familiares pueden reunirse contigo, los plazos de espera, las posibles excepciones y cómo presentar la solicitud.",
+    },
+  },
   movingGuide: {
     title: "Planifica tu mudanza a Irlanda",
     intro: "Explora los preparativos, la residencia, los estudios y los servicios cotidianos con Citizens Information.",

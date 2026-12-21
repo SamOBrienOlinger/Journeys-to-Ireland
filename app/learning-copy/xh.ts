@@ -1,6 +1,28 @@
 import type { LearningCopy } from "./en";
 
 const copy = {
+  protectionGuidance: {
+    temporary: {
+      title: "Ukhuseleko lwethutyana kubantu ababaleka eUkraine",
+      description: "Jonga ukuba ngubani onokufaka isicelo eIreland nokuba bubuphi ubungqina eninokufuneka nibunike wena nosapho lwakho."
+    },
+    renewal: {
+      title: "Ukuhlaziya ikhadi le-IRP xa unokhuseleko lwethutyana",
+      description: "Ngaphambi kokuba uhlaziye imvume yakho yokuhlala eIreland (IRP) yowama-2028, funda isaziso somhla we-14 kuDisemba 2026 esimalunga nefomu ekhethekileyo."
+    },
+    labour: {
+      title: "Imvume yokungena kwimarike yezabasebenzi kubantu abafaka izicelo zokhuseleko lwamazwe ngamazwe",
+      description: "Usalinde isigqibo? Jonga ukuba ungasifaka nini isicelo semvume yokusebenza, ngawaphi amaxwebhu owafunayo nokuba ungayihlaziya njani loo mvume."
+    },
+    temporaryWork: {
+      title: "Ukusebenza xa unokhuseleko lwethutyana",
+      description: "Ngaba sele ulufumene ukhuseleko lwethutyana eIreland? Jonga indlela yokubonisa umqeshi ukuba uvumelekile ukusebenza nendlela yokufumana inombolo ye-PPS."
+    },
+    family: {
+      title: "Ukumanyana kwakhona neentsapho kubantu abafumene ukhuseleko lwamazwe ngamazwe",
+      description: "Ukuba wamkelwe njengembacu okanye ufumene ukhuseleko olongezelelweyo (subsidiary protection), jonga ukuba ngubani onokuza kuhlala nawe, ixesha lokulinda, iimeko onokuxolelwa kuzo kweminye imiqathango nendlela yokufaka isicelo."
+    }
+  },
   movingGuide: {
     title: "Cwangcisa ukufudukela kwakho eIreland",
     intro: "Funda ngokulungiselela, ukuhlala, ukufunda neenkonzo zemihla ngemihla ngeCitizens Information.",

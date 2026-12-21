@@ -181,7 +181,7 @@ test("lower section links retain their destinations and keyboard navigation thro
   }
   await expect(page.locator("#official-guidance .source-method-link")).toHaveAttribute("href", "about/?lang=en#source-method");
   const sources = page.locator("#official-guidance .source-list > a");
-  await expect(sources).toHaveCount(5);
+  await expect(sources).toHaveCount(10);
   for (const source of await sources.all()) {
     await expect(source).toHaveAttribute("href", /^https:\/\//);
     await expect(source).toHaveAttribute("target", "_blank");

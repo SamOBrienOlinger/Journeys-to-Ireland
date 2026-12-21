@@ -35,7 +35,7 @@ export function ImmigrationQuestionsPanel({ topic, query, language }: Props) {
         <p className="eyebrow">Understanding immigration and inclusion</p>
         <p>A practical guide for people who have moved to Ireland, neighbours, employers, community groups and service providers. Open a question for an explanation, both perspectives and original sources.</p>
         <p className="immigration-questions-scope">These are selected learning themes, not a statistical ranking of the most common misunderstandings. This guide covers the Republic of Ireland, not Northern Ireland, and is not an eligibility assessment or legal advice.</p>
-        <p className="immigration-questions-meta">Content reviewed: <time dateTime={immigrationQuestionsReviewed}>2 November 2026</time>. Rules can change; check the linked guidance for a real situation.</p>
+        <p className="immigration-questions-meta">Guide reviewed on <time dateTime={immigrationQuestionsReviewed}>2 November 2026</time>. We updated the guidance in questions 1–3 on <time dateTime="2026-12-21">21 December 2026</time>. Check the linked sources for current rules.</p>
         {language !== "en" && <p className="immigration-questions-language" role="note">This new guide is currently available in English. Some linked sources offer other languages. The rest of the Information Hub remains in your selected language.</p>}
       </header>
       <p className="immigration-questions-count" role="status">Showing {questions.length} of {immigrationQuestions.length} learning questions. The search and topic filters above also apply to this guide.</p>

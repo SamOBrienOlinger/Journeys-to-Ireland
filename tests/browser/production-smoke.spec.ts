@@ -1,3 +1,4 @@
+import { protectionUrls } from "../../app/protection-guidance";
 import { expect, test } from "@playwright/test";
 import { stepsByRoute } from "../../app/journey-data";
 
@@ -37,7 +38,20 @@ test("homepage, Information Hub and Elena explanation render from root-path modu
       await expect(hero).toHaveAttribute("src", "images/ireland-rural-dublin-hero.webp");
       await expect.poll(() => hero.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
     }
-    if (selector === ".resource-card") await expect(page.locator(selector)).toHaveCount(40);
+    if (selector === ".resource-card") {
+      // A pull request's live check runs against the previously published site.
+      // Preview and post-deployment checks must see the new sources.
+      if (process.env.TEST_BASE_URL && process.env.GITHUB_EVENT_NAME === "pull_request") {
+        const publishedCount = await page.locator(selector).count();
+        expect(publishedCount).toBeGreaterThanOrEqual(40);
+        await expect(page.locator(".result-count")).toHaveText("Showing " + publishedCount + " resources");
+      } else {
+        await expect(page.locator(selector)).toHaveCount(45);
+        for (const url of Object.values(protectionUrls)) {
+          await expect(page.locator(`.resource-card a[href="${url}"]`)).toHaveCount(1);
+        }
+      }
+    }
     if (selector === "#explanation-title") await expect(page.locator(selector)).toHaveText(stepsByRoute["eu-mobility"][2].title);
   }
   expect(errors).toEqual([]);
