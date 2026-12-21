@@ -62,8 +62,18 @@ function notVerified(
   return { url, publisher, scope, status: "not-verified", note };
 }
 
+export const equalStatusSource: SourceVerification = {
+  url: "https://www.workplacerelations.ie/en/what_you_should_know/equal-status-and-employment-equality/equal-status/",
+  publisher: wrc,
+  scope: "equality",
+  checkedAt: "2026-12-21",
+  status: "retrieved",
+  note: "Covers discrimination in accommodation, written notification, the ES1 form and time limits for Equal Status complaints.",
+};
+
 /** Maintainer evidence log; notes describe the limited scope of each check. */
 export const sourceVerificationLog: readonly SourceVerification[] = [
+  equalStatusSource,
   ...movingGuideDefinitions.map(({ href, scope }) => notVerified(
     href,
     citizensInformation,

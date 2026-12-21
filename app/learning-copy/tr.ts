@@ -106,6 +106,8 @@ const copy: LearningCopy = {
   "professionalTitle": "Hemşirelik ve ebelik mesleki kaydı",
   "professionalDescription": "Mesleki yeterliliğini AB dışında edinmiş hemşire ve ebeler için: ilgili göçmenlik gereklilikleriyle birlikte NMBI nezdinde yeterliliklerin tanınmasını ve mesleki kaydı kontrol et.",
   "professionalAction": "Bu hemşirelik işi için mesleki kayıt adımlarını kontrol et.",
+  "housingComplaintTitle": "Konut kiralamada ayrımcılık şikâyetleri",
+  "housingComplaintDescription": "WRC, ev sahibine yazılı bildirimin nasıl yapılacağını, Eşit Statü Yasaları (Equal Status Acts) kapsamında ne zaman şikâyette bulunulabileceğini ve geçerli süreleri açıklar.",
   "taxTitle": "İlk işini vergi için kaydettirme",
   "taxDescription": "İrlanda’da ilk işine başlayanlar için: Revenue, PPS numarası ve myAccount kullanarak işin nasıl kaydettirileceğini ve bunun acil vergi uygulamasından (emergency tax) kaçınmaya nasıl yardımcı olduğunu açıklar.",
   "taxAction": "İşe başlamaya hazırlanırken Revenue’nun ilk iş kaydı adımlarını kontrol et.",

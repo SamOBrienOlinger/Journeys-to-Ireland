@@ -106,6 +106,8 @@ const copy: LearningCopy = {
   "professionalTitle": "Ìforúkọsílẹ̀ iṣẹ́ nọ́ọ̀sì àti agbẹ̀bí",
   "professionalDescription": "Fún nọ́ọ̀sì àti agbẹ̀bí tí wọ́n gba ìwé ẹ̀rí ní òde EU: ṣàyẹ̀wò ìfọwọ́sí ìwé ẹ̀rí àti ìforúkọsílẹ̀ iṣẹ́ pẹ̀lú NMBI, pẹ̀lú àwọn ohun tí ètò ìṣílọ béèrè.",
   "professionalAction": "Ṣàyẹ̀wò àwọn ìgbésẹ̀ ìforúkọsílẹ̀ iṣẹ́ fún ipò nọ́ọ̀sì yìí.",
+  "housingComplaintTitle": "Ìfẹ̀sùn ìyàtọ̀ sí ènìyàn nípa yíya ilé",
+  "housingComplaintDescription": "WRC ṣàlàyé bí o ṣe lè fi ìwé sọ fún onílé, ìgbà tí o lè fi ẹ̀sùn kan lábẹ́ àwọn òfin Equal Status àti àwọn àkókò tí o gbọ́dọ̀ tẹ̀ lé.",
   "taxTitle": "Fíforúkọsílẹ̀ iṣẹ́ àkọ́kọ́ rẹ fún owó orí",
   "taxDescription": "Fún àwọn tó ń bẹ̀rẹ̀ iṣẹ́ àkọ́kọ́ wọn ní Ireland: Revenue ṣàlàyé bí a ṣe ń forúkọ iṣẹ́ sílẹ̀ pẹ̀lú nọ́ńbà PPS àti myAccount, àti bí èyí ṣe ń ṣèrànwọ́ láti yàgò fún owó orí pàjáwìrì.",
   "taxAction": "Ṣàyẹ̀wò àwọn ìgbésẹ̀ Revenue fún ìforúkọsílẹ̀ iṣẹ́ àkọ́kọ́ nígbà tí o ń múra láti bẹ̀rẹ̀ iṣẹ́.",

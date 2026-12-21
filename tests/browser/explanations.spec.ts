@@ -43,3 +43,13 @@ test("shared explanations retain language and provide useful invalid-link recove
   await expect(page.locator(".explanation-empty").getByRole("link", { name: "Search", exact: true })).toBeVisible();
   await expect(page.locator(".explanation-article")).toHaveCount(0);
 });
+
+test("Elena’s shared housing explanation pairs IHREC housing rights with WRC complaint steps", async ({ page }) => {
+  await page.goto("./explanations/?character=elena&stage=4&lang=en");
+  await expect(page.locator(".insight-source-link")).toHaveAttribute("href", "https://www.ihrec.ie/your-rights/race/housing");
+  const card = page.locator(".stage-practical-resources .learning-resource-card");
+  await expect(card).toHaveCount(1);
+  await expect(card.getByRole("heading")).toHaveText("Housing discrimination complaints");
+  await expect(card.getByRole("link")).toHaveAttribute("href", "https://www.workplacerelations.ie/en/what_you_should_know/equal-status-and-employment-equality/equal-status/");
+  await expect(page.locator(".journey-insight")).not.toContainText("Revenue");
+});

@@ -106,6 +106,8 @@ const copy: LearningCopy = {
   "professionalTitle": "Usajili wa uuguzi na ukunga",
   "professionalDescription": "Kwa wauguzi na wakunga waliohitimu nje ya EU: hakikisha utambuzi wa sifa na usajili wa kitaaluma na NMBI, pamoja na masharti husika ya uhamiaji.",
   "professionalAction": "Angalia hatua za usajili wa kitaaluma kwa kazi hii ya uuguzi.",
+  "housingComplaintTitle": "Malalamiko kuhusu ubaguzi katika upangishaji wa nyumba",
+  "housingComplaintDescription": "WRC inaeleza jinsi ya kumjulisha mwenye nyumba kwa maandishi, wakati wa kuwasilisha malalamiko chini ya sheria za usawa (Equal Status Acts) na muda unaoruhusiwa.",
   "taxTitle": "Kusajili kazi yako ya kwanza kwa kodi",
   "taxDescription": "Kwa watu wanaoanza kazi yao ya kwanza nchini Ireland: Revenue inaelezea jinsi ya kusajili kazi kwa kutumia nambari ya PPS na myAccount, na jinsi hii inavyosaidia kuepuka kodi ya dharura.",
   "taxAction": "Angalia hatua za Revenue za kusajili kazi ya kwanza unapojiandaa kuanza kazi.",

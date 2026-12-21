@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "Beroepsregistratie voor verpleegkundigen en verloskundigen",
   professionalDescription: "Voor verpleegkundigen en verloskundigen die hun beroepskwalificatie buiten de EU hebben behaald: controleer de erkenning van kwalificaties en de beroepsregistratie bij NMBI, naast de toepasselijke immigratievoorwaarden.",
   professionalAction: "Controleer de stappen voor beroepsregistratie voor deze verpleegkundige functie.",
+  housingComplaintTitle: "Een klacht over discriminatie bij woningverhuur",
+  housingComplaintDescription: "De WRC legt uit hoe je de verhuurder schriftelijk op de hoogte brengt, wanneer je een klacht kunt indienen op grond van de Equal Status Acts en welke termijnen gelden.",
   taxTitle: "Je eerste baan aanmelden voor de belasting",
   taxDescription: "Voor mensen die aan hun eerste baan in Ierland beginnen: Revenue legt uit hoe je de baan registreert met een PPS-nummer en myAccount, en hoe dit helpt voorkomen dat belasting tegen het noodtarief wordt ingehouden.",
   taxAction: "Bekijk de stappen van Revenue voor het registreren van een eerste baan wanneer je je voorbereidt om te gaan werken.",

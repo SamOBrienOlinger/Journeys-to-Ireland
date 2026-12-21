@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "Ukubhaliswa kwabongikazi nababelekisi",
   professionalDescription: "Kubongikazi nababelekisi abafumene iziqinisekiso zabo ngaphandle kwe-EU: hlola ukwamkelwa kweziqinisekiso nokubhaliswa njengengcali kwi-NMBI, kunye neemfuno ezifanelekileyo zokufudukela kweli lizwe.",
   professionalAction: "Hlola amanyathelo okubhaliswa njengengcali afunekayo kulo msebenzi wobongikazi.",
+  housingComplaintTitle: "Izikhalazo ngocalucalulo ekuqeshweni kwendlu",
+  housingComplaintDescription: "I-WRC icacisa indlela yokwazisa umnini-ndlu ngembalelwano, ixesha lokufaka isikhalazo phantsi kwemithetho ye-Equal Status kunye nemida yexesha esebenzayo.",
   taxTitle: "Ukubhalisa umsebenzi wakho wokuqala ngeenjongo zerhafu",
   taxDescription: "Kubantu abaqala umsebenzi wabo wokuqala eIreland: iRevenue ichaza indlela yokubhalisa umsebenzi usebenzisa inombolo ye-PPS ne-myAccount, nendlela oku kunceda ngayo ukuphepha irhafu yongxamiseko.",
   taxAction: "Hlola amanyathelo eRevenue okubhalisa umsebenzi wokuqala xa ulungiselela ukuqala umsebenzi.",

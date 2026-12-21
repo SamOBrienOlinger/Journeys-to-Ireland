@@ -63,6 +63,8 @@ const copy = {
   professionalTitle: "护士和助产士注册",
   professionalDescription: "面向在欧盟以外取得资格的护士和助产士：请向 NMBI 核实资格认可和专业注册要求，同时检查相关移民要求。",
   professionalAction: "查看这一护理岗位所需的专业注册步骤。",
+  housingComplaintTitle: "住房歧视投诉",
+  housingComplaintDescription: "工作场所关系委员会（WRC）说明了如何书面通知房东、何时可以依据《平等地位法》提出投诉，以及相关时限。",
   taxTitle: "首次就业的税务登记",
   taxDescription: "面向即将在爱尔兰开始第一份工作的人：爱尔兰税务局（Revenue）说明如何使用 PPS 号码和 myAccount 登记这份工作，以及这如何有助于避免被征收紧急税。",
   taxAction: "准备开始工作时，请查看爱尔兰税务局（Revenue）的首次就业登记步骤。",

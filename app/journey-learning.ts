@@ -1,5 +1,6 @@
 import type { Character, RouteKey, Step } from "./journey-data";
 import type { InsightKey, LearningCopy } from "./learning-copy/en";
+import { equalStatusSource } from "./source-info.ts";
 
 type FiveInsights = readonly [InsightKey, InsightKey, InsightKey, InsightKey, InsightKey];
 export const insightKeysByRoute: Record<RouteKey, FiveInsights> = {
@@ -49,6 +50,27 @@ export function practicalResourcesForCharacter(character: Pick<Character, "id" |
   return resources.filter((resource) => resource.href === practicalResourceUrls.nursing
     ? character.id === "priya"
     : ["critical", "general", "eu-mobility"].includes(character.route));
+}
+
+export type StageResource = Omit<LearningResource, "topic">;
+
+export function practicalResourcesForStage(
+  character: Pick<Character, "id" | "route">, index: number, copy: LearningCopy,
+): StageResource[] {
+  // On the EU route, starting work precedes the housing decision by one stage.
+  const euRoute = character.route === "eu-mobility";
+  if (euRoute && index === 3) {
+    return [{
+      title: copy.housingComplaintTitle,
+      description: copy.housingComplaintDescription,
+      href: equalStatusSource.url,
+      organisation: equalStatusSource.publisher,
+    }];
+  }
+  const taxIndex = euRoute ? 2 : 3;
+  return practicalResourcesForCharacter(character, copy).filter(({ href }) =>
+    (href === practicalResourceUrls.nursing && index === 0) ||
+    (href === practicalResourceUrls.tax && index === taxIndex));
 }
 
 export function guidanceForRecap(decisions: RecapDecision[]): RecapDecision[] {

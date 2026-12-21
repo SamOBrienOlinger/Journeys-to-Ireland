@@ -9,10 +9,10 @@ import { journeyRefinementsCopy } from "./journey-refinements-copy";
 import { languageHref } from "./url-state";
 import {
   buildJourneyRecap, guidanceForRecap, insightKeysByRoute,
-  practicalResourcesForCharacter, takeawaysForRecap, type LearningResource,
+  practicalResourcesForCharacter, practicalResourcesForStage, takeawaysForRecap, type StageResource,
 } from "./journey-learning";
 
-function PracticalCard({ resource, language }: { resource: Pick<LearningResource, "title" | "description" | "href" | "organisation">; language: Language }) {
+function PracticalCard({ resource, language }: { resource: StageResource; language: Language }) {
   const copy = learningCopy(language);
   return <article className="learning-resource-card">
     <h4>{resource.title}</h4><p>{resource.description}</p>
@@ -24,8 +24,7 @@ function PracticalCard({ resource, language }: { resource: Pick<LearningResource
 export function JourneyInsight({ character, step, index, language }: { character: Character; step: Step; index: number; language: Language }) {
   const copy = learningCopy(language);
   const insight = copy.insights[insightKeysByRoute[character.route][index]];
-  const practical = practicalResourcesForCharacter(character, copy).filter((resource) =>
-    resource.organisation.includes("NMBI") ? index === 0 : index === 3);
+  const practical = practicalResourcesForStage(character, index, copy);
   return <section className="journey-insight" aria-labelledby="insight-title">
     <div className="insight-heading"><BookOpen size={19} aria-hidden="true" /><h3 id="insight-title">{copy.misunderstanding}</h3></div>
     <p>{insight.explanation}</p>
