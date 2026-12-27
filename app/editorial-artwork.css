@@ -7,16 +7,10 @@
   height: auto;
   border-radius: 12px;
 }
-.editorial-artwork--orientation {
-  grid-column: 1 / -1;
-  width: min(100%, 420px);
-  justify-self: start;
+.editorial-artwork--topic {
+  width: min(100%, 480px);
+  justify-self: center;
   object-fit: contain;
-}
-.editorial-artwork--resource {
-  width: 100%;
-  object-fit: contain;
-  margin-block: 0 12px;
 }
 .editorial-artwork--reflection {
   width: min(100%, 400px);

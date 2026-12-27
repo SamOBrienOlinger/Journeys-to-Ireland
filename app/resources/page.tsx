@@ -31,7 +31,7 @@ import { readResourceFilters, resourceFiltersUrl, resourceTopicIds, type Resourc
 import "./resources.css";
 import "../editorial-artwork.css";
 import { EditorialIllustration } from "../editorial-illustration";
-import { illustrations } from "../illustrations";
+import { resourceTopicArt } from "../illustrations";
 
 type Topic = ResourceTopic;
 
@@ -42,7 +42,6 @@ const topicIcons = {
 };
 
 const overviewUrl = movingGuideDefinitions.find(({ id }) => id === "overview")!.href;
-const settlingGuideUrl = movingGuideDefinitions.find(({ id }) => id === "settling")!.href;
 const beforeArrivalUrl = movingGuideDefinitions.find(({ id }) => id === "beforeArrival")!.href;
 
 export const resources = [
@@ -174,7 +173,9 @@ export default function ResourcesPage() {
   const topicLabels = useMemo(() => ({
     ...topicCopy[language], arrival: learning.movingGuide.arrivalTopic,
   }), [language, learning]);
-  const [{ topic, query }, setFilters] = useState<ResourceFilters>({ topic: "all", query: "" });
+  const [filters, setFilters] = useState<ResourceFilters | null>(null);
+  const { topic, query } = filters ?? { topic: "all", query: "" };
+  const filtersReady = filters !== null;
   const queryEditing = useRef(false);
   const searchInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -189,6 +190,12 @@ export default function ResourcesPage() {
       window.removeEventListener("popstate", restoreFilters);
     };
   }, []);
+  // Follow links to the results once the requested filters have been applied.
+  useEffect(() => {
+    if (filtersReady && window.location.hash === "#resource-browser") {
+      document.getElementById("resource-browser")?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [filtersReady]);
   const updateFilters = (next: ResourceFilters, replace = false) => {
     setFilters(next);
     const href = resourceFiltersUrl(window.location.href, next);
@@ -231,6 +238,21 @@ export default function ResourcesPage() {
       <p className="eyebrow">{r.eyebrow}</p><h1 id="resources-title" tabIndex={-1}>{r.title}</h1><p>{r.intro}</p>
     </header>
 
+    <section className="hub-orientation" aria-labelledby="moving-guide-title">
+      <div className="moving-guide-intro" id="moving-to-ireland">
+        <div><p className="eyebrow"><bdi>Citizens Information</bdi></p><h2 id="moving-guide-title">{learning.movingGuide.title}</h2><p>{learning.movingGuide.intro}</p></div>
+        <div className="moving-guide-actions">
+          <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
+          <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
+        </div>
+      </div>
+      <details className="first-week-checklist">
+        <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+        <div className="first-week-content"><p>{r.weekIntro}</p><ul>{r.questions.map((question)=><li key={question}>{question}</li>)}</ul></div>
+      </details>
+      <ImmigrationQuestionsPanel topic={topic} query={query} language={language} />
+    </section>
+
     <section className="resource-browser" id="resource-browser" aria-labelledby="resource-browser-title">
       <div className="resource-controls">
         <h2 className="sr-only" id="resource-browser-title">{r.trusted}</h2>
@@ -250,8 +272,12 @@ export default function ResourcesPage() {
         <button type="button" aria-pressed={topic === id} className={topic === id ? "active" : ""} onClick={() => selectTopic(id)} key={id}>{topicLabels[id]}</button>
       ))}</div>
       <div className="resource-result-heading">
-        <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
-        {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
+        <EditorialIllustration artwork={resourceTopicArt[topic]} rootPrefix="../" className="editorial-artwork--topic" />
+        <div className="resource-topic-summary">
+          <h2>{topicLabels[topic]}</h2>
+          <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
+          {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
+        </div>
       </div>
       {resultCount ? <div className="resource-grid">
         {filtered.map((item) => {
@@ -263,7 +289,6 @@ export default function ResourcesPage() {
             </div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            {topic === "daily-life" && !query.trim() && item.href === settlingGuideUrl ? <EditorialIllustration artwork={illustrations.corkRiverLee} rootPrefix="../" className="editorial-artwork--resource" /> : null}
             <SourceDetails href={item.href} language={language} publisher={item.organisation} compact />
             <a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a>
           </article>;
@@ -277,21 +302,6 @@ export default function ResourcesPage() {
     </section>
 
     <InlineBackToTop language={language} />
-    <section className="hub-orientation" aria-labelledby="moving-guide-title">
-      <div className="moving-guide-intro" id="moving-to-ireland">
-        <div><p className="eyebrow"><bdi>Citizens Information</bdi></p><h2 id="moving-guide-title">{learning.movingGuide.title}</h2><p>{learning.movingGuide.intro}</p></div>
-        <div className="moving-guide-actions">
-          <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
-          <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
-        </div>
-        {topic === "all" && !query.trim() ? <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" /> : null}
-      </div>
-      <details className="first-week-checklist">
-        <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
-        <div className="first-week-content"><p>{r.weekIntro}</p><ul>{r.questions.map((question)=><li key={question}>{question}</li>)}</ul></div>
-      </details>
-      <ImmigrationQuestionsPanel topic={topic} query={query} language={language} />
-    </section>
 
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="resources" /><p><a href="https://www.socialfabricsoftware.com/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;

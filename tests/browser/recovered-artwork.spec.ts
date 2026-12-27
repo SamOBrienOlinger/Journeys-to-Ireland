@@ -1,5 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
-import { illustrations, chapterIllustration, portraitIllustration } from "../../app/illustrations";
+import { illustrations, chapterIllustration, portraitIllustration, resourceTopicArt } from "../../app/illustrations";
+import { resourceTopicIds } from "../../app/resources/query-state";
 import { characters } from "../../app/journey-data";
 
 const retained = Object.values(illustrations).filter(asset => asset !== illustrations.hero);
@@ -71,31 +72,47 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
     await page.goto("./resources/?lang=en");
-    const orientation = page.locator("#moving-to-ireland .editorial-artwork--orientation");
-    await expect(orientation).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
-    await expectContextualImage(orientation);
-    await expect(orientation).toHaveAttribute("data-illustration-collection", "places");
+    const artwork = page.locator(".resource-result-heading .editorial-artwork--topic");
+    await expect(artwork).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
+    await expectContextualImage(artwork);
     if (viewport.width <= 760) await page.locator(".topic-picker select").selectOption("daily-life");
     else await page.getByRole("button", { name: "Daily life", exact: true }).click();
-    await expect(orientation).toHaveCount(0);
-    const settling = page.locator(".resource-card").filter({ has: page.getByRole("heading", { name: "Coming to live in Ireland", exact: true }) });
-    const cork = settling.locator(".editorial-artwork--resource");
-    await expect(cork).toHaveAttribute("src", "../" + illustrations.corkRiverLee.src);
-    await expectContextualImage(cork);
-    await expect(page.locator("img[src*='irish-village'], img[src*='dublin-bus'], " + retiredSelector)).toHaveCount(0);
-    if (viewport.width <= 760) await page.locator(".topic-picker select").selectOption("rights");
-    else await page.getByRole("button", { name: "Rights and advice", exact: true }).click();
-    await expect(cork).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Coming to live in Ireland", exact: true })).toBeVisible();
+    await expect(artwork).toHaveAttribute("src", "../" + illustrations.corkRiverLee.src);
+    await expectContextualImage(artwork);
+    await expect(page.locator(".resource-card img")).toHaveCount(0);
+    await page.getByRole("searchbox").fill("Coming to live in Ireland");
+    await expect(page.locator(".resource-card")).not.toHaveCount(0);
+    await expect(artwork).toHaveAttribute("src", "../" + illustrations.corkRiverLee.src);
+    await expect(page.locator(".resource-card img")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   });
 }
+
+test("each resource topic has one distinct illustration immediately above its uniform cards", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./resources/?lang=en");
+  const sources = new Set<string>();
+  for (const topic of resourceTopicIds) {
+    await page.locator(".topic-picker select").selectOption(topic);
+    const image = page.locator(".resource-result-heading img");
+    const src = "../" + resourceTopicArt[topic].src;
+    await expect(image).toHaveAttribute("src", src);
+    await expectContextualImage(image);
+    await expect(page.locator("main > section img")).toHaveCount(1);
+    await expect(page.locator(".resource-result-heading + .resource-grid .resource-card")).not.toHaveCount(0);
+    await expect(page.locator(".resource-card img")).toHaveCount(0);
+    sources.add(src);
+  }
+  expect(sources.size).toBe(resourceTopicIds.length);
+});
 
 test("contextual artwork remains decorative and reflows in RTL at enlarged text size", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./resources/?lang=ar");
   await expect(page.locator("main")).toHaveAttribute("dir", "rtl");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-  const image = page.locator("#moving-to-ireland .editorial-artwork--orientation");
+  const image = page.locator(".resource-result-heading .editorial-artwork--topic");
   await expectContextualImage(image);
   await expect(image).not.toHaveAttribute("tabindex", /.+/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);

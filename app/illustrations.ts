@@ -1,3 +1,4 @@
+import type { ResourceTopic } from "./resources/query-state";
 import type { RouteKey } from "./journey-data";
 
 export type IllustrationCollection = "people" | "places" | "experiences";
@@ -22,7 +23,26 @@ export const illustrations = {
   prepare: { collection: "experiences", src: "images/chapters/prepare.webp", width: 1200, height: 800, position: "50% 57%" },
   travel: { collection: "experiences", src: "images/chapters/travel.webp", width: 1200, height: 800, position: "50% 48%" },
   arrive: { collection: "experiences", src: "images/chapters/arrive.webp", width: 1200, height: 800, position: "50% 55%" },
+  immigration: { collection: "experiences", src: "images/topics/immigration.webp", width: 640, height: 360 },
+  protection: { collection: "experiences", src: "images/topics/protection.webp", width: 640, height: 360 },
+  work: { collection: "experiences", src: "images/topics/work.webp", width: 640, height: 360 },
+  study: { collection: "experiences", src: "images/topics/study.webp", width: 640, height: 360 },
+  family: { collection: "experiences", src: "images/topics/family.webp", width: 640, height: 360 },
+  rights: { collection: "experiences", src: "images/topics/rights.webp", width: 640, height: 360 },
 } as const satisfies Record<string, Illustration>;
+
+// A topic owns its illustration, so searching or reordering cards never changes the scene.
+export const resourceTopicArt = {
+  all: illustrations.oconnellStreet,
+  arrival: illustrations.arrive,
+  immigration: illustrations.immigration,
+  protection: illustrations.protection,
+  work: illustrations.work,
+  study: illustrations.study,
+  "daily-life": illustrations.corkRiverLee,
+  family: illustrations.family,
+  rights: illustrations.rights,
+} as const satisfies Record<ResourceTopic, Illustration>;
 
 export function portraitIllustration(id: string): Illustration {
   return { collection: "people", src: `images/characters/${id}.webp`, width: 320, height: 320 };
