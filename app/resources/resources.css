@@ -4,8 +4,16 @@
 .resources-page .resource-search:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
 .resources-page .resource-search input { font-size: 1rem; }
 .resources-page .topic-tabs { margin-block-start: 18px; }
-.resource-result-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px; min-height: 44px; }
-.resource-result-heading .result-count { margin: 0; font-size: .86rem; }
+.resource-result-heading {
+  display: grid;
+  grid-template-columns: min(32%, 304px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  margin-block: 22px;
+}
+.resource-topic-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; overflow-wrap: anywhere; }
+.resource-topic-summary h2 { flex-basis: 100%; margin: 0; color: var(--maroon-dark); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; }
+.resource-result-heading .result-count { margin: 0; font-size: .9rem; }
 .resource-clear { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px; border: 0; background: none; color: var(--maroon-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .resources-page .resource-card { min-height: 0; padding: 20px; }
 .resource-card-topic { display: flex; gap: 9px; align-items: center; margin-block-end: 8px; }
@@ -26,15 +34,6 @@
 .hub-orientation .moving-guide-intro { margin-block-end: 18px; padding: 22px; gap: 20px; }
 .hub-orientation .moving-guide-intro h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
 .hub-orientation .moving-guide-intro p { font-size: .9rem; }
-@media (min-width: 761px) {
-  .hub-orientation .moving-guide-intro { grid-template-columns: minmax(0, 1fr) min(38%, 420px); }
-  .hub-orientation .moving-guide-intro > div:first-child { align-self: end; }
-  .hub-orientation .moving-guide-actions { flex-flow: row wrap; max-width: none; align-self: start; }
-  .hub-orientation .editorial-artwork--orientation { grid-column: 2; grid-row: 1 / 3; }
-}
-@media (max-width: 760px) {
-  .hub-orientation .moving-guide-intro { grid-template-columns: minmax(0, 1fr); }
-}
 .hub-orientation .first-week-checklist { display: block; max-width: none; padding: 0 18px; border: 1px solid #bfdad4; border-radius: 12px; }
 .first-week-checklist > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding-block: 14px; color: var(--maroon-dark); font-size: 1rem; font-weight: 700; cursor: pointer; list-style: none; }
 .first-week-checklist > summary::-webkit-details-marker { display: none; }
@@ -50,6 +49,8 @@
 .resources-page :is(.resource-clear, .topic-tabs button, .first-week-checklist > summary, .hub-source-method > summary, .immigration-questions-summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 5px; }
 @media (max-width: 640px) {
   .resources-page .resource-browser { padding: 22px 18px 24px; }
+  .resource-result-heading { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-block: 18px; }
+  .resource-topic-summary { justify-content: space-between; gap: 6px 12px; }
   .resources-page .resource-card { padding: 18px; }
   .hub-orientation { padding: 22px 18px 0; }
   .hub-orientation .moving-guide-intro { padding: 18px; }

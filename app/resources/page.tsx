@@ -31,7 +31,7 @@ import { readResourceFilters, resourceFiltersUrl, resourceTopicIds, type Resourc
 import "./resources.css";
 import "../editorial-artwork.css";
 import { EditorialIllustration } from "../editorial-illustration";
-import { illustrations } from "../illustrations";
+import { resourceTopicArt } from "../illustrations";
 
 type Topic = ResourceTopic;
 
@@ -245,7 +245,6 @@ export default function ResourcesPage() {
           <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
           <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
         </div>
-        <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" />
       </div>
       <details className="first-week-checklist">
         <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
@@ -273,8 +272,12 @@ export default function ResourcesPage() {
         <button type="button" aria-pressed={topic === id} className={topic === id ? "active" : ""} onClick={() => selectTopic(id)} key={id}>{topicLabels[id]}</button>
       ))}</div>
       <div className="resource-result-heading">
-        <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
-        {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
+        <EditorialIllustration artwork={resourceTopicArt[topic]} rootPrefix="../" className="editorial-artwork--topic" />
+        <div className="resource-topic-summary">
+          <h2>{topicLabels[topic]}</h2>
+          <p className="result-count" role="status" aria-live="polite" aria-atomic="true">{r.showing} {resultCount} {resultCount === 1 ? r.resource : r.resources}</p>
+          {(query || topic !== "all") && <button className="resource-clear" type="button" onClick={clearFilters}><X size={16} aria-hidden="true" />{r.clear}</button>}
+        </div>
       </div>
       {resultCount ? <div className="resource-grid">
         {filtered.map((item) => {

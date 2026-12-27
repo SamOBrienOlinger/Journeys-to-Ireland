@@ -13,9 +13,9 @@ The project uses a warm, textured painterly editorial style to support understan
 | Asset | Purpose and placement |
 | --- | --- |
 | `ireland-rural-dublin-hero.webp` | Landing-page identity and orientation; retain established responsive treatment |
-| `recovered/oconnell-street.webp` | Information Hub moving guide, across all topics and searches |
+| `recovered/oconnell-street.webp` | All information, above the Information Hub results |
 | `recovered/hapenny-bridge.webp` | Journey completion, after the educational recap; a transition metaphor, never a successful immigration outcome |
-| `recovered/cork-river-lee.webp` | Reserved for a future section about Cork or regional life |
+| `recovered/cork-river-lee.webp` | Daily life, above the Information Hub results |
 | `recovered/irish-village.webp` | Reserved for a future, specific community or regional resource; not a generic filler image |
 
 **Expansion briefs:** urban and regional towns, local streets and public spaces, community centres, libraries and neighbourhoods. Show Ireland beyond Dublin; include ordinary weather, realistic buildings and inclusive public spaces. Check recognizable settings for accuracy; avoid presenting fictional locations as official service buildings.
@@ -38,6 +38,24 @@ The former community-courtyard illustration has been removed. The route-aware re
 2. Workplace equality and housing enquiries — Elena. Show ordinary work/housing settings, not stereotypical harassment scenes or an assured resolution.
 3. Private communication and independent specialist support — Leila. Restrained, non-graphic, trauma-informed surroundings without exposing identifying details or implying one prescribed safe action.
 4. Employment, study, health, housing, transport and community participation — reusable editorial situations paired with relevant narrative or practical guidance.
+
+## Information Hub topic illustrations
+
+The moving guide sits directly below the page header. Each topic has one illustration between the filters and the resource grid. Searching within a topic leaves that illustration in place. The topic heading and count are translated. Individual resource cards share the same icon and text layout.
+
+| Topic | Scene | File |
+| --- | --- | --- |
+| All information | O’Connell Street | `recovered/oconnell-street.webp` |
+| Planning and arrival | A bag at an Irish bus stop | `chapters/arrive.webp` |
+| Immigration | A folder and travel booklet on a desk | `topics/immigration.webp` |
+| Protection | A private space for a conversation | `topics/protection.webp` |
+| Work | Two café colleagues | `topics/work.webp` |
+| Study | Students in a college library | `topics/study.webp` |
+| Daily life | A walk along the River Lee in Cork | `recovered/cork-river-lee.webp` |
+| Family | Three generations walking together | `topics/family.webp` |
+| Rights and advice | A visitor and an adviser reviewing papers | `topics/rights.webp` |
+
+The six new scenes in `topics/` are fictional illustrations generated with OpenAI image generation using the site's existing artwork as a visual reference. Each was exported as a 640 × 360 WebP. The buildings and people are illustrative. No official service, document, decision or outcome is depicted. The topic mapping lives in `app/illustrations.ts`.
 
 ## Usage and acceptance criteria
 

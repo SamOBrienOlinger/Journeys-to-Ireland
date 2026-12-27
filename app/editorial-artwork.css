@@ -7,8 +7,8 @@
   height: auto;
   border-radius: 12px;
 }
-.editorial-artwork--orientation {
-  width: min(100%, 420px);
+.editorial-artwork--topic {
+  width: min(100%, 480px);
   justify-self: center;
   object-fit: contain;
 }
