@@ -77,15 +77,20 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     await expect(orientation).toHaveAttribute("data-illustration-collection", "places");
     if (viewport.width <= 760) await page.locator(".topic-picker select").selectOption("daily-life");
     else await page.getByRole("button", { name: "Daily life", exact: true }).click();
-    await expect(orientation).toHaveCount(0);
-    const settling = page.locator(".resource-card").filter({ has: page.getByRole("heading", { name: "Coming to live in Ireland", exact: true }) });
-    const cork = settling.locator(".editorial-artwork--resource");
-    await expect(cork).toHaveAttribute("src", "../" + illustrations.corkRiverLee.src);
-    await expectContextualImage(cork);
+    await expect(page.getByRole("heading", { name: "Coming to live in Ireland", exact: true })).toBeVisible();
+    await expect(orientation).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
+    await expect(page.locator(".resource-card img")).toHaveCount(0);
+    const search = page.getByRole("searchbox");
+    await search.fill("Coming to live in Ireland");
+    await expect(page.locator(".resource-card")).not.toHaveCount(0);
+    await expect(orientation).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
+    await expect(page.locator(".resource-card img")).toHaveCount(0);
+    await search.clear();
     await expect(page.locator("img[src*='irish-village'], img[src*='dublin-bus'], " + retiredSelector)).toHaveCount(0);
     if (viewport.width <= 760) await page.locator(".topic-picker select").selectOption("rights");
     else await page.getByRole("button", { name: "Rights and advice", exact: true }).click();
-    await expect(cork).toHaveCount(0);
+    await expect(orientation).toHaveAttribute("src", "../" + illustrations.oconnellStreet.src);
+    await expect(page.locator(".resource-card img")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   });
 }

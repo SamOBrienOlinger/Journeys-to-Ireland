@@ -42,7 +42,6 @@ const topicIcons = {
 };
 
 const overviewUrl = movingGuideDefinitions.find(({ id }) => id === "overview")!.href;
-const settlingGuideUrl = movingGuideDefinitions.find(({ id }) => id === "settling")!.href;
 const beforeArrivalUrl = movingGuideDefinitions.find(({ id }) => id === "beforeArrival")!.href;
 
 export const resources = [
@@ -191,7 +190,7 @@ export default function ResourcesPage() {
       window.removeEventListener("popstate", restoreFilters);
     };
   }, []);
-  // Follow links to the results once the restored filters have set the guide's height.
+  // Follow links to the results once the requested filters have been applied.
   useEffect(() => {
     if (filtersReady && window.location.hash === "#resource-browser") {
       document.getElementById("resource-browser")?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -246,7 +245,7 @@ export default function ResourcesPage() {
           <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
           <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
         </div>
-        {topic === "all" && !query.trim() ? <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" /> : null}
+        <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" />
       </div>
       <details className="first-week-checklist">
         <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
@@ -287,7 +286,6 @@ export default function ResourcesPage() {
             </div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            {topic === "daily-life" && !query.trim() && item.href === settlingGuideUrl ? <EditorialIllustration artwork={illustrations.corkRiverLee} rootPrefix="../" className="editorial-artwork--resource" /> : null}
             <SourceDetails href={item.href} language={language} publisher={item.organisation} compact />
             <a href={item.href} target="_blank" rel="noreferrer">{r.open}<span className="sr-only">: {item.title}</span> <ExternalLink size={15} aria-hidden="true" /></a>
           </article>;

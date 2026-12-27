@@ -13,9 +13,9 @@ The project uses a warm, textured painterly editorial style to support understan
 | Asset | Purpose and placement |
 | --- | --- |
 | `ireland-rural-dublin-hero.webp` | Landing-page identity and orientation; retain established responsive treatment |
-| `recovered/oconnell-street.webp` | General Information Hub orientation, after the moving-guide introduction and actions |
+| `recovered/oconnell-street.webp` | Information Hub moving guide, across all topics and searches |
 | `recovered/hapenny-bridge.webp` | Journey completion, after the educational recap; a transition metaphor, never a successful immigration outcome |
-| `recovered/cork-river-lee.webp` | Daily-life topic alongside the Coming to live in Ireland guide |
+| `recovered/cork-river-lee.webp` | Reserved for a future section about Cork or regional life |
 | `recovered/irish-village.webp` | Reserved for a future, specific community or regional resource; not a generic filler image |
 
 **Expansion briefs:** urban and regional towns, local streets and public spaces, community centres, libraries and neighbourhoods. Show Ireland beyond Dublin; include ordinary weather, realistic buildings and inclusive public spaces. Check recognizable settings for accuracy; avoid presenting fictional locations as official service buildings.
@@ -41,6 +41,7 @@ The former community-courtyard illustration has been removed. The route-aware re
 
 ## Usage and acceptance criteria
 
+- Keep repeated cards consistent. Each character has a portrait. Each resource has a topic icon. Place a shared illustration in the section it introduces so a single resource never looks like a featured recommendation.
 - Start from the adjacent text and learning goal; choose art only when it supports orientation, humanisation, contextualisation, explanation or reflection.
 - One purposeful illustration is preferable to a stacked gallery. Keep search, filters, source links and decision controls prominent; use no generic illustration on evidence-only or utility screens.
 - Avoid clues to a correct choice, stereotypes, guaranteed outcomes, false documentary claims, misleading service locations and unnecessarily distressing imagery.
