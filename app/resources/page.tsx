@@ -174,7 +174,9 @@ export default function ResourcesPage() {
   const topicLabels = useMemo(() => ({
     ...topicCopy[language], arrival: learning.movingGuide.arrivalTopic,
   }), [language, learning]);
-  const [{ topic, query }, setFilters] = useState<ResourceFilters>({ topic: "all", query: "" });
+  const [filters, setFilters] = useState<ResourceFilters | null>(null);
+  const { topic, query } = filters ?? { topic: "all", query: "" };
+  const filtersReady = filters !== null;
   const queryEditing = useRef(false);
   const searchInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -189,6 +191,12 @@ export default function ResourcesPage() {
       window.removeEventListener("popstate", restoreFilters);
     };
   }, []);
+  // Follow links to the results once the restored filters have set the guide's height.
+  useEffect(() => {
+    if (filtersReady && window.location.hash === "#resource-browser") {
+      document.getElementById("resource-browser")?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [filtersReady]);
   const updateFilters = (next: ResourceFilters, replace = false) => {
     setFilters(next);
     const href = resourceFiltersUrl(window.location.href, next);
@@ -230,6 +238,22 @@ export default function ResourcesPage() {
       <a className="back-link" href={languageHref("../", navigationLanguage)}><ArrowLeft size={16} aria-hidden="true" />{r.back}</a>
       <p className="eyebrow">{r.eyebrow}</p><h1 id="resources-title" tabIndex={-1}>{r.title}</h1><p>{r.intro}</p>
     </header>
+
+    <section className="hub-orientation" aria-labelledby="moving-guide-title">
+      <div className="moving-guide-intro" id="moving-to-ireland">
+        <div><p className="eyebrow"><bdi>Citizens Information</bdi></p><h2 id="moving-guide-title">{learning.movingGuide.title}</h2><p>{learning.movingGuide.intro}</p></div>
+        <div className="moving-guide-actions">
+          <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
+          <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
+        </div>
+        {topic === "all" && !query.trim() ? <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" /> : null}
+      </div>
+      <details className="first-week-checklist">
+        <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+        <div className="first-week-content"><p>{r.weekIntro}</p><ul>{r.questions.map((question)=><li key={question}>{question}</li>)}</ul></div>
+      </details>
+      <ImmigrationQuestionsPanel topic={topic} query={query} language={language} />
+    </section>
 
     <section className="resource-browser" id="resource-browser" aria-labelledby="resource-browser-title">
       <div className="resource-controls">
@@ -277,21 +301,6 @@ export default function ResourcesPage() {
     </section>
 
     <InlineBackToTop language={language} />
-    <section className="hub-orientation" aria-labelledby="moving-guide-title">
-      <div className="moving-guide-intro" id="moving-to-ireland">
-        <div><p className="eyebrow"><bdi>Citizens Information</bdi></p><h2 id="moving-guide-title">{learning.movingGuide.title}</h2><p>{learning.movingGuide.intro}</p></div>
-        <div className="moving-guide-actions">
-          <a className="primary-button" href={overviewUrl} target="_blank" rel="noreferrer">{learning.movingGuide.open}<ExternalLink size={17} aria-hidden="true" /></a>
-          <a className="quiet-button" href={beforeArrivalUrl} target="_blank" rel="noreferrer">{learning.movingGuide.beforeTravel}<ExternalLink size={17} aria-hidden="true" /></a>
-        </div>
-        {topic === "all" && !query.trim() ? <EditorialIllustration artwork={illustrations.oconnellStreet} rootPrefix="../" className="editorial-artwork--orientation" /> : null}
-      </div>
-      <details className="first-week-checklist">
-        <summary><span>{r.week}</span><ChevronDown size={18} aria-hidden="true" /></summary>
-        <div className="first-week-content"><p>{r.weekIntro}</p><ul>{r.questions.map((question)=><li key={question}>{question}</li>)}</ul></div>
-      </details>
-      <ImmigrationQuestionsPanel topic={topic} query={query} language={language} />
-    </section>
 
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="resources" /><p><a href="https://www.socialfabricsoftware.com/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
   </main>;

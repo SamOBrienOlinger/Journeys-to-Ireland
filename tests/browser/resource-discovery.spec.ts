@@ -1,8 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("the Moving to Ireland guide sits directly below the hub header before resource search", async ({ page }) => {
+  await page.goto("./resources/");
+  const guide = page.locator("main.resources-page > header + section.hub-orientation");
+  await expect(guide.locator("#moving-guide-title")).toBeVisible();
+  await expect(page.locator("main.resources-page > section.hub-orientation + section#resource-browser")).toBeVisible();
+});
+
 test("hub filters survive refresh and browser history without losing language or other URL state", async ({ page }) => {
   await page.goto("./resources/?lang=en&ref=discovery#resource-browser");
   const search = page.getByRole("searchbox", { name: "Search resources", exact: true });
+  await expect(search).toBeInViewport();
   await expect(page.locator(".resource-card")).toHaveCount(45);
   await page.getByRole("button", { name: "Work", exact: true }).click();
   await search.fill("work permit");
@@ -13,6 +21,7 @@ test("hub filters survive refresh and browser history without losing language or
   expect(new URL(page.url()).hash).toBe("#resource-browser");
   await page.reload();
   await expect(search).toHaveValue("work permit");
+  await expect(search).toBeInViewport();
   await expect(page.getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.locator(".resource-result-heading").getByRole("button", { name: "Clear filters", exact: true }).click();
   await expect(search).toHaveValue("");
@@ -53,6 +62,7 @@ test("mobile topic, query, result count and language follow the same history", a
   const cards = page.locator(".resource-card");
   const count = page.locator(".resource-result-heading [role=status]");
   const clear = page.locator(".resource-result-heading .resource-clear");
+  await expect(search).toBeInViewport();
   await expect(label).toHaveText("All topics");
   await expect(topics).toHaveAccessibleName("Browse by need");
   const total = await cards.count();

@@ -38,7 +38,7 @@ export function ImmigrationQuestionsPanel({ topic, query, language }: Props) {
         <p className="immigration-questions-meta">Guide reviewed on <time dateTime={immigrationQuestionsReviewed}>2 November 2026</time>. We updated the guidance in questions 1–3 on <time dateTime="2026-12-21">21 December 2026</time>. Check the linked sources for current rules.</p>
         {language !== "en" && <p className="immigration-questions-language" role="note">This new guide is currently available in English. Some linked sources offer other languages. The rest of the Information Hub remains in your selected language.</p>}
       </header>
-      <p className="immigration-questions-count" role="status">Showing {questions.length} of {immigrationQuestions.length} learning questions. The search and topic filters above also apply to this guide.</p>
+      <p className="immigration-questions-count" role="status">Showing {questions.length} of {immigrationQuestions.length} learning questions. The resource search and topic filters also apply to this guide.</p>
       <div className="immigration-questions-list">
         {questions.map((question) => (
           <details className="immigration-question" id={`question-${question.id}`} key={question.id}>
@@ -58,7 +58,7 @@ export function ImmigrationQuestionsPanel({ topic, query, language }: Props) {
           </details>
         ))}
       </div>
-      {questions.length === 0 && <p>No learning questions match these filters. Try a broader search or choose “All information” above. Source-card results are shown separately above.</p>}
+      {questions.length === 0 && <p>No learning questions match these filters. Try a broader search or choose “All information” in the topic filters. Source-card results are shown separately below.</p>}
       <p className="immigration-questions-research">Wider research context: <a href={integrationResearchUrl}>ESRI&apos;s Monitoring Report on Integration 2024</a>, published in March 2025, examines employment, education, social inclusion and active citizenship. It does not rank these ten questions.</p>
       </div>
     </details>
