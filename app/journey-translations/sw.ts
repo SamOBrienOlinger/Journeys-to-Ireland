@@ -16,8 +16,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Jinsi nambari ya PPS inavyotumika kwa huduma za umma na shughuli rasmi. Si ruhusa ya uhamiaji.",
   "Choose an immigration purpose": "Mahali rasmi pa kuanzia kwa kutembelea, kufanya kazi, kusoma, kuishi Ireland au kujiunga na familia.",
   "Immigration permission stamps": "Elewa kile ambacho muhuri uliorekodiwa kwenye Kibali cha Ukaaji cha Ireland unaruhusu na unahitaji.",
-  "Applying for international protection": "Kwa maombi ya baada ya tarehe 12 Juni 2026, angalia jinsi ya kutuma ombi na kufika katika Kituo cha Mapokezi cha Citywest.",
-  "Applications made after 12 June 2026": "Taarifa kwa lugha rahisi kuhusu Sheria ya Ulinzi wa Kimataifa ya 2026 na kanuni zinazohusu maombi mapya zaidi.",
+  "Applying for international protection": "Kwa maombi yaliyowasilishwa tarehe 12 Juni 2026 au baadaye, angalia jinsi ya kutuma ombi na kufika katika Kituo cha Mapokezi cha Citywest.",
+  "Applications made on or after 12 June 2026": "Taarifa kwa lugha rahisi kuhusu Sheria ya Ulinzi wa Kimataifa ya 2026 na kanuni zinazohusu maombi mapya zaidi.",
   "Accommodation and reception supports": "Taarifa kuhusu makazi ya IPAS, huduma, ustawi wa wakazi na malalamiko.",
   "Vulnerability and accommodation needs": "Jinsi waombaji wanavyoweza kutambua ulemavu, afya, malezi na mahitaji mengine maalumu ya mapokezi, na jinsi masuala ya makazi yanavyozingatiwa.",
   "Independent legal and practical support": "Huduma za taarifa, utetezi, sheria, makazi, ajira, vijana na kuanza maisha mapya.",
@@ -98,7 +98,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Anapaswa kufanya nini?",
     "law": "Viza inaruhusu kusafiri hadi mpakani; afisa wa uhamiaji ndiye anayeamua kuingia. Nyaraka za kuthibitisha zinapaswa kuonyesha madhumuni na mipango halisi.",
     "plainLaw": "Beba ushahidi wa kweli na unaolingana kuhusu kazi, ruhusa na anwani ya kwanza.",
-    "sourceLabel": "Huduma ya Uhamiaji ya Ireland",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": {
         "label": "Jibu kwa ukweli na uonyeshe kibali, viza ikihitajika, mkataba na maelezo ya makazi.",
@@ -306,7 +306,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Ni kanuni gani inapaswa kuongoza hatua inayofuata?",
     "law": "Ulinzi wa kimataifa ni kwa watu wanaoogopa mateso au wanaokabiliwa na hatari halisi ya madhara makubwa. Kila ombi hutathminiwa kwa ukweli wake binafsi chini ya sheria inayotumika wakati linapofanywa.",
     "plainLaw": "Simulia hadithi yako mwenyewe ya kweli na upate taarifa za siri za kisheria mapema iwezekanavyo.",
-    "sourceLabel": "Irish Refugee Council: maombi baada ya tarehe 12 Juni 2026",
+    "sourceLabel": "Irish Refugee Council: maombi yaliyowasilishwa tarehe 12 Juni 2026 au baadaye",
     "choices": {
       "truth": {
         "label": "Hifadhi ushahidi binafsi inapokuwa salama, sema ukweli na utafute taarifa za kisheria za kuaminika.",
@@ -488,7 +488,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Mwanafunzi anapaswa kujibuje?",
     "law": "Kuingia nchini hutathminiwa mpakani. Nyaraka na majibu vinapaswa kuonyesha masomo ya kweli yaliyopangwa.",
     "plainLaw": "Beba ushahidi wa kweli wa kozi, fedha, bima na makazi ya kwanza.",
-    "sourceLabel": "Huduma ya Uhamiaji ya Ireland",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": {
         "label": "Jibu kwa ukweli na uonyeshe ushahidi wa kozi, malipo, bima, fedha na makazi.",
@@ -670,7 +670,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Ni hatua gani inayoleta usalama zaidi?",
     "law": "Wahamiaji wanaweza kutafuta taarifa huru kuhusu uhamiaji, kazi, afya, usalama na huduma za eneo. Misaada ya dharura na maalumu inabaki kupatikana mahusiano yanapokuwa si salama.",
     "plainLaw": "Hifadhi nakala za nyaraka zako mwenyewe na ujifunze jinsi ya kufikia huduma huru.",
-    "sourceLabel": "Huduma ya Uhamiaji ya Ireland",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": {
         "label": "Hifadhi nakala za nyaraka binafsi na uungane na ushauri huru, jamii na huduma za afya.",
@@ -696,7 +696,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Nini kinapaswa kuongoza uamuzi wake?",
     "law": "Dai la ulinzi hutathminiwa kwa hatari binafsi ya mateso au madhara makubwa. Ulemavu na kulea peke yako vinaweza kuleta mahitaji maalumu ya mapokezi au utaratibu, lakini vyenyewe haviamui dai.",
     "plainLaw": "Eleza hofu halisi ya kurudi na utambue kando msaada unaohitajika ili kushiriki kwa usalama katika mchakato.",
-    "sourceLabel": "Irish Refugee Council: maombi baada ya tarehe 12 Juni 2026",
+    "sourceLabel": "Irish Refugee Council: maombi yaliyowasilishwa tarehe 12 Juni 2026 au baadaye",
     "choices": {
       "separate": {
         "label": "Eleza hatari inayohitaji ulinzi kwa ukweli na ufanye orodha tofauti ya mahitaji ya uhamaji, afya na malezi.",

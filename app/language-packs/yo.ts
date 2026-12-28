@@ -323,7 +323,7 @@ const copy: LanguagePackCopy = {
     "Yan ète ìṣílọ",
     "Àwọn èdìdì àṣẹ ìṣílọ",
     "Bíbéèrè ààbò àgbáyé",
-    "Àwọn ìbéèrè tí a fi sílẹ̀ lẹ́yìn 12 Oṣù Kẹfà 2026",
+    "Àwọn ìbéèrè tí a fi sílẹ̀ láti ọjọ́ 12 Oṣù Kẹfà 2026 síwájú",
     "Ibùgbé àti ìrànlọ́wọ́ ìtẹ́wọ́gbà",
     "Ìpalárarọrùn àti àwọn àìní ibùgbé",
     "Ìrànlọ́wọ́ òfin àti ìrànlọ́wọ́ tó wúlò olómìnira",
@@ -347,7 +347,7 @@ const copy: LanguagePackCopy = {
     "Iṣẹ́, ẹ̀kọ́, ìdílé, ìforúkọsílẹ̀ àti àṣẹ",
     "Àwọn irú ìwé àṣẹ lọ́wọ́lọ́wọ́, ìtóótun àti àtòjọ iṣẹ́",
     "Bíbéèrè ààbò àgbáyé ní Ireland",
-    "Àwọn ẹ̀tọ́ àti ìlànà, pẹ̀lú ìbéèrè lẹ́yìn 12 Oṣù Kẹfà 2026",
+    "Àwọn ẹ̀tọ́ àti ìlànà, pẹ̀lú ìbéèrè láti ọjọ́ 12 Oṣù Kẹfà 2026 síwájú",
     "Àwọn ẹ̀tọ́ iṣẹ́ àti ọ̀nà àtúnṣe ní ibi iṣẹ́"
   ],
   "engagement": {

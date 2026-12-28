@@ -66,19 +66,30 @@ const routeIcons: Record<RouteKey, typeof ShieldCheck> = {
   "protection-access": Accessibility, "eu-mobility": Globe2, "family-safety": ShieldCheck,
 };
 
-const officialSources = [
-  ["Irish Immigration Service", "Work, study, family, registration and permission", "https://www.irishimmigration.ie/"],
+const guidanceSources: [string, string, string, "independent"?][] = [
+  [isdPublisher + " (ISD)", "Work, study, family, registration and permission", "https://www.irishimmigration.ie/"],
   ["Employment Permits", "Current permit types, eligibility and occupation lists", "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/"],
   ["International Protection Office", "How to apply for international protection and get to Citywest Reception Centre", ipoApplicationUrl],
-  ["Irish Refugee Council", "Rights and procedures, including applications after 12 June 2026", "https://www.irishrefugeecouncil.ie/get-help/information-hub/"],
+  ["Irish Refugee Council", "Independent advice on rights and procedures for applications made on or after 12 June 2026", "https://www.irishrefugeecouncil.ie/get-help/information-hub/", "independent"],
   ["Workplace Relations Commission", "Employment rights and workplace remedies", "https://www.workplacerelations.ie/en/what_you_should_know/"],
 ];
 
 const officialSourceDescriptions = {
-  ga: ["Obair, staidéar, teaghlach, clárú agus cead","Cineálacha ceada, incháilitheacht agus liostaí gairmeacha reatha","Iarratas ar chosaint idirnáisiúnta in Éirinn","Cearta agus nósanna imeachta, lena n-áirítear iarratais tar éis 12 Meitheamh 2026","Cearta fostaíochta agus leigheasanna san ionad oibre"],
-  ar: ["العمل والدراسة والأسرة والتسجيل والإذن","أنواع التصاريح الحالية والأهلية وقوائم المهن","التقدم للحماية الدولية في أيرلندا","الحقوق والإجراءات، بما فيها الطلبات بعد 12 يونيو 2026","حقوق العمل وسبل الانتصاف في مكان العمل"],
+  ga: ["Obair, staidéar, teaghlach, clárú agus cead","Cineálacha ceada, incháilitheacht agus liostaí gairmeacha reatha","Iarratas ar chosaint idirnáisiúnta in Éirinn","Cearta agus nósanna imeachta, lena n-áirítear iarratais an 12 Meitheamh 2026 nó ina dhiaidh","Cearta fostaíochta agus leigheasanna san ionad oibre"],
+  ar: ["العمل والدراسة والأسرة والتسجيل والإذن","أنواع التصاريح الحالية والأهلية وقوائم المهن","التقدم للحماية الدولية في أيرلندا","الحقوق والإجراءات، بما فيها الطلبات في 12 يونيو 2026 أو بعده","حقوق العمل وسبل الانتصاف في مكان العمل"],
   ...additionalOfficialSourceDescriptions,
 };
+
+type GuidanceLink = { title: string; description: string; href: string };
+
+function GuidanceLinks({ links }: { links: GuidanceLink[] }) {
+  return links.map(({ title, description, href }) => (
+    <a key={href} href={href} target="_blank" rel="noreferrer">
+      <span><strong><bdi>{title}</bdi></strong><small><bdi>{description}</bdi></small></span>
+      <ExternalLink size={17} aria-hidden="true" />
+    </a>
+  ));
+}
 
 // Both resuming and answering record the interaction before navigating away.
 function recordInteraction(saved: Omit<SavedJourney, "updatedAt">, updatedAt = Date.now()): SavedJourney {
@@ -589,6 +600,13 @@ export default function Home() {
     );
   }
 
+  const tasks = protectionResources(learning);
+  // Resolve positional translations before separating independent advice.
+  const directories = guidanceSources.map(([label, description, href, group], index) => ({
+    title: label, href, group,
+    description: language === "en" ? description : officialSourceDescriptions[language][index],
+  }));
+
   return <main ref={pageRef} lang={language} dir={dir}>
     <SkipLink language={language} targetId="home-title" />
     <section className="hero-section hero-section-expanded" id="top">
@@ -732,22 +750,22 @@ export default function Home() {
           <p>{t.checkText}</p>
           <a className="source-method-link" href={languageHref("about/#source-method", navigationLanguage)}>{learning.sourceMethodLink}</a>
         </div>
-        <h3 className="guidance-publisher"><bdi>{isdPublisher}</bdi></h3>
-        <div className="source-list protection-links">
-          {protectionResources(learning).map(({ title, href }) => (
-            <a key={href} href={href} target="_blank" rel="noreferrer">
-              {title}<ExternalLink size={17} aria-hidden="true" />
-            </a>
-          ))}
+        <h3 className="guidance-publisher"><bdi>{isdPublisher} (ISD)</bdi></h3>
+        <div className="source-list source-list-detailed protection-links">
+          <GuidanceLinks links={tasks.filter(item => item.organisation === isdPublisher)} />
         </div>
       </div>
-      <div className="source-list source-list-detailed">
-        {officialSources.map(([label, description, href], index) => (
-          <a href={href} target="_blank" rel="noreferrer" key={href}>
-            <span><strong>{label}</strong><small>{language === "en" ? description : officialSourceDescriptions[language][index]}</small></span>
-            <ExternalLink size={17} aria-hidden="true" />
-          </a>
-        ))}
+      <div>
+        <h3 className="guidance-publisher">{learning.authorityHeading}</h3>
+        <div className="source-list source-list-detailed">
+          <GuidanceLinks links={tasks.filter(item => item.organisation !== isdPublisher)
+            .map(({ title, href, organisation }) => ({ title, href, description: organisation }))} />
+          <GuidanceLinks links={directories.filter(item => !item.group)} />
+        </div>
+        <h3 className="guidance-publisher">{learning.independentHeading}</h3>
+        <div className="source-list source-list-detailed">
+          <GuidanceLinks links={directories.filter(item => item.group === "independent")} />
+        </div>
       </div>
     </section>
     <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="home" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>

@@ -1,8 +1,34 @@
 const en = {
+  authorityHeading: "Government and statutory bodies",
+  independentHeading: "Independent advice and support",
   protectionGuidance: {
+    tara: {
+      title: "Protection appeals – applied on or after 12 June 2026",
+      description: "Use TARA if you applied for international protection on or after this date. Check your decision letter for the deadline and get legal advice immediately.",
+    },
+    ipat: {
+      title: "Protection appeals – applied before 12 June 2026",
+      description: "Use IPAT if you applied for international protection before this date. Check your decision letter for the deadline and get legal advice immediately.",
+    },
+    pps: {
+      title: "Apply for a PPS number online",
+      description: "Use MyWelfare to check what documents you need and how to apply for a Personal Public Service number.",
+    },
+    permits: {
+      title: "Employment permit updates",
+      description: "Check changes to minimum pay, eligible occupations and other permit conditions before applying.",
+    },
+    citizenship: {
+      title: "Citizenship after international protection",
+      description: "For citizenship applications from 8 December 2025, people granted international protection generally need five years of reckonable residence. Check which periods count.",
+    },
+    equality: {
+      title: "Discrimination in services and housing",
+      description: "Check the Equal Status Acts, including protection for Travellers and Roma, how to notify the provider and time limits for complaints.",
+    },
     temporary: {
       title: "Temporary protection for people fleeing Ukraine",
-      description: "Check who can apply in Ireland and what evidence you and your family may need.",
+      description: "Applying from 5 August 2026? Check the evidence needed to show you were allowed to leave Ukraine and how a previous grant of temporary protection elsewhere in the EU affects eligibility.",
     },
     renewal: {
       title: "IRP card renewal under temporary protection",
@@ -10,7 +36,7 @@ const en = {
     },
     labour: {
       title: "Labour Market Access Permission for international protection applicants",
-      description: "Waiting for a decision? Check when you can apply for permission to work, what documents you need and how to renew.",
+      description: "You can apply after five months. If you have no first decision within six months and meet the other conditions, you may qualify. Wait for permission before working.",
     },
     temporaryWork: {
       title: "Working with temporary protection",
@@ -18,7 +44,7 @@ const en = {
     },
     family: {
       title: "Family reunification for people granted international protection",
-      description: "If you have refugee status or subsidiary protection, check who can join you, waiting periods, possible exceptions and how to apply.",
+      description: "For family abroad, the usual wait is two years from the grant of protection. Under section 206, sponsors who applied for protection as unaccompanied minors may request a waiver. The two-year wait for relationships formed after entry cannot be waived.",
     },
   },
   movingGuide: {

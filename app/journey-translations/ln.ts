@@ -16,8 +16,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Ndenge nimero ya PPS esalelamaka mpo na misala ya Leta mpe misala ya bakonzi. Ezali ndingisa ya kofanda te.",
   "Choose an immigration purpose": "Bisika ya bakonzi mpo na kobanda botali, mosala, boyekoli, kofanda na Ireland to kosangana na libota.",
   "Immigration permission stamps": "Sosolá nini Stamp oyo ekomami na Irish Residence Permit epesaka nzela mpe esɛngaka.",
-  "Applying for international protection": "Mpo na masɛngi oyo esalemi nsima ya mokolo ya 12 Yuni 2026, talá ndenge ya kosɛnga mpe nzela ya kokende na esika ya boyambi ya Citywest.",
-  "Applications made after 12 June 2026": "Makambo na maloba ya pɛtɛɛ na ntina ya International Protection Act 2026 mpe mibeko oyo etali bosɛngi ya sika.",
+  "Applying for international protection": "Mpo na masɛngi oyo esalemi na mokolo ya 12 Yuni 2026 to nsima na yango, talá ndenge ya kosɛnga mpe nzela ya kokende na esika ya boyambi ya Citywest.",
+  "Applications made on or after 12 June 2026": "Makambo na maloba ya pɛtɛɛ na ntina ya International Protection Act 2026 mpe mibeko oyo etali bosɛngi ya sika.",
   "Accommodation and reception supports": "Makambo na ntina ya ndako ya IPAS, misala, bolamu ya bafandi mpe bareklamasyo.",
   "Vulnerability and accommodation needs": "Ndenge basɛngi bakoki koyebisa bokono oyo epekisaka kosala makambo, kolɔngɔnɔ, kobɔkɔla bana mpe bamposa mosusu ya sipesiale ya boyambi, mpe ndenge mitungisi ya ndako etalelamaka.",
   "Independent legal and practical support": "Makambo, kolobela makoki, mibeko, ndako, mosala, bilenge mpe misala ya kofanda na esika ya sika.",
@@ -98,7 +98,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Asengeli kosala nini?",
     "law": "Visa epesaka nzela ya kosala mobembo tii na ndelo; mokonzi ya kokɔta mpe kofanda akataka kokɔta. Mikanda ya lisungi esengeli komonisa ntina ya solo mpe bibongiseli.",
     "plainLaw": "Memá bilembeteli ya solo oyo eyokani na ntina ya mosala, ndingisa mpe adrɛsi ya liboso.",
-    "sourceLabel": "Irish Immigration Service",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": {
         "label": "Yanólá na solo mpe monisá ndingisa ya mosala, visa soki esengeli, kontra mpe makambo ya ndako.",
@@ -306,7 +306,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Likanisi nini esengeli kokamba litambe oyo elandi?",
     "law": "Libateli ya mokili mobimba ezali mpo na bato oyo babangaka monyoko to bazali na likama ya solo ya mabe makasi. Bosɛngi mokomoko etalelamaka na makambo na yango moko na nse ya mibeko oyo ezali kosala ntango esalemi.",
     "plainLaw": "Lobá lisolo na yo moko ya solo mpe zwá makambo ya mibeko na sekele noki ndenge okoki.",
-    "sourceLabel": "Irish Refugee Council: bosɛngi nsima ya 12 sanza ya motoba 2026",
+    "sourceLabel": "Irish Refugee Council: masɛngi ya mokolo ya 12 Yuni 2026 to ya nsima na yango",
     "choices": {
       "truth": {
         "label": "Batelá bilembeteli ya yo moko soki ezali na bokengi, lobá solo mpe luká makambo ya mibeko ya kotyela motema.",
@@ -488,7 +488,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Moyekoli asengeli koyanola ndenge nini?",
     "law": "Kokɔta etalelamaka na ndelo. Mikanda mpe biyano esengeli komonisa boyekoli ya solo oyo ebongisami.",
     "plainLaw": "Memá bilembeteli ya solo ya kelasi, mbongo, asiranse mpe ndako ya liboso.",
-    "sourceLabel": "Irish Immigration Service",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": {
         "label": "Yanólá na solo mpe monisá bilembeteli ya kelasi, kofuta, asiranse, mbongo mpe ndako.",
@@ -670,7 +670,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Litambe nini ebakisi bokengi?",
     "law": "Bapaya bakoki koluka makambo ya lipanda na ntina ya kofanda, mosala, kolɔngɔnɔ, bokengi mpe misala ya esika. Lisungi ya mbalakaka mpe ya bato ya mayele etikalaka ntango boyokani ekómi na bokengi te.",
     "plainLaw": "Batelá bakopi ya mikanda na yo moko mpe yekolá ndenge ya kokutana na misala ya lipanda.",
-    "sourceLabel": "Irish Immigration Service",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": {
         "label": "Batelá bakopi ya mikanda na yo mpe yokaná na toli ya lipanda, lisanga mpe misala ya kolɔngɔnɔ.",
@@ -696,7 +696,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Nini esengeli kokamba ekateli na ye?",
     "law": "Bosɛngi ya libateli etalelamaka na likama ya moto ye moko ya monyoko to mabe makasi. Bokono oyo epekisaka kosala makambo mpe kobɔkɔla mwana yo moko ekoki kobimisa bamposa ya sipesiale ya boyambi to ya ndenge ya kosala, kasi yango moko ekataka bosɛngi te.",
     "plainLaw": "Limbolá bobangi ya solo ya kozonga mpe yebisá pembeni lisungi oyo esengeli mpo na kozala na kati ya nzela na bokengi.",
-    "sourceLabel": "Irish Refugee Council: bosɛngi nsima ya 12 sanza ya motoba 2026",
+    "sourceLabel": "Irish Refugee Council: masɛngi ya mokolo ya 12 Yuni 2026 to ya nsima na yango",
     "choices": {
       "separate": {
         "label": "Limbolá likama ya libateli na solo mpe komá liste ekeseni ya bamposa ya kotambola, kolɔngɔnɔ mpe kobɔkɔla mwana.",

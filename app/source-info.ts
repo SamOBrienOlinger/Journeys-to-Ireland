@@ -1,4 +1,4 @@
-import { ipoApplicationUrl, isdPublisher as isd, protectionUrls } from "./protection-guidance.ts";
+import { authorities, ipoApplicationUrl, isdPublisher as isd, protectionUrls } from "./protection-guidance.ts";
 import { movingGuideDefinitions } from "./moving-guide.ts";
 
 export type SourceScope =
@@ -34,6 +34,7 @@ export type SourceVerification = SourceInfo & {
  * but have no checkedAt value. Search snippets alone do not earn a checked date.
  */
 const checkedOn = "2026-10-18";
+const decemberReview = "2026-12-28";
 
 const dete = "Department of Enterprise, Tourism and Employment";
 const ipo = "International Protection Office";
@@ -49,8 +50,9 @@ function retrieved(
   publisher: string,
   scope: SourceScope,
   note: string,
+  checkedAt = checkedOn,
 ): SourceVerification {
-  return { url, publisher, scope, checkedAt: checkedOn, status: "retrieved", note };
+  return { url, publisher, scope, checkedAt, status: "retrieved", note };
 }
 
 function notVerified(
@@ -63,10 +65,10 @@ function notVerified(
 }
 
 export const equalStatusSource: SourceVerification = {
-  url: "https://www.workplacerelations.ie/en/what_you_should_know/equal-status-and-employment-equality/equal-status/",
+  url: protectionUrls.equality,
   publisher: wrc,
   scope: "equality",
-  checkedAt: "2026-12-21",
+  checkedAt: decemberReview,
   status: "retrieved",
   note: "Covers discrimination in accommodation, written notification, the ES1 form and time limits for Equal Status complaints.",
 };
@@ -76,21 +78,27 @@ export const sourceVerificationLog: readonly SourceVerification[] = [
   equalStatusSource,
   {
     url: ipoApplicationUrl, publisher: ipo, scope: "protection",
-    status: "retrieved", checkedAt: "2026-12-21",
-    note: "The IPO's Before you apply page covers new applications after 12 June 2026 and includes directions to Citywest Reception Centre.",
+    status: "retrieved", checkedAt: decemberReview,
+    note: "The IPO's Before you apply page covers applications made on or after 12 June 2026 and includes directions to Citywest Reception Centre.",
   },
-  // 21 December 2026: ISD's indexed guidance identified these pages but
+  retrieved(protectionUrls.tara, authorities.tara, "protection", "The date of the original protection application determines the appeal route. TARA covers applications made on or after 12 June 2026.", decemberReview),
+  retrieved(protectionUrls.ipat, authorities.ipat, "protection", "IPAT appeal procedure and forms. The tribunal homepage confirms the cut-off for applications made before 12 June 2026.", decemberReview),
+  retrieved(protectionUrls.pps, authorities.pps, "public-services", "MyWelfare explains the PPS application, documents and appointments. A PPS number does not grant immigration permission.", decemberReview),
+  retrieved(protectionUrls.permits, authorities.permits, "employment", "Latest employment permit notices, including occupation lists, quotas and remuneration changes.", decemberReview),
+  // 28 December 2026: ISD's indexed guidance identified these pages but
   // direct retrieval was blocked. A notice date is not a consultation date.
+  notVerified(protectionUrls.citizenship, isd, "immigration", "Reckonable residence for citizenship applications by protection holders from 8 December 2025."),
   notVerified(protectionUrls.temporary, isd, "immigration", "Temporary protection eligibility and evidence for people fleeing Ukraine."),
   notVerified(protectionUrls.renewal, isd, "immigration", "14 December 2026 notice on the dedicated IRP process for 2028. Check for replacement instructions when the form becomes available."),
   notVerified(protectionUrls.labour, isd, "protection", "Labour Market Access Permission for international protection applicants. IPAS also links directly to this page."),
   notVerified(protectionUrls.temporaryWork, isd, "immigration", "Ukraine FAQ for evidence of permission to work and PPS numbers. Use the separate notice for IRP renewal."),
-  notVerified(protectionUrls.family, isd, "protection", "Protection-specific family reunification, including the distinction for applications made before 12 June 2026."),
-  ...movingGuideDefinitions.map(({ href, scope }) => notVerified(
+  notVerified(protectionUrls.family, isd, "protection", "Protection-specific family reunification, including the distinction for family reunification applications made before 12 June 2026."),
+  ...movingGuideDefinitions.map(({ href, scope }) => retrieved(
     href,
     citizensInformation,
     scope,
-    "20 October 2026: production URL, title and topic identified in Citizens Information search results. Full page content was not retrieved; automated requests to this site returned HTTP 403. Descriptions provide signposting only and no page consultation date is claimed.",
+    "Opened the production URL in a browser and confirmed the Citizens Information heading and topic. Earlier automated checks returned HTTP 403.",
+    decemberReview,
   )),
   retrieved(
     "https://www.irishimmigration.ie/",
@@ -254,35 +262,40 @@ export const sourceVerificationLog: readonly SourceVerification[] = [
     "public-services",
     "Explains first-job tax registration using a PPS number and myAccount, including avoiding emergency tax; this does not establish a right to work.",
   ),
-  notVerified(
+  retrieved(
     "https://www.citizensinformation.ie/en/moving-country/working-in-ireland/migrant-workers/coming-from-eu-to-work/",
     citizensInformation,
     "employment",
-    "Public retrieval returned HTTP 403. The linked page content was not verified in this check.",
+    "Opened in a browser and confirmed the Citizens Information publisher and topic.",
+    decemberReview,
   ),
-  notVerified(
+  retrieved(
     "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/rights-of-residence-in-ireland/residence-rights-eu-national/",
     citizensInformation,
     "immigration",
-    "Public retrieval returned HTTP 403. The linked page content was not verified in this check.",
+    "Opened in a browser and confirmed the Citizens Information publisher and topic.",
+    decemberReview,
   ),
-  notVerified(
+  retrieved(
     "https://www.citizensinformation.ie/en/education/",
     citizensInformation,
     "public-services",
-    "Public retrieval returned HTTP 403. The linked page content was not verified in this check.",
+    "Opened in a browser and confirmed the Citizens Information publisher and topic.",
+    decemberReview,
   ),
-  notVerified(
+  retrieved(
     "https://www.citizensinformation.ie/en/housing/",
     citizensInformation,
     "public-services",
-    "Public retrieval returned HTTP 403. The linked page content was not verified in this check.",
+    "Opened in a browser and confirmed the Citizens Information publisher and topic.",
+    decemberReview,
   ),
-  notVerified(
+  retrieved(
     "https://www.citizensinformation.ie/en/",
     citizensInformation,
     "public-services",
-    "Public retrieval returned HTTP 403. The linked page content was not verified in this check.",
+    "Opened in a browser and confirmed the Citizens Information publisher and topic.",
+    decemberReview,
   ),
   notVerified(
     "https://www.gov.ie/en/department-of-social-protection/services/get-a-personal-public-service-pps-number/",
@@ -290,11 +303,12 @@ export const sourceVerificationLog: readonly SourceVerification[] = [
     "public-services",
     "Public retrieval returned HTTP 403. The linked page content was not verified in this check.",
   ),
-  notVerified(
+  retrieved(
     "https://www.ihrec.ie/topics/traveller-and-roma",
     ihrec,
     "equality",
-    "Public retrieval timed out. The linked page content was not verified in this check.",
+    "The IHREC page covers discrimination experienced by Travellers and Roma, including in housing and services.",
+    decemberReview,
   ),
   notVerified(
     "https://www.ihrec.ie/your-rights/race/housing",

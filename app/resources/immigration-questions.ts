@@ -1,4 +1,4 @@
-import { ipoApplicationUrl, isdPublisher, protectionUrls } from "../protection-guidance.ts";
+import { authorities, ipoApplicationUrl, isdPublisher, protectionUrls } from "../protection-guidance.ts";
 import { matchesSearchQuery } from "../search/query-matching.ts";
 
 /** Editorial learning guide, not a prevalence ranking or an eligibility assessment. */
@@ -15,6 +15,7 @@ export type ImmigrationQuestion = {
   forNewcomers: string;
   forOthers: string;
   nextStep: string;
+  guidance?: readonly { label: string; text: string }[];
   sources: readonly { title: string; publisher: string; href: string }[];
 };
 
@@ -27,12 +28,21 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
     explanation: "Moving to Ireland does not put everyone into one legal category. Someone applying for international protection is not in the same position as someone already granted refugee status or subsidiary protection. Temporary protection is a separate system. Work, study and family routes have their own conditions.",
     forNewcomers: "Use the wording on your own permission or decision when seeking advice. A neighbour's experience may involve a different route.",
     forOthers: "Do not infer a person's status or citizenship from their name, appearance or accent. Ask about status only when it is relevant to the service or task, and explain why.",
-    nextStep: "For temporary protection, check the eligibility guidance first. For the extension to 4 March 2028, ISD’s 14 December 2026 notice says to wait for a dedicated IRP renewal form and avoid the standard renewal form. Check for updated instructions before acting. A new permission already granted under the Temporary Protection Transition Scheme follows a separate process.",
+    nextStep: "Check the date you applied for international protection. If you receive a refusal, read the decision letter immediately for the appeal deadline. Ask a legal adviser whether you also need to request permission to stay during the appeal.",
+    guidance: [
+      { label: "International protection appeals", text: "If you applied for protection on or after 12 June 2026, follow the 2026 Act and TARA guidance. Earlier applications generally continue under the 2015 Act, subject to transitional rules. Check IPAT guidance for those appeals." },
+      { label: "New temporary protection applications", text: "From 5 August 2026, you need evidence that Ukrainian law allowed you to leave Ukraine. Ireland will not grant temporary protection if another EU country has already granted it. The changes do not affect earlier grants." },
+      { label: "Existing temporary protection", text: "For the extension to 4 March 2028, ISD’s 14 December 2026 notice says to wait for the dedicated IRP renewal form. Check for updates before applying. New permissions under the Temporary Protection Transition Scheme follow a separate process." },
+      { label: "Citizenship after international protection", text: "For applications for citizenship from 8 December 2025, the general requirement is five years of reckonable residence. Check which periods of residence count before applying." },
+    ],
     sources: [
       { title: "Asylum and refugee status", publisher: "UNHCR", href: "https://help.unhcr.org/global/asylum-and-refugee-status/" },
       { title: "Temporary protection for people fleeing Ukraine – eligibility and evidence", publisher: isdPublisher, href: protectionUrls.temporary },
       { title: "Temporary protection – IRP renewal notice of 14 December 2026", publisher: isdPublisher, href: protectionUrls.renewal },
-      { title: "Applying for international protection after 12 June 2026 – directions to Citywest", publisher: "International Protection Office", href: ipoApplicationUrl },
+      { title: "Applying for international protection on or after 12 June 2026 – directions to Citywest", publisher: "International Protection Office", href: ipoApplicationUrl },
+      { title: "Appeals for protection applications made on or after 12 June 2026", publisher: authorities.tara, href: protectionUrls.tara },
+      { title: "Appeals for protection applications made before 12 June 2026", publisher: authorities.ipat, href: protectionUrls.ipat },
+      { title: "Citizenship and reckonable residence after international protection", publisher: isdPublisher, href: protectionUrls.citizenship },
       { title: "Immigration permission stamps", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/" },
     ],
   },
@@ -44,10 +54,17 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
     explanation: "A visa, permission to enter or remain, an Irish Residence Permit (IRP) and a Personal Public Service (PPS) number serve different purposes. An IRP records a registered immigration permission. A PPS number is an identifier for public services and official transactions, not a substitute for immigration permission or a benefit award.",
     forNewcomers: "Ask which document is needed for the particular application and why. Keep your immigration, employment and public-service paperwork distinct.",
     forOthers: "Do not treat a PPS number as proof of a right to work, or assume that every person must hold an IRP. Check the requirements for their route.",
-    nextStep: "Use the registration and PPS guides for the documents you need. For family reunification, check the status of the person in Ireland. Refugees and people with subsidiary protection should check the protection guidance, including waiting periods and possible waivers. Check the general family guide if the relationship began after arrival in Ireland. Different rules apply to family reunification applications made before 12 June 2026.",
+    nextStep: "Use the registration and PPS guides to check which documents you need. For family reunification, check the sponsor’s status, when the relationship began and where the family member lives.",
+    guidance: [
+      { label: "Family outside Ireland", text: "Under section 205, refugees and people with subsidiary protection generally wait two years from the grant of protection before applying for eligible family abroad. A sponsor who was an unaccompanied minor when applying for protection can ask in writing for a waiver under section 206. The Minister decides each request individually." },
+      { label: "Relationships formed after entry", text: "The separate non-EEA family policy applies where the relationship began after the sponsor entered Ireland. Its two-year wait from the grant of protection cannot be waived." },
+      { label: "Other routes", text: "If your family member is already in Ireland, check section 204 and its deadlines promptly. Family reunification applications made before 12 June 2026 remain under the previous rules." },
+    ],
     sources: [
       { title: "Irish Residence Permit", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/irish-residence-permit/" },
       { title: "Get a Personal Public Service number", publisher: "Department of Social Protection", href: "https://www.gov.ie/en/department-of-social-protection/services/get-a-personal-public-service-pps-number/" },
+      { title: "Apply online for a PPS number through MyWelfare", publisher: authorities.pps, href: protectionUrls.pps },
+      { title: "International Protection Act 2026 – sections 204 to 206", publisher: "Irish Statute Book", href: "https://www.irishstatutebook.ie/eli/2026/act/9/enacted/en/print.html" },
       { title: "Family reunification for refugees and people with subsidiary protection", publisher: isdPublisher, href: protectionUrls.family },
       { title: "Coming to join family in Ireland", publisher: "Immigration Service Delivery", href: "https://www.irishimmigration.ie/coming-to-join-family-in-ireland/" },
     ],
@@ -60,11 +77,16 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
     explanation: "Permission to work and rights at work are separate questions. Some people need an employment permit; others have a different basis for working. Immigration permissions can also restrict work. Employers still need to follow the employment-rights rules that apply to the job, including pay, working time and written terms.",
     forNewcomers: "Check your own permission before accepting work. Seek independent advice about withheld pay, unsafe conditions or an employer controlling your documents.",
     forOthers: "Check the actual permission and any conditions. Do not assume all non-Irish workers need the same permit or that migrant status justifies poorer conditions.",
-    nextStep: "Waiting for an international protection decision? Check when you can apply for Labour Market Access Permission and wait for permission before starting work. If you already have temporary protection, use the Ukraine guidance to check how to prove your right to work. Use the WRC for pay, working hours and complaints.",
+    nextStep: "If you are waiting for an international protection decision, check your application date. For temporary protection, check how to prove your right to work. For an employment permit, check the latest pay and occupation rules.",
+    guidance: [
+      { label: "When to apply", text: "You can apply for Labour Market Access Permission after five months from the Application Received date. If you have no first decision within six months, you may qualify if you have cooperated and the delay is not your fault. Wait for permission before starting work." },
+      { label: "Which document to check", text: "The digital International Protection Applicant (IPA) Certificate replaces the physical TRC at renewal. It shows your application date. You still need Labour Market Access Permission to work on this basis." },
+    ],
     sources: [
       { title: "Labour Market Access Permission for international protection applicants", publisher: isdPublisher, href: protectionUrls.labour },
       { title: "Working with temporary protection – evidence and PPS numbers", publisher: isdPublisher, href: protectionUrls.temporaryWork },
       { title: "Work conditions on your immigration stamp, including Stamp 4 for refugees", publisher: isdPublisher, href: "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/" },
+      { title: "Employment permit updates, pay thresholds and eligibility", publisher: authorities.permits, href: protectionUrls.permits },
       { title: "Who needs an employment permit?", publisher: "Department of Enterprise, Tourism and Employment", href: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/who-needs-an-employment-permit-/" },
       { title: "Rights and obligations at work", publisher: "Workplace Relations Commission", href: "https://www.workplacerelations.ie/en/what_you_should_know/" },
       { title: "Information for migrant workers", publisher: "Migrant Rights Centre Ireland", href: "https://www.mrci.ie/get-info/" },
@@ -164,7 +186,7 @@ export const immigrationQuestions: readonly ImmigrationQuestion[] = [
     forOthers: "Take a concern seriously, explain the available routes and avoid dismissing it as a cultural misunderstanding. Do not promise a legal outcome.",
     nextStep: "Start with the WRC's equality guidance and seek appropriate advice for the situation. Equality complaints are distinct from reporting a suspected crime or an immediate safety risk.",
     sources: [
-      { title: "Equal status: services, accommodation and education", publisher: "Workplace Relations Commission", href: "https://www.workplacerelations.ie/en/what_you_should_know/equal-status-and-employment-equality/equal-status/" },
+      { title: "Equal status: services, accommodation and education", publisher: authorities.equality, href: protectionUrls.equality },
       { title: "Employment rights and equality guidance", publisher: "Workplace Relations Commission", href: "https://www.workplacerelations.ie/en/what_you_should_know/" },
     ],
   },
@@ -176,6 +198,7 @@ export function filterImmigrationQuestions(topic = "all", query = ""): readonly 
     if (topic !== "all" && !question.topics.some((value) => value === topic)) return false;
     const text = [question.title, question.keywords, question.explanation, question.forNewcomers,
       question.forOthers, question.nextStep, ...question.topics,
+      ...(question.guidance ?? []).flatMap(({ label, text }) => [label, text]),
       ...question.sources.map((source) => `${source.title} ${source.publisher}`)];
     return matchesSearchQuery(query, text);
   });

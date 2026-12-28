@@ -22,7 +22,7 @@ test("resource results stay discoverable when navigation language changes before
   const english = new Map(resourceDocuments("en").map((document) => [document.id, document]));
   const french = resourceDocuments("fr");
   const arabic = new Map(resourceDocuments("ar").map((document) => [document.id, document]));
-  assert.equal(french.length, 45, "Includes protection guidance, practical resources and moving guides.");
+  assert.equal(french.length, 51, "Includes protection guidance, practical resources and moving guides.");
   assert.equal(french.find(({ id }) => id === "resource-0").title, "Enregistrer son autorisation d’immigration");
 
   for (const displayed of french) {
@@ -47,12 +47,12 @@ test("site search and Hub distinguish the protection routes in every language", 
   const { loadJourneyLanguage } = await vite.ssrLoadModule("/app/journey-translations/index.ts");
   const { protectionUrls } = await import("../app/protection-guidance.ts");
   const originals = hubResources("en").filter(({ id }) => id.startsWith("guidance-"));
-  assert.equal(originals.length, 5);
+  assert.equal(originals.length, 11);
   for (const language of ["en", "ga", "ar", "zh", "fr", "pt", "es", "nl", "fa", "xh", "ln", "yo", "sw", "tr", "ps"]) {
     await loadJourneyLanguage(language);
     const cards = hubResources(language);
     const docs = buildSearchDocuments(language).filter(({ group }) => group === "resources");
-    assert.equal(new Set(cards.map(({ href }) => href)).size, 45);
+    assert.equal(new Set(cards.map(({ href }) => href)).size, 51);
     for (const original of originals) {
       const card = cards.find(({ href }) => href === original.href);
       assert.ok(card.title && card.description);
@@ -70,6 +70,9 @@ test("site search and Hub distinguish the protection routes in every language", 
       ["Ukraine IRP renewal", protectionUrls.renewal], ["LMAP", protectionUrls.labour],
       ["asylum seeker work", protectionUrls.labour], ["temporary protection work", protectionUrls.temporaryWork],
       ["family reunification refugee", protectionUrls.family],
+      ["TARA asylum appeal", protectionUrls.tara], ["IPAT appeal", protectionUrls.ipat],
+      ["apply online PPSN", protectionUrls.pps], ["employment permit salary", protectionUrls.permits],
+      ["citizenship refugee", protectionUrls.citizenship], ["Traveller WRC", protectionUrls.equality],
     ]) {
       const results = searchDocuments(docs, q);
       assert.ok(results.some((result) => result.sourceUrl === url), language + ": " + q);

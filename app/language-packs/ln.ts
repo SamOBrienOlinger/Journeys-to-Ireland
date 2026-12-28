@@ -323,7 +323,7 @@ const copy: LanguagePackCopy = {
     "Poná ntina ya kokɔta mpe kofanda",
     "Ba Stamp ya ndingisa ya kofanda",
     "Kosɛnga libateli ya mokili mobimba",
-    "Bosɛngi oyo esalemi nsima ya 12 sanza ya motoba 2026",
+    "Bosɛngi oyo esalemi kobanda mokolo ya 12 sanza ya motoba 2026",
     "Ndako mpe lisungi ya boyambi",
     "Bamposa mpo na kozala na likama mpe ndako",
     "Lisungi ya lipanda na mibeko mpe bomoi",
@@ -347,7 +347,7 @@ const copy: LanguagePackCopy = {
     "Mosala, boyekoli, libota, kokomisa nkombo mpe ndingisa",
     "Mitindo ya ndingisa ya sikoyo, masɛngami mpe baliste ya misala",
     "Kosɛnga libateli ya mokili mobimba na Ireland",
-    "Makoki mpe ndenge ya kosala, kati na yango bosɛngi nsima ya 12 sanza ya motoba 2026",
+    "Makoki mpe ndenge ya kosala, kati na yango bosɛngi kobanda mokolo ya 12 sanza ya motoba 2026",
     "Makoki ya mosala mpe banzela ya kobongisa mabe na mosala"
   ],
   "engagement": {

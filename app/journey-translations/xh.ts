@@ -36,7 +36,7 @@ const catalog = {
     "question": "Kufuneka enze ntoni?",
     "law": "I-visa ivumela ukuhamba uye emdeni; igosa lezokufudukela kweli lizwe ligqiba ngokungena. Amaxwebhu axhasayo kufuneka abonise injongo yokwenene namalungiselelo.",
     "plainLaw": "Phatha ubungqina obuyinyaniso nobungangqubaniyo bomsebenzi, imvume nedilesi yokuqala.",
-    "sourceLabel": "Inkonzo yaseIreland yezokufudukela kweli lizwe",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": { "label": "Phendula ngenyaniso uze ubonise imvume yengqesho, i-visa ukuba iyafuneka, ikhontrakthi neenkcukacha zendawo yokuhlala.", "feedback": "Ubungqina obucacileyo nobungangqubaniyo buxhasa injongo yohambo echaziweyo.", "consequence": "Igosa linokuvavanya uhambo lomsebenzi lisebenzisa amaxwebhu achanekileyo." },
       "tourism": { "label": "Yithi yiholide kuphela ukuze uphephe imibuzo ngomsebenzi.", "feedback": "Ingxelo kufuneka ihambelane nenjongo yokwenene namaxwebhu.", "consequence": "Ulwazi olungqubanayo lunokubangela ubunzima obukhulu emdeni." },
@@ -148,7 +148,7 @@ const catalog = {
     "question": "Ngowuphi umgaqo ekufuneka ukhokele inyathelo elilandelayo?",
     "law": "Ukhuseleko lwamazwe ngamazwe lolwabantu aboyika intshutshiso okanye abasemngciphekweni wokwenene wokwenzakala kakhulu. Isicelo ngasinye sivavanywa ngokweenyaniso zomntu, phantsi komthetho osebenzayo ngexesha lokufakwa kwaso.",
     "plainLaw": "Balisa ibali lakho eliyinyaniso uze ufumane ulwazi lomthetho oluyimfihlo kwangoko kangangoko kunokwenzeka.",
-    "sourceLabel": "IBhunga laseIreland leembacu: izicelo emva komhla we-12 kuJuni 2026",
+    "sourceLabel": "IBhunga laseIreland leembacu: izicelo ezenziwe ngomhla we-12 kuJuni 2026 okanye emva koko",
     "choices": {
       "truth": { "label": "Gcina ubungqina bakho apho kukhuselekileyo, thetha inyani uze ufune ulwazi lomthetho oluthembekileyo.", "feedback": "Isicelo sokhuseleko kufuneka sibe yingxelo yomntu ngokwakhe.", "consequence": "Ityala liqala ngolwazi oluchanekileyo nenkxaso efanelekileyo." },
       "copy": { "label": "Kopa ibali elanceda omnye umntu.", "feedback": "Ulwazi oluqanjiweyo okanye olubolekiweyo lunokonakalisa kakhulu ukuthembeka.", "consequence": "Inkqubo inokugxila kwizinto ezingqubanayo endaweni yoloyiko lokwenene." },
@@ -246,7 +246,7 @@ const catalog = {
     "question": "Kufuneka aphendule njani umfundi?",
     "law": "Ukungena kuvavanywa emdeni. Amaxwebhu neempendulo kufuneka abonise ukufunda okuyinyaniso nokulungiselelweyo.",
     "plainLaw": "Phatha ubungqina obuyinyaniso bekhosi, imali, i-inshorensi nendawo yokuqala yokuhlala.",
-    "sourceLabel": "Inkonzo yaseIreland yezokufudukela kweli lizwe",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": { "label": "Phendula ngenyaniso uze ubonise ubungqina bekhosi, intlawulo, i-inshorensi, imali nendawo yokuhlala.", "feedback": "Amaxwebhu axhasa injongo yokufunda echaziweyo.", "consequence": "Igosa lingasiqonda isicwangciso ngaphandle kokuxhomekeka kuqikelelo." },
       "work": { "label": "Yithi eyona njongo ngumsebenzi wexesha elipheleleyo.", "feedback": "Oku kungqubana nesicelo sokufunda.", "consequence": "Injongo yohambo ibonakala ingahambelani nesicelo." },
@@ -344,7 +344,7 @@ const catalog = {
     "question": "Leliphi inyathelo elidala ukhuseleko olungakumbi?",
     "law": "Abafuduki bangafuna ulwazi oluzimeleyo ngemvume yokuhlala, umsebenzi, impilo, ukhuseleko neenkonzo zendawo. Inkxaso yongxamiseko neyeengcali isafumaneka xa ubudlelwane bungakhuselekanga.",
     "plainLaw": "Gcina iikopi zamaxwebhu akho uze ufunde indlela yokufikelela kwiinkonzo ezizimeleyo.",
-    "sourceLabel": "Inkonzo yaseIreland yezokufudukela kweli lizwe",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": { "label": "Gcina iikopi zamaxwebhu akho uze unxibelelane neengcebiso ezizimeleyo, uluntu neenkonzo zempilo.", "feedback": "Uthungelwano olubanzi lwenkxaso luphucula ukuzimela nokhuseleko kubomi bemihla ngemihla.", "consequence": "Umntu angathatha izigqibo enolwazi engaxhomekekanga kubudlelwane obunye kuyo yonke into." },
       "all": { "label": "Vumela umxhasi agcine onke amaxwebhu namagama okungena afihlakeleyo.", "feedback": "Abantu abadala kufuneka bagcine ukufikelela okukhuselekileyo kwiinkcukacha zabo zesazisi neeakhawunti.", "consequence": "Isigqibo ngasinye sobomi sixhomekeka kumxhasi." },
@@ -358,7 +358,7 @@ const catalog = {
     "question": "Yintoni ekufuneka ikhokele isigqibo sakhe?",
     "law": "Isicelo sokhuseleko sivavanywa ngokomngcipheko womntu wentshutshiso okanye wokwenzakala kakhulu. Ukukhubazeka nokuba ngumzali okhulisa umntwana yedwa kunokudala iimfuno ezikhethekileyo zokwamkelwa okanye zenkqubo, kodwa azisigqibi ngokwazo isicelo.",
     "plainLaw": "Chaza uloyiko lokwenene lokubuyela kwilizwe osuka kulo uze uchonge ngokwahlukileyo inkxaso oyifunayo ukuze uthathe inxaxheba ngokukhuselekileyo kwinkqubo.",
-    "sourceLabel": "IBhunga laseIreland leembacu: izicelo emva komhla we-12 kuJuni 2026",
+    "sourceLabel": "IBhunga laseIreland leembacu: izicelo ezenziwe ngomhla we-12 kuJuni 2026 okanye emva koko",
     "choices": {
       "separate": { "label": "Chaza umngcipheko wokhuseleko ngenyaniso uze wenze uluhlu olwahlukileyo lweemfuno zokuhamba, zempilo nezobuzali.", "feedback": "Oku kugcina isicelo somthetho neemfuno zokufikeleleka zombini zibonakala.", "consequence": "Abenza izigqibo bafumana ingxelo yokhuseleko ngoxa abasebenzi bokwamkelwa bechonga inkxaso yobomi bemihla ngemihla." },
       "guarantee": { "label": "Cinga ukuba ukukhubazeka ngokuzenzekelayo kuqinisekisa ubume bokuba yimbacu.", "feedback": "Ukuba sesichengeni novavanyo lomthetho lokhuseleko azifani.", "consequence": "Uloyiko lomntu lokubuyela kwilizwe aphuma kulo lusenokungachazwa ngokufanelekileyo." },
@@ -570,8 +570,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Indlela inombolo ye-PPS esetyenziswa ngayo kwiinkonzo zoluntu nakwimisebenzi esemthethweni. Ayiyomvume yokufudukela nokuhlala elizweni.",
   "Choose an immigration purpose": "Iindawo zokuqala ezisemthethweni zokutyelela, ukusebenza, ukufunda, ukuhlala eIreland okanye ukujoyina usapho.",
   "Immigration permission stamps": "Qonda ukuba isitampu esikwikhadi lemvume yokuhlala eIreland sivumela ntoni kwaye sifuna ntoni.",
-  "Applying for international protection": "Kwizicelo ezenziwa emva komhla we-12 kuJuni 2026, jonga indlela yokufaka isicelo neyokufika kwiziko lolwamkelo laseCitywest.",
-  "Applications made after 12 June 2026": "Ulwazi ngolwimi olulula ngoMthetho woKhuseleko lwaMazwe ngaMazwe ka-2026 nemigaqo esebenza kwizicelo ezitsha.",
+  "Applying for international protection": "Kwizicelo ezenziwe ngomhla we-12 kuJuni 2026 okanye emva koko, jonga indlela yokufaka isicelo neyokufika kwiziko lolwamkelo laseCitywest.",
+  "Applications made on or after 12 June 2026": "Ulwazi ngolwimi olulula ngoMthetho woKhuseleko lwaMazwe ngaMazwe ka-2026 nemigaqo esebenza kwizicelo ezitsha.",
   "Accommodation and reception supports": "Ulwazi ngeendawo zokuhlala ze-IPAS, iinkonzo, impilo-ntle yabahlali nezikhalazo.",
   "Vulnerability and accommodation needs": "Indlela abafaki-zicelo abanokuchaza ngayo ukukhubazeka, impilo, ubuzali nezinye iimfuno ezikhethekileyo zokwamkelwa, nendlela eziqwalaselwa ngayo iinkxalabo zendawo yokuhlala.",
   "Independent legal and practical support": "Ulwazi, ukumela amalungelo neenkonzo zomthetho, zezindlu, zengqesho, zolutsha nezokuhlaliswa kwakhona.",

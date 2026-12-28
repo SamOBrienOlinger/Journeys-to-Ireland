@@ -2,10 +2,36 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "authorityHeading": "Ìjọba àti àwọn àjọ tí òfin dá sílẹ̀",
+  "independentHeading": "Ìmọ̀ràn àti ìtìlẹ́yìn láti ọ̀dọ̀ àwọn àjọ olómìnira",
   "protectionGuidance": {
+    "tara": {
+      "title": "Ẹjọ́ kòtẹ́milọ́rùn – ìbéèrè ààbò ní ọjọ́ 12 Oṣù Kẹfà 2026 tàbí lẹ́yìn náà",
+      "description": "Tí o bá béèrè fún ààbò àgbáyé ní ọjọ́ yìí tàbí lẹ́yìn náà, kan sí TARA fún ẹjọ́ kòtẹ́milọ́rùn. Wo ọjọ́ ìkẹyìn nínú lẹ́tà ìpinnu rẹ kí o sì gba ìmọ̀ràn òfin lẹ́sẹ̀kẹsẹ̀."
+    },
+    "ipat": {
+      "title": "Ẹjọ́ kòtẹ́milọ́rùn – ìbéèrè ààbò ṣáájú ọjọ́ 12 Oṣù Kẹfà 2026",
+      "description": "Tí o bá béèrè fún ààbò àgbáyé ṣáájú ọjọ́ yìí, kan sí IPAT fún ẹjọ́ kòtẹ́milọ́rùn. Wo ọjọ́ ìkẹyìn nínú lẹ́tà ìpinnu rẹ kí o sì gba ìmọ̀ràn òfin lẹ́sẹ̀kẹsẹ̀."
+    },
+    "pps": {
+      "title": "Béèrè fún nọ́ńbà PPS lórí ayélujára",
+      "description": "Lo MyWelfare láti wo àwọn ìwé tí o nílò àti bí o ṣe lè béèrè fún nọ́ńbà ìdánimọ̀ rẹ fún àwọn iṣẹ́ ìjọba (PPS)."
+    },
+    "permits": {
+      "title": "Ìròyìn tuntun nípa ìwé àṣẹ iṣẹ́",
+      "description": "Kí o tó fi ìbéèrè sílẹ̀, ṣàyẹ̀wò àwọn àyípadà sí owó iṣẹ́ tó kéré jù tí a béèrè, àwọn iṣẹ́ tó yẹ àti àwọn ìlànà míì fún ìwé àṣẹ."
+    },
+    "citizenship": {
+      "title": "Jíjẹ́ ọmọ orílẹ̀-èdè lẹ́yìn gbígba ààbò àgbáyé",
+      "description": "Fún ìbéèrè láti di ọmọ orílẹ̀-èdè láti ọjọ́ 8 Oṣù Kejìlá 2025 lọ, àwọn tó gba ààbò àgbáyé sábà nílò ọdún márùn-ún ti ìgbé tí òfin kà sí. Ṣàyẹ̀wò àwọn àkókò tí a lè kà sí i."
+    },
+    "equality": {
+      "title": "Ìyàsọ́tọ̀ nínú iṣẹ́ ìpèsè àti ilé gbígbé",
+      "description": "Wo àwọn òfin ìdọ́gba (Equal Status Acts), pẹ̀lú ààbò fún àwọn Travellers àti Roma, bí o ṣe lè fi tó olùpèsè iṣẹ́ létí àti àkókò tó wà fún fífi ẹ̀sùn sílẹ̀."
+    },
     "temporary": {
       "title": "Ààbò ìgbà díẹ̀ fún àwọn tó ń sá kúrò ní Ukraine",
-      "description": "Ṣàyẹ̀wò ẹni tó lè béèrè fún ààbò yìí ní Ireland àti ẹ̀rí tí ìwọ àti ìdílé rẹ lè ní láti fi hàn."
+      "description": "Ṣé o ń fi ìbéèrè sílẹ̀ láti ọjọ́ 5 Oṣù Kẹjọ 2026 lọ? Ṣàyẹ̀wò ẹ̀rí tó fi hàn pé o ní àṣẹ láti kúrò ní Ukraine àti bí ààbò ìgbà díẹ̀ tí o ti gbà ní orílẹ̀-èdè EU mìíràn ṣe kan yíyẹ rẹ."
     },
     "renewal": {
       "title": "Ìsọ̀tun káàdì IRP fún àwọn tó ní ààbò ìgbà díẹ̀",
@@ -13,7 +39,7 @@ const copy: LearningCopy = {
     },
     "labour": {
       "title": "Àṣẹ láti wọ ọjà iṣẹ́ fún àwọn tó ń béèrè ààbò àgbáyé",
-      "description": "Ṣé o ń dúró de ìpinnu? Ṣàyẹ̀wò ìgbà tí o lè béèrè fún àṣẹ láti ṣiṣẹ́, àwọn ìwé tí o nílò àti bí o ṣe lè tún àṣẹ náà ṣe."
+      "description": "O lè fi ìbéèrè sílẹ̀ lẹ́yìn oṣù márùn-ún. Tí o kò bá rí ìpinnu àkọ́kọ́ gbà láàárín oṣù mẹ́fà tí o sì mú àwọn ìlànà míì ṣẹ, o lè yẹ fún àṣẹ náà. Dúró de àṣẹ kí o tó ṣiṣẹ́."
     },
     "temporaryWork": {
       "title": "Ṣíṣiṣẹ́ lábẹ́ ààbò ìgbà díẹ̀",
@@ -21,7 +47,7 @@ const copy: LearningCopy = {
     },
     "family": {
       "title": "Bí àwọn tó ti gba ààbò àgbáyé ṣe lè tún darapọ̀ mọ́ ìdílé wọn",
-      "description": "Tí o bá ní ipò olùsádi tàbí ààbò àfikún (subsidiary protection), ṣàyẹ̀wò ẹni tó lè wá bá ọ gbé, bí àkókò ìdúró ṣe gùn tó, àwọn ipò tí àwọn ìlànà kan lè má kàn ọ́ àti bí o ṣe lè fi ìwé ìbéèrè sílẹ̀."
+      "description": "Fún ìdílé tó wà ní òkè òkun, ìdúró sábà máa ń jẹ́ ọdún méjì láti ọjọ́ tí o gba ààbò. Lábẹ́ abala 206, àwọn tó ń ṣe onígbọ̀wọ́ tí wọ́n béèrè ààbò nígbà tí wọ́n jẹ́ ọmọdé láìsí àgbàlagbà tó bá wọn rìn lè béèrè pé kí wọ́n yọ ìdúró náà kúrò. A kò lè yọ ìdúró ọdún méjì kúrò fún àjọṣe tó bẹ̀rẹ̀ lẹ́yìn wíwọ orílẹ̀-èdè náà."
     }
   },
   "movingGuide": {

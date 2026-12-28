@@ -76,3 +76,40 @@ test("the learning guide, work decision and fact checks lead to the relevant off
   const fact = factEntries.find(({ id }) => id === "asylum-employment");
   assert.equal(evidenceSources[fact.evidenceIds[0]].url, protectionUrls.labour);
 });
+
+test("appeals use the protection application date and family cases distinguish the two waits", async () => {
+  const { protectionUrls } = await import("../app/protection-guidance.ts");
+  const [status, family, work] = immigrationQuestions;
+  const appeal = url => status.sources.find(source => source.href === url).title;
+  assert.match(appeal(protectionUrls.tara), /on or after 12 June 2026/);
+  assert.match(appeal(protectionUrls.ipat), /before 12 June 2026/);
+  assert.match(status.nextStep, /appeal deadline/);
+  assert.match(status.guidance[1].text, /5 August 2026.*Ukraine.*EU country/);
+  assert.match(family.guidance[0].text, /two years from the grant.*unaccompanied minor.*section 206/);
+  assert.match(family.guidance[1].text, /after the sponsor entered.*cannot be waived/);
+  assert.match(family.guidance[2].text, /already in Ireland.*section 204.*before 12 June 2026/);
+  assert.match(work.guidance[0].text, /five months.*six months.*Wait for permission/);
+  assert.deepEqual(filterImmigrationQuestions("work", "IPA Certificate").map(item => item.id), [work.id]);
+  assert.deepEqual(filterImmigrationQuestions("family", "unaccompanied minor").map(item => item.id), [family.id]);
+});
+
+test("each task has a single logged destination, with review dates only for retrieved pages", async () => {
+  const { protectionResources, protectionUrls, isdPublisher } = await import("../app/protection-guidance.ts");
+  const { sourceVerificationLog, sourceInfo } = await import("../app/source-info.ts");
+  const { default: en } = await import("../app/learning-copy/en.ts");
+  const tasks = protectionResources(en);
+  assert.deepEqual(new Set(tasks.map(task => task.href)), new Set(Object.values(protectionUrls)));
+  for (const task of tasks) {
+    const records = sourceVerificationLog.filter(item => item.url === task.href);
+    assert.equal(records.length, 1, task.href);
+    assert.equal(records[0].publisher, task.organisation);
+    assert.equal(records[0].status === "retrieved", Boolean(sourceInfo(task.href).checkedAt));
+    assert.ok(immigrationQuestions.some(question => question.sources.some(source => source.href === task.href)), task.href);
+  }
+  assert.equal(sourceInfo(protectionUrls.citizenship).publisher, isdPublisher);
+  assert.equal(sourceInfo(protectionUrls.citizenship).checkedAt, undefined);
+  assert.equal(sourceInfo(protectionUrls.pps).checkedAt, "2026-12-28");
+  const citizens = sourceVerificationLog.filter(item => item.publisher === "Citizens Information");
+  assert.equal(citizens.length, 19);
+  assert.ok(citizens.every(item => item.checkedAt === "2026-12-28"));
+});

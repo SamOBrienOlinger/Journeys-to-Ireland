@@ -16,8 +16,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Bí a ṣe ń lo nọ́ńbà PPS fún àwọn iṣẹ́ ìjọba àti ìbáṣepọ̀ pẹ̀lú àwọn aláṣẹ. Kì í ṣe àṣẹ ìṣílọ.",
   "Choose an immigration purpose": "Àwọn ojú òpó ìjọba láti bẹ̀rẹ̀ àbẹ̀wò, iṣẹ́, ẹ̀kọ́, ìgbé ní Ireland tàbí dídarapọ̀ mọ́ ẹbí.",
   "Immigration permission stamps": "Lóye ohun tí èdìdì tí a kọ sórí Irish Residence Permit ń gbà láàyè àti ohun tí ó ń béèrè.",
-  "Applying for international protection": "Fún àwọn ìbéèrè tí a fi sílẹ̀ lẹ́yìn ọjọ́ 12 Oṣù Kẹfà 2026, wo bí o ṣe lè fi ìbéèrè sílẹ̀ àti bí o ṣe lè dé ibi ìgbàlejò Citywest.",
-  "Applications made after 12 June 2026": "Àlàyé ní èdè tó rọrùn lórí International Protection Act 2026 àti àwọn òfin tí ó kan àwọn ìbéèrè tuntun.",
+  "Applying for international protection": "Fún àwọn ìbéèrè tí a fi sílẹ̀ ní ọjọ́ 12 Oṣù Kẹfà 2026 tàbí lẹ́yìn náà, wo bí o ṣe lè fi ìbéèrè sílẹ̀ àti bí o ṣe lè dé ibi ìgbàlejò Citywest.",
+  "Applications made on or after 12 June 2026": "Àlàyé ní èdè tó rọrùn lórí International Protection Act 2026 àti àwọn òfin tí ó kan àwọn ìbéèrè tuntun.",
   "Accommodation and reception supports": "Àlàyé nípa ibùgbé IPAS, àwọn iṣẹ́, àlàáfíà àwọn olùgbé àti fífi ẹ̀sùn ìṣòro hàn.",
   "Vulnerability and accommodation needs": "Bí àwọn olùbéèrè ṣe lè sọ àìlera ara, ìlera, títọ́ ọmọ àti àwọn àìní pàtàkì mìíràn nígbà ìgbàlejò, àti bí a ṣe ń gbé ìṣòro ibùgbé yẹ̀ wò.",
   "Independent legal and practical support": "Àlàyé, ìgbèjà ẹ̀tọ́, òfin, ilé gbígbé, iṣẹ́, àwọn iṣẹ́ fún ọ̀dọ́ àti ìfìdíkalẹ̀ tuntun.",
@@ -98,7 +98,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Kí ló yẹ kí ó ṣe?",
     "law": "Fìsá fúnni ní àṣẹ láti rìn dé ààlà; òṣìṣẹ́ ìṣíwọlé ló pinnu wíwọlé. Àwọn ìwé àtìlẹ́yìn yẹ kí wọ́n fi ète gidi àti ìṣètò hàn.",
     "plainLaw": "Mú ẹ̀rí òótọ́ tí ó bá ara rẹ̀ mu nípa iṣẹ́, àṣẹ àti àdírẹ́sì àkọ́kọ́ lọ.",
-    "sourceLabel": "Irish Immigration Service",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": {
         "label": "Dáhùn ní òótọ́, kí o sì fi ìwé àṣẹ, fìsá bí ó bá yẹ, àdéhùn àti àlàyé ibùgbé hàn.",
@@ -306,7 +306,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Ìlànà wo ló yẹ kí ó darí ìgbésẹ̀ tó kàn?",
     "law": "Ààbò àgbáyé wà fún àwọn tí ń bẹ̀rù inúnibíni tàbí tí ń dojú kọ ewu ìpalára líle gidi. A ń ṣàyẹ̀wò ìbéèrè kọ̀ọ̀kan lórí òtítọ́ tirẹ̀ lábẹ́ òfin tó wúlò nígbà tí a fi í sílẹ̀.",
     "plainLaw": "Sọ ìtàn òótọ́ tirẹ, kí o sì wá àlàyé òfin ní ìkọ̀kọ̀ ní kùtùkùtù bí ó ti ṣeé ṣe.",
-    "sourceLabel": "Irish Refugee Council: àwọn ìbéèrè lẹ́yìn 12 June 2026",
+    "sourceLabel": "Irish Refugee Council: àwọn ìbéèrè tí a fi sílẹ̀ ní ọjọ́ 12 Oṣù Kẹfà 2026 tàbí lẹ́yìn náà",
     "choices": {
       "truth": {
         "label": "Pa ẹ̀rí ara ẹni mọ́ níbi tí ó ti láàbò, sọ òótọ́, kí o sì wá àlàyé òfin tó ṣeé gbẹ́kẹ̀ lé.",
@@ -488,7 +488,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Báwo ló yẹ kí akẹ́kọ̀ọ́ dáhùn?",
     "law": "A ń ṣàyẹ̀wò wíwọlé ní ààlà. Àwọn ìwé àti ìdáhùn yẹ kí wọ́n fi ètò ẹ̀kọ́ gidi tí a ti múra sílẹ̀ fún hàn.",
     "plainLaw": "Mú ẹ̀rí òótọ́ ètò ẹ̀kọ́, owó, ìdánigbójú àti ibùgbé àkọ́kọ́ lọ.",
-    "sourceLabel": "Irish Immigration Service",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": {
         "label": "Dáhùn ní òótọ́, kí o sì fi ẹ̀rí ètò ẹ̀kọ́, ìsanwó, ìdánigbójú, owó àti ibùgbé hàn.",
@@ -670,7 +670,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Ìgbésẹ̀ wo ló ń mú ààbò pọ̀ sí i?",
     "law": "Àwọn aṣílọ lè wá ìsọfúnni olómìnira nípa ìṣílọ, iṣẹ́, ìlera, ààbò àti iṣẹ́ agbègbè. Ìrànlọ́wọ́ pàjáwìrì àti ti amọ̀ja ṣì wà nígbà tí ìbáṣepọ̀ bá di aláìléwu.",
     "plainLaw": "Pa ẹ̀dà àwọn ìwé tirẹ mọ́, kí o sì kọ́ bí a ṣe ń kàn sí àwọn iṣẹ́ olómìnira.",
-    "sourceLabel": "Irish Immigration Service",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": {
         "label": "Pa ẹ̀dà àwọn ìwé ara ẹni mọ́, kí o sì so pọ̀ mọ́ ìmọ̀ràn olómìnira, àwọn iṣẹ́ àwùjọ àti ìlera.",
@@ -696,7 +696,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Kí ló yẹ kí ó tọ́ ìpinnu rẹ̀ sọ́nà?",
     "law": "A ń ṣàyẹ̀wò ìbéèrè ààbò lórí ewu inúnibíni tàbí ìpalára ńlá fún ẹnìkọ̀ọ̀kan. Àìlera ara àti jíjẹ́ òbí anìkan lè mú àìní ìtẹ́wọ́gbà tàbí ìlànà pàtàkì wá, ṣùgbọ́n àwọn nǹkan wọ̀nyí fúnra wọn kò pinnu ìbéèrè náà.",
     "plainLaw": "Ṣàlàyé ìbẹ̀rù gidi nípa pípàdà sílé, kí o sì ṣàlàyé lọ́tọ̀ ìrànlọ́wọ́ tí a nílò láti kópa nínú ìlànà náà láìsí ewu.",
-    "sourceLabel": "Irish Refugee Council: àwọn ìbéèrè lẹ́yìn 12 Oṣù Kẹfà 2026",
+    "sourceLabel": "Irish Refugee Council: àwọn ìbéèrè tí a fi sílẹ̀ ní ọjọ́ 12 Oṣù Kẹfà 2026 tàbí lẹ́yìn náà",
     "choices": {
       "separate": {
         "label": "Ṣàlàyé ewu tó jẹ́ ìdí fún ààbò lọ́nà òtítọ́, kí o sì ṣe àtòjọ ọ̀tọ̀ fún àìní rírìn kiri, ìlera àti títọ́ ọmọ.",

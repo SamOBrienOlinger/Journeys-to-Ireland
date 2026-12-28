@@ -36,7 +36,7 @@ const catalog = {
     "question": "Wat moet de reiziger doen?",
     "law": "Een visum staat toe om naar de grens te reizen; een immigratiebeambte beslist over de toegang. Bewijsstukken moeten het werkelijke doel en de gemaakte afspraken aantonen.",
     "plainLaw": "Neem waarheidsgetrouw en consistent bewijs mee van de baan, de toestemming en het eerste verblijfsadres.",
-    "sourceLabel": "Ierse immigratiedienst",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": { "label": "Antwoord eerlijk en toon de arbeidsvergunning, het visum indien vereist, het contract en de accommodatiegegevens.", "feedback": "Duidelijk, consistent bewijs ondersteunt het opgegeven reisdoel.", "consequence": "De beambte kan de arbeidsmigratie beoordelen met de juiste documenten." },
       "tourism": { "label": "Zeg dat het alleen om vakantie gaat om vragen over werk te vermijden.", "feedback": "Het verhaal moet overeenkomen met het werkelijke doel en de documenten.", "consequence": "Tegenstrijdige informatie kan ernstige problemen aan de grens veroorzaken." },
@@ -148,7 +148,7 @@ const catalog = {
     "question": "Welk beginsel moet de volgende stap bepalen?",
     "law": "Internationale bescherming is bedoeld voor mensen die vervolging vrezen of een reëel risico op ernstige schade lopen. Elke aanvraag wordt op de individuele feiten beoordeeld volgens het recht dat geldt wanneer zij wordt ingediend.",
     "plainLaw": "Vertel je eigen, ware verhaal en zoek zo vroeg mogelijk vertrouwelijke juridische informatie.",
-    "sourceLabel": "Ierse Vluchtelingenraad: aanvragen na 12 juni 2026",
+    "sourceLabel": "Ierse Vluchtelingenraad: aanvragen vanaf 12 juni 2026",
     "choices": {
       "truth": { "label": "Bewaar persoonlijk bewijs waar dat veilig kan, vertel de waarheid en zoek betrouwbare juridische informatie.", "feedback": "Een beschermingsaanvraag moet het eigen verhaal van de persoon weergeven.", "consequence": "De zaak begint met juiste informatie en passende ondersteuning." },
       "copy": { "label": "Kopieer een verhaal waarmee iemand anders succes had.", "feedback": "Verzonnen of geleende informatie kan de geloofwaardigheid ernstig schaden.", "consequence": "De procedure kan zich richten op tegenstrijdigheden in plaats van de werkelijke angst." },
@@ -246,7 +246,7 @@ const catalog = {
     "question": "Hoe moet de student antwoorden?",
     "law": "Toegang wordt aan de grens beoordeeld. Documenten en antwoorden moeten een echte, goed voorbereide studie aantonen.",
     "plainLaw": "Neem waarheidsgetrouw bewijs mee van de opleiding, financiën, verzekering en eerste accommodatie.",
-    "sourceLabel": "Ierse immigratiedienst",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": { "label": "Antwoord eerlijk en toon bewijs van opleiding, betaling, verzekering, financiën en accommodatie.", "feedback": "De documenten ondersteunen het opgegeven studiedoel.", "consequence": "De beambte kan het plan begrijpen zonder aannames te hoeven doen." },
       "work": { "label": "Zeg dat voltijds werken het hoofddoel is.", "feedback": "Dat is in strijd met een studieaanvraag.", "consequence": "Het reisdoel komt inconsistent over." },
@@ -344,7 +344,7 @@ const catalog = {
     "question": "Welke stap geeft meer zekerheid?",
     "law": "Migranten kunnen onafhankelijke informatie zoeken over immigratie, werk, gezondheid, veiligheid en lokale diensten. Noodhulp en gespecialiseerde ondersteuning blijven beschikbaar wanneer relaties onveilig worden.",
     "plainLaw": "Bewaar kopieën van je eigen documenten en leer hoe je onafhankelijke diensten bereikt.",
-    "sourceLabel": "Ierse immigratiedienst",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": { "label": "Bewaar persoonlijke documentkopieën en leg contact met onafhankelijk advies, gemeenschapsvoorzieningen en zorgdiensten.", "feedback": "Een breder netwerk vergroot praktische zelfstandigheid en veiligheid.", "consequence": "De persoon kan geïnformeerde beslissingen nemen zonder voor alles afhankelijk te zijn van één relatie." },
       "all": { "label": "Laat de referent alle documenten en wachtwoorden bewaren.", "feedback": "Volwassenen moeten veilige toegang houden tot hun eigen identiteits- en accountgegevens.", "consequence": "Elke praktische beslissing wordt afhankelijk van de referent." },
@@ -358,7 +358,7 @@ const catalog = {
     "question": "Waarop moet zij haar beslissing baseren?",
     "law": "Een beschermingsaanvraag wordt beoordeeld op het individuele risico op vervolging of ernstige schade. Een beperking en alleenstaand ouderschap kunnen bijzondere opvang- of procedurele behoeften meebrengen, maar bepalen op zichzelf niet de uitkomst.",
     "plainLaw": "Leg de echte angst voor terugkeer uit en geef afzonderlijk aan welke steun nodig is om veilig aan de procedure deel te nemen.",
-    "sourceLabel": "Ierse Vluchtelingenraad: aanvragen na 12 juni 2026",
+    "sourceLabel": "Ierse Vluchtelingenraad: aanvragen vanaf 12 juni 2026",
     "choices": {
       "separate": { "label": "Leg het beschermingsrisico eerlijk uit en maak apart een lijst van mobiliteits-, gezondheids- en opvoedingsbehoeften.", "feedback": "Zo blijven zowel de juridische aanvraag als de toegankelijkheidsbehoeften zichtbaar.", "consequence": "Beslissers ontvangen het beschermingsverhaal, terwijl opvangmedewerkers praktische steun kunnen bepalen." },
       "guarantee": { "label": "Ga ervan uit dat een beperking automatisch vluchtelingenstatus garandeert.", "feedback": "Kwetsbaarheid en de juridische toets voor bescherming zijn niet hetzelfde.", "consequence": "De persoonlijke angst voor terugkeer wordt mogelijk niet goed uitgelegd." },
@@ -570,8 +570,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Hoe een PPS-nummer wordt gebruikt voor overheidsdiensten en officiële transacties. Het is geen immigratietoestemming.",
   "Choose an immigration purpose": "Officiële startpunten voor bezoeken, werken, studeren, wonen in Ierland of gezinshereniging.",
   "Immigration permission stamps": "Begrijp wat de stempel op een Ierse verblijfskaart toestaat en vereist.",
-  "Applying for international protection": "Voor aanvragen na 12 juni 2026 vind je hier de aanvraagprocedure en de route naar het opvangcentrum in Citywest.",
-  "Applications made after 12 June 2026": "Begrijpelijke informatie over de Wet internationale bescherming 2026 en de regels voor nieuwere aanvragen.",
+  "Applying for international protection": "Voor aanvragen vanaf 12 juni 2026 vind je hier de aanvraagprocedure en de route naar het opvangcentrum in Citywest.",
+  "Applications made on or after 12 June 2026": "Begrijpelijke informatie over de Wet internationale bescherming 2026 en de regels voor nieuwere aanvragen.",
   "Accommodation and reception supports": "Informatie over IPAS-accommodatie, diensten, bewonerswelzijn en klachten.",
   "Vulnerability and accommodation needs": "Hoe aanvragers beperking, gezondheid, ouderschap en andere bijzondere opvangbehoeften kunnen aangeven en hoe accommodatiezorgen worden beoordeeld.",
   "Independent legal and practical support": "Informatie, belangenbehartiging en diensten voor rechtshulp, huisvesting, werk, jongeren en hervestiging.",

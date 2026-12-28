@@ -16,8 +16,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "PPS numarasının kamu hizmetleri ve resmî işlemlerde nasıl kullanıldığı. Bu numara göçmenlik izni değildir.",
   "Choose an immigration purpose": "İrlanda'yı ziyaret etmek, çalışmak, okumak, burada yaşamak veya aileye katılmak için resmî başlangıç noktaları.",
   "Immigration permission stamps": "İrlanda Oturum İzni üzerinde kayıtlı damganın nelere izin verdiğini ve hangi yükümlülükleri getirdiğini öğrenin.",
-  "Applying for international protection": "12 Haziran 2026’dan sonraki başvurular için nasıl başvuracağınızı ve Citywest Kabul Merkezine nasıl gideceğinizi öğrenin.",
-  "Applications made after 12 June 2026": "2026 Uluslararası Koruma Yasası ve daha yeni başvurulara uygulanan kurallar hakkında sade dille bilgiler.",
+  "Applying for international protection": "12 Haziran 2026 tarihinde veya sonrasında yapılan başvurular için nasıl başvuracağınızı ve Citywest Kabul Merkezine nasıl gideceğinizi öğrenin.",
+  "Applications made on or after 12 June 2026": "2026 Uluslararası Koruma Yasası ve daha yeni başvurulara uygulanan kurallar hakkında sade dille bilgiler.",
   "Accommodation and reception supports": "IPAS barınması, hizmetleri, sakinlerin refahı ve şikâyetler hakkında bilgiler.",
   "Vulnerability and accommodation needs": "Başvuru sahiplerinin engellilik, sağlık, ebeveynlik ve diğer özel kabul ihtiyaçlarını nasıl belirtebileceği ve barınma sorunlarının nasıl değerlendirildiği.",
   "Independent legal and practical support": "Bilgilendirme, hak savunuculuğu, hukuk, barınma, istihdam, gençlik ve yeniden yerleşim hizmetleri.",
@@ -98,7 +98,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Ne yapmalı?",
     "law": "Vize, sınıra kadar seyahat etmeye izin verir; girişe göçmenlik görevlisi karar verir. Destekleyici belgeler gerçek amacı ve düzenlemeleri göstermelidir.",
     "plainLaw": "İş, izin ve ilk adres hakkında doğru ve tutarlı kanıtlar taşıyın.",
-    "sourceLabel": "İrlanda Göçmenlik Hizmetleri",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": {
         "label": "Doğru yanıt verip çalışma iznini, gerekiyorsa vizeyi, sözleşmeyi ve konaklama bilgilerini gösterin.",
@@ -306,7 +306,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Bir sonraki adıma hangi ilke yön vermeli?",
     "law": "Uluslararası koruma, zulümden korkan veya gerçek bir ciddi zarar riskiyle karşılaşan kişiler içindir. Her başvuru, yapıldığı tarihte geçerli hukuk kapsamında kendi bireysel olgularına göre değerlendirilir.",
     "plainLaw": "Kendi gerçek hikâyenizi anlatın ve mümkün olduğunca erken gizli hukuki bilgi alın.",
-    "sourceLabel": "Irish Refugee Council: 12 Haziran 2026 sonrası başvurular",
+    "sourceLabel": "Irish Refugee Council: 12 Haziran 2026 tarihinde veya sonrasında yapılan başvurular",
     "choices": {
       "truth": {
         "label": "Güvenli olduğu ölçüde kişisel kanıtları saklayın, doğruyu söyleyin ve güvenilir hukuki bilgi arayın.",
@@ -488,7 +488,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Öğrenci nasıl yanıt vermeli?",
     "law": "Giriş sınırda değerlendirilir. Belgeler ve yanıtlar, gerçek ve hazırlanmış bir öğrenim planını göstermelidir.",
     "plainLaw": "Program, mali kaynaklar, sigorta ve ilk konaklama hakkında doğru kanıtlar taşıyın.",
-    "sourceLabel": "İrlanda Göçmenlik Hizmetleri",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": {
         "label": "Doğru yanıt verip program, ödeme, sigorta, mali kaynak ve konaklama kanıtlarını gösterin.",
@@ -670,7 +670,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Hangi adım daha fazla güvence sağlar?",
     "law": "Göçmenler göçmenlik, çalışma, sağlık, güvenlik ve yerel hizmetler hakkında bağımsız bilgi alabilir. İlişkiler güvensiz hâle geldiğinde acil ve uzman destekler sunulmaya devam eder.",
     "plainLaw": "Kendi belgelerinizin kopyalarını saklayın ve bağımsız hizmetlere nasıl ulaşacağınızı öğrenin.",
-    "sourceLabel": "İrlanda Göçmenlik Hizmetleri",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": {
         "label": "Kişisel belgelerin kopyalarını saklayın; bağımsız danışmanlık, topluluk ve sağlık hizmetleriyle bağlantı kurun.",
@@ -696,7 +696,7 @@ const catalog: JourneyTranslationCatalog = {
     "question": "Kararına ne yön vermeli?",
     "law": "Koruma talebi, kişinin zulüm veya ciddi zarar riski üzerinden değerlendirilir. Engellilik ve tek ebeveynlik, özel kabul veya usul ihtiyaçları doğurabilir ancak tek başına talebin sonucunu belirlemez.",
     "plainLaw": "Gerçek geri dönüş korkusunu açıklayın ve sürece güvenle katılmak için gereken desteği ayrıca belirtin.",
-    "sourceLabel": "Irish Refugee Council: 12 Haziran 2026 sonrası başvurular",
+    "sourceLabel": "Irish Refugee Council: 12 Haziran 2026 tarihinde veya sonrasında yapılan başvurular",
     "choices": {
       "separate": {
         "label": "Koruma gerektiren riski doğru anlatın; hareketlilik, sağlık ve ebeveynlik ihtiyaçları için ayrı bir liste yapın.",

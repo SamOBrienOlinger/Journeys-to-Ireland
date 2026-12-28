@@ -198,7 +198,7 @@ test("moving guidance uses production sources and preserves destinations across 
     const source = sourceInfo(resource.href);
     assert.equal(source.publisher, "Citizens Information");
     assert.equal(source.scope, resource.scope);
-    assert.equal(source.checkedAt, undefined, "Indexed snippets must not be presented as a page consultation.");
+    assert.equal(source.checkedAt, "2026-12-28", "The production page was checked in a browser.");
   }
 
   for (const language of languages) {

@@ -253,7 +253,7 @@ export const stepsByRoute: Record<RouteKey, Step[]> = {
       question: "What should they do?",
       law: "A visa permits travel to the border; an immigration officer decides entry. Supporting documents should show the genuine purpose and arrangements.",
       plainLaw: "Carry truthful, consistent evidence of the job, permission and first address.",
-      sourceLabel: "Irish Immigration Service",
+      sourceLabel: "Immigration Service Delivery (ISD)",
       sourceUrl: official.work,
       choices: [
         { id: "answer", label: "Answer truthfully and show the permit, visa if required, contract and accommodation details.", correct: true, feedback: "Clear, consistent evidence supports the stated purpose of travel.", consequence: "The officer can assess the work journey using the correct documents." },
@@ -362,7 +362,7 @@ export const stepsByRoute: Record<RouteKey, Step[]> = {
       scene: "Return feels unsafe. Friends offer conflicting advice and one person suggests inventing a stronger story.",
       question: "What principle should guide the next step?",
       law: "International protection is for people who fear persecution or face a real risk of serious harm. Each application is assessed on its individual facts under the law applying when it is made.",
-      plainLaw: "Tell your own truthful story and get confidential legal information as early as possible.", sourceLabel: "Irish Refugee Council: applications after 12 June 2026", sourceUrl: official.refugeeCouncil,
+      plainLaw: "Tell your own truthful story and get confidential legal information as early as possible.", sourceLabel: "Irish Refugee Council: applications on or after 12 June 2026", sourceUrl: official.refugeeCouncil,
       choices: [
         { id: "truth", label: "Keep personal evidence where safe, tell the truth and seek reliable legal information.", correct: true, feedback: "A protection claim must be the person’s own account.", consequence: "The case begins with accurate information and appropriate support." },
         { id: "copy", label: "Copy a story that worked for someone else.", feedback: "Invented or borrowed information can seriously damage credibility.", consequence: "The process may focus on contradictions rather than the real fear." },
@@ -449,7 +449,7 @@ export const stepsByRoute: Record<RouteKey, Step[]> = {
       scene: "The officer asks where the student will live, how the course is funded and when it begins.",
       question: "How should the student respond?",
       law: "Entry is assessed at the border. Documents and answers should demonstrate a genuine, prepared course of study.",
-      plainLaw: "Carry truthful evidence of the course, finances, insurance and first accommodation.", sourceLabel: "Irish Immigration Service", sourceUrl: official.study,
+      plainLaw: "Carry truthful evidence of the course, finances, insurance and first accommodation.", sourceLabel: "Immigration Service Delivery (ISD)", sourceUrl: official.study,
       choices: [
         { id: "show", label: "Answer truthfully and show the course, payment, insurance, finance and accommodation evidence.", correct: true, feedback: "The documents support the stated study purpose.", consequence: "The officer can understand the plan without relying on assumptions." },
         { id: "work", label: "Say the main purpose is full-time work.", feedback: "That conflicts with a study application.", consequence: "The purpose of travel appears inconsistent." },
@@ -535,7 +535,7 @@ export const stepsByRoute: Record<RouteKey, Step[]> = {
       scene: "The move feels isolating, and the family member depends on the sponsor for every document, appointment and social contact.",
       question: "Which step creates greater security?",
       law: "Migrants can seek independent information about immigration, work, health, safety and local services. Emergency and specialist supports remain available when relationships become unsafe.",
-      plainLaw: "Keep copies of your own documents and learn how to reach independent services.", sourceLabel: "Irish Immigration Service", sourceUrl: official.family,
+      plainLaw: "Keep copies of your own documents and learn how to reach independent services.", sourceLabel: "Immigration Service Delivery (ISD)", sourceUrl: official.family,
       choices: [
         { id: "network", label: "Keep personal document copies and connect with independent advice, community and health services.", correct: true, feedback: "A wider support network improves practical independence and safety.", consequence: "The person can make informed decisions without relying on one relationship for everything." },
         { id: "all", label: "Let the sponsor keep every document and password.", feedback: "Adults should retain safe access to their own identity and account information.", consequence: "Every practical decision becomes dependent on the sponsor." },
@@ -550,7 +550,7 @@ export const stepsByRoute: Record<RouteKey, Step[]> = {
       question: "What should guide her decision?",
       law: "A protection claim is assessed on the individual risk of persecution or serious harm. Disability and single parenthood may create special reception or procedural needs, but do not by themselves decide the claim.",
       plainLaw: "Explain the real fear of return and separately identify the support needed to participate safely in the process.",
-      sourceLabel: "Irish Refugee Council: applications after 12 June 2026", sourceUrl: official.refugeeCouncil,
+      sourceLabel: "Irish Refugee Council: applications on or after 12 June 2026", sourceUrl: official.refugeeCouncil,
       choices: [
         { id: "separate", label: "Explain the protection risk truthfully and make a separate list of mobility, health and parenting needs.", correct: true, feedback: "This keeps the legal claim and access needs both visible.", consequence: "Decision-makers receive the protection account while reception staff can identify practical support." },
         { id: "guarantee", label: "Assume disability automatically guarantees refugee status.", feedback: "Vulnerability and the legal test for protection are not the same.", consequence: "The personal fear of return may not be properly explained." },

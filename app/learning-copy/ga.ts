@@ -1,10 +1,36 @@
 import type { LearningCopy } from "./en";
 
 const copy = {
+  authorityHeading: "An Rialtas agus comhlachtaí reachtúla",
+  independentHeading: "Comhairle agus tacaíocht neamhspleách",
   protectionGuidance: {
+    tara: {
+      title: "Achomhairc ar chosaint idirnáisiúnta – iarratais ón 12 Meitheamh 2026 ar aghaidh",
+      description: "Má rinne tú iarratas ar chosaint idirnáisiúnta ar an dáta sin nó ina dhiaidh, déan achomharc chuig TARA. Seiceáil an spriocdháta sa litir chinnidh agus lorg comhairle dlí láithreach.",
+    },
+    ipat: {
+      title: "Achomhairc ar chosaint idirnáisiúnta – iarratais roimh an 12 Meitheamh 2026",
+      description: "Má rinne tú iarratas ar chosaint idirnáisiúnta roimh an dáta sin, déan achomharc chuig IPAT. Seiceáil an spriocdháta sa litir chinnidh agus lorg comhairle dlí láithreach.",
+    },
+    pps: {
+      title: "Déan iarratas ar uimhir PSP ar líne",
+      description: "Faigh amach ar MyWelfare cé na doiciméid a theastaíonn uait agus conas iarratas a dhéanamh ar uimhir phearsanta seirbhíse poiblí (PSP).",
+    },
+    permits: {
+      title: "Nuacht faoi cheadanna fostaíochta",
+      description: "Sula ndéanfaidh tú iarratas, seiceáil na hathruithe ar an íosphá riachtanach, ar na gairmeacha incháilithe agus ar choinníollacha eile an cheada.",
+    },
+    citizenship: {
+      title: "Saoránacht tar éis cosaint idirnáisiúnta a fháil",
+      description: "I gcás iarratais ar shaoránacht ón 8 Nollaig 2025 ar aghaidh, is gnách go mbíonn cúig bliana de chónaí ináirithe ag teastáil ó dhaoine ar deonaíodh cosaint idirnáisiúnta dóibh. Seiceáil cé na tréimhsí a chuirtear san áireamh.",
+    },
+    equality: {
+      title: "Idirdhealú i seirbhísí agus i dtithíocht",
+      description: "Léigh na hAchtanna um Stádas Comhionann chun an chosaint do Thaistealaithe agus do Romaigh a thuiscint. Seiceáil conas fógra a thabhairt don soláthraí agus na teorainneacha ama do ghearáin.",
+    },
     temporary: {
       title: "Cosaint shealadach do dhaoine atá ag teitheadh ón Úcráin",
-      description: "Seiceáil cé atá in ann iarratas a dhéanamh in Éirinn agus cén fhianaise a d’fhéadfadh a bheith ag teastáil uait féin agus ó do theaghlach.",
+      description: "An bhfuil tú ag déanamh iarratais ón 5 Lúnasa 2026 ar aghaidh? Seiceáil cén fhianaise a theastaíonn chun a léiriú go raibh cead agat an Úcráin a fhágáil agus cén tionchar a bhíonn ag cosaint shealadach a deonaíodh duit cheana i dtír eile san AE ar d’incháilitheacht.",
     },
     renewal: {
       title: "Cárta IRP a athnuachan faoi chosaint shealadach",
@@ -12,7 +38,7 @@ const copy = {
     },
     labour: {
       title: "Cead rochtana ar an margadh saothair d’iarratasóirí ar chosaint idirnáisiúnta",
-      description: "An bhfuil tú ag fanacht le cinneadh? Seiceáil cathain is féidir leat iarratas a dhéanamh ar chead oibre, cé na doiciméid a theastaíonn uait agus conas an cead a athnuachan.",
+      description: "Féadfaidh tú iarratas a dhéanamh tar éis cúig mhí. Mura bhfaigheann tú an chéad chinneadh laistigh de shé mhí agus má chomhlíonann tú na coinníollacha eile, d’fhéadfá a bheith incháilithe. Fan go bhfaighidh tú cead sula dtosóidh tú ag obair.",
     },
     temporaryWork: {
       title: "Ag obair faoi chosaint shealadach",
@@ -20,7 +46,7 @@ const copy = {
     },
     family: {
       title: "Athaontú teaghlaigh do dhaoine ar deonaíodh cosaint idirnáisiúnta dóibh",
-      description: "Má tá stádas dídeanaí nó cosaint choimhdeach agat, seiceáil cé atá in ann teacht chun cónaí leat, na tréimhsí feithimh, na heisceachtaí a d’fhéadfadh a bheith i gceist agus conas iarratas a dhéanamh.",
+      description: "Más thar lear atá do theaghlach, is gnách go bhfanann tú dhá bhliain ón lá a deonaíodh cosaint duit. Faoi alt 206, féadfaidh urraitheoirí a bhí ina mionaoisigh neamhthionlactha nuair a d’iarr siad cosaint tarscaoileadh a iarraidh. Ní féidir an tréimhse dhá bhliain a tharscaoileadh i gcás caidrimh a thosaigh tar éis teacht isteach sa Stát.",
     },
   },
   movingGuide: {

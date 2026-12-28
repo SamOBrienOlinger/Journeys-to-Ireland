@@ -2,10 +2,36 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "authorityHeading": "Guvɛrnema mpe bibongiseli oyo esalemá na mibeko",
+  "independentHeading": "Toli mpe lisungi ya bibongiseli ya lipanda",
   "protectionGuidance": {
+    "tara": {
+      "title": "Kosɛnga ete bátalela ekateli lisusu – bosɛngi ya libateli na mokolo ya 12 Yuni 2026 to nsima na yango",
+      "description": "Soki osɛngaki libateli ya mokili mobimba na mokolo yango to nsima na yango, kendá epai ya TARA. Talá mokolo ya nsuka na mokanda ya ekateli mpe luká toli ya moto ya mibeko mbala moko."
+    },
+    "ipat": {
+      "title": "Kosɛnga ete bátalela ekateli lisusu – bosɛngi ya libateli liboso ya 12 Yuni 2026",
+      "description": "Soki osɛngaki libateli ya mokili mobimba liboso ya mokolo yango, kendá epai ya IPAT. Talá mokolo ya nsuka na mokanda ya ekateli mpe luká toli ya moto ya mibeko mbala moko."
+    },
+    "pps": {
+      "title": "Kosɛnga nimero PPS na internet",
+      "description": "Talá na MyWelfare mikanda oyo osengeli kopesa mpe ndenge ya kosɛnga nimero na yo mpo na misala ya Leta (PPS)."
+    },
+    "permits": {
+      "title": "Mbongwana ya mibeko ya ndingisa ya mosala",
+      "description": "Liboso ya kosɛnga, talá mbongwana na lifuti ya nse oyo esɛngami, misala oyo ekoki kozwa ndingisa mpe masɛngami mosusu."
+    },
+    "citizenship": {
+      "title": "Kokóma mwana-mboka nsima ya kozwa libateli ya mokili mobimba",
+      "description": "Mpo na masɛngi ya kokóma mwana-mboka kobanda mokolo ya 8 Desɛmbɛ 2025, mbala mingi bato oyo bazwi libateli ya mokili mobimba basengeli kofanda mbula mitano oyo mibeko endimi. Talá bileko oyo etángamaka."
+    },
+    "equality": {
+      "title": "Bokaboli bato na ndenge ya kozwa misala mpe ndako",
+      "description": "Talá mibeko ya bokokani (Equal Status Acts), ndenge ebatelaka bato ya Travellers mpe Roma, ndenge ya koyebisa mopesi ya mosala mpe ntango ya kotya likambo."
+    },
     "temporary": {
       "title": "Libateli ya ntango moke mpo na bato oyo bazali kokima Ukraine",
-      "description": "Talá soki nani akoki kosɛnga libateli yango na Ireland mpe bilembeteli nini yo ná libota na yo bokoki kosengela kopesa."
+      "description": "Ozali kosɛnga kobanda mokolo ya 5 sanza ya mwambe 2026? Talá bilembeteli mpo na kolakisa ete bapesaki yo ndingisa ya kolongwa na Ukraine. Talá mpe ndenge libateli ya ntango moke oyo ozwaki liboso na mboka mosusu ya EU ekoki kobongola makoki na yo ya kozwa yango."
     },
     "renewal": {
       "title": "Kozongisa sika karte IRP mpo na bato oyo bazali na libateli ya ntango moke",
@@ -13,7 +39,7 @@ const copy: LearningCopy = {
     },
     "labour": {
       "title": "Ndingisa ya kokɔta na zando ya mosala mpo na basɛngi ya libateli ya mokili mobimba",
-      "description": "Ozali kozela ekateli? Talá ntango nini okoki kosɛnga ndingisa ya kosala, mikanda nini osengeli kopesa mpe ndenge ya kozongisa ndingisa yango sika."
+      "description": "Okoki kosɛnga nsima ya sanza mitano. Soki ozwi ekateli ya liboso te na kati ya sanza motoba mpe okokisi masɛngami mosusu, okoki kozwa ndingisa. Zelá ndingisa liboso ya kobanda mosala."
     },
     "temporaryWork": {
       "title": "Kosala ntango ozali na libateli ya ntango moke",
@@ -21,7 +47,7 @@ const copy: LearningCopy = {
     },
     "family": {
       "title": "Koyangana lisusu ya mabota ya bato oyo bazwi libateli ya mokili mobimba",
-      "description": "Soki ondimami lokola mokimi-mboka to ozwi libateli ya kobakisa (subsidiary protection), talá nani akoki koya kofanda na yo, ntango boni osengeli kozela, makambo oyo ekoki kosala ete masɛngami mosusu etalela yo te mpe ndenge ya kosɛnga."
+      "description": "Mpo na libota oyo ezali na mboka mosusu, mbala mingi osengeli kozela mbula mibale kobanda ntango ozwaki libateli. Na kolanda eteni 206, bato oyo bazali kosɛnga ete libota eya mpe oyo basɛngaki libateli ntango bazalaki bana kozanga mokóló oyo azalaki kokamba bango bakoki kosɛnga ete bálongola ntango yango ya kozela. Mpo na boyokani oyo ebandaki nsima ya kokɔta na mboka, bakoki te kolongola mbula mibale ya kozela."
     }
   },
   "movingGuide": {
