@@ -323,7 +323,7 @@ const copy: LanguagePackCopy = {
     "Bir göçmenlik amacı seç",
     "Göçmenlik izni damgaları",
     "Uluslararası korumaya başvurma",
-    "12 Haziran 2026 tarihinden sonra yapılan başvurular",
+    "12 Haziran 2026 ve sonrasında yapılan başvurular",
     "Konaklama ve kabul destekleri",
     "Kırılganlık ve konaklama ihtiyaçları",
     "Bağımsız hukuki ve pratik destek",
@@ -347,7 +347,7 @@ const copy: LanguagePackCopy = {
     "Çalışma, öğrenim, aile, kayıt ve izin",
     "Güncel izin türleri, uygunluk koşulları ve meslek listeleri",
     "İrlanda’da uluslararası korumaya başvurma",
-    "12 Haziran 2026 sonrası başvurular dâhil haklar ve işlemler",
+    "12 Haziran 2026 ve sonrasındaki başvurular dâhil haklar ve işlemler",
     "Çalışma hakları ve iş yerindeki ihlallere karşı başvuru yolları"
   ],
   "engagement": {

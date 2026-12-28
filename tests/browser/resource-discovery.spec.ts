@@ -11,7 +11,7 @@ test("hub filters survive refresh and browser history without losing language or
   await page.goto("./resources/?lang=en&ref=discovery#resource-browser");
   const search = page.getByRole("searchbox", { name: "Search resources", exact: true });
   await expect(search).toBeInViewport();
-  await expect(page.locator(".resource-card")).toHaveCount(45);
+  await expect(page.locator(".resource-card")).toHaveCount(51);
   await page.getByRole("button", { name: "Work", exact: true }).click();
   await search.fill("work permit");
   await expect(page.locator(".resource-card")).not.toHaveCount(0);
@@ -25,13 +25,13 @@ test("hub filters survive refresh and browser history without losing language or
   await expect(page.getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.locator(".resource-result-heading").getByRole("button", { name: "Clear filters", exact: true }).click();
   await expect(search).toHaveValue("");
-  await expect(page.locator(".resource-card")).toHaveCount(45);
+  await expect(page.locator(".resource-card")).toHaveCount(51);
   await page.goBack();
   await expect(search).toHaveValue("work permit");
   await expect(page.getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.goForward();
   await expect(search).toHaveValue("");
-  await expect(page.locator(".resource-card")).toHaveCount(45);
+  await expect(page.locator(".resource-card")).toHaveCount(51);
 });
 
 test("hub search recognises PPS aliases and keeps unverified source dates honest", async ({ page }) => {
@@ -137,4 +137,30 @@ test("protection guidance is reachable by task from the Hub and site search", as
   await result.locator("h3 a").click();
   await expect(page.locator(".resource-card")).toHaveCount(1);
   await expect(page.locator(".resource-card a")).toHaveAttribute("href", /\/labour-market-access-permission\/$/);
+});
+
+test("the Hub routes appeals by the original application date and separates independent advice", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("./resources/?lang=en&topic=protection&q=asylum+appeal#resource-browser");
+  const cards = page.locator(".resource-card");
+  await expect(cards).toHaveCount(2);
+  const routes = [
+    ["on or after 12 June 2026", "https://asylumappeals.ie/international-protection-appeals/"],
+    ["before 12 June 2026", "https://www.protectionappeals.ie/how-to-appeal/international-protection-appeals/"],
+  ] as const;
+  for (const [label, href] of routes) {
+    const card = cards.filter({ hasText: label });
+    await expect(card.getByRole("link")).toHaveAttribute("href", href);
+    await expect(card.locator("summary time")).toHaveAttribute("datetime", "2026-12-28");
+  }
+  await page.locator(".resources-nav .nav-links").getByRole("link", { name: "Official guidance" }).click();
+  await expect(page).toHaveURL(/#official-guidance$/);
+  const section = page.locator("#official-guidance");
+  await expect(section.getByRole("heading", { name: "Immigration Service Delivery (ISD)" })).toBeVisible();
+  for (const [label, href] of routes) {
+    await expect(section.locator(`a[href="${href}"]`)).toContainText(label);
+  }
+  await expect(section.locator("a[href*='family-reunification-of-international-protection-holders']")).toContainText("cannot be waived");
+  await expect(section.getByRole("heading", { name: "Independent advice and support" })).toBeVisible();
+  await expect(section.locator("h3:last-of-type + .source-list a[href*='irishrefugeecouncil.ie']")).toHaveCount(1);
 });

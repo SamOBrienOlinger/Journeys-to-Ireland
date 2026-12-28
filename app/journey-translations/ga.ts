@@ -35,7 +35,7 @@ const catalog = {
     question: "Cad ba cheart don taistealaí a dhéanamh?",
     law: "Ceadaíonn víosa taisteal chuig an teorainn; déanann oifigeach inimirce cinneadh faoin iontráil. Ba cheart go léireodh na doiciméid tacaíochta an fíorchuspóir agus na socruithe.",
     plainLaw: "Tabhair fianaise fhírinneach chomhsheasmhach faoin bpost, an cead agus an chéad seoladh leat.",
-    sourceLabel: "Seirbhís Inimirce na hÉireann",
+    sourceLabel: "Immigration Service Delivery (ISD)",
     choices: {
       answer: c("Freagair go fírinneach agus taispeáin an cead, an víosa más gá, an conradh agus sonraí cóiríochta.", "Tacaíonn fianaise shoiléir chomhsheasmhach leis an gcuspóir taistil atá luaite.", "Is féidir leis an oifigeach an turas oibre a mheas leis na doiciméid chearta."),
       tourism: c("Abair nach bhfuil ann ach saoire chun ceisteanna faoin obair a sheachaint.", "Ba cheart don chuntas teacht leis an bhfíorchuspóir agus leis na doiciméid.", "Is féidir le heolas contrártha deacrachtaí tromchúiseacha a chruthú ag an teorainn."),
@@ -134,7 +134,7 @@ const catalog = {
     scene: "Ní bhraitheann sé sábháilte filleadh. Tugann cairde comhairle chontrártha agus molann duine scéal níos láidre a chumadh.",
     question: "Cén prionsabal ba cheart an chéad chéim eile a threorú?",
     law: "Tá cosaint idirnáisiúnta ann do dhaoine a bhfuil eagla géarleanúna orthu nó a bhfuil fíor-riosca díobhála tromchúisí rompu. Meastar gach iarratas ar a fhíricí féin faoin dlí atá i bhfeidhm nuair a dhéantar é.",
-    plainLaw: "Inis do scéal fírinneach féin agus faigh eolas rúnda dlíthiúil chomh luath agus is féidir.", sourceLabel: "Comhairle Dídeanaithe na hÉireann: iarratais tar éis 12 Meitheamh 2026",
+    plainLaw: "Inis do scéal fírinneach féin agus faigh eolas rúnda dlíthiúil chomh luath agus is féidir.", sourceLabel: "Comhairle Dídeanaithe na hÉireann: iarratais ón 12 Meitheamh 2026 ar aghaidh",
     choices: {
       truth: c("Coinnigh fianaise phearsanta nuair atá sé sábháilte, inis an fhírinne agus lorg eolas iontaofa dlíthiúil.", "Caithfidh éileamh cosanta a bheith bunaithe ar chuntas an duine féin.", "Tosaíonn an cás le heolas cruinn agus tacaíocht chuí."),
       copy: c("Cóipeáil scéal a d’oibrigh do dhuine eile.", "Is féidir le heolas cumtha nó cóipeáilte dochar tromchúiseach a dhéanamh don inchreidteacht.", "D’fhéadfadh an próiseas díriú ar chontrárthachtaí seachas ar an bhfíor-eagla."),
@@ -218,7 +218,7 @@ const catalog = {
     scene: "Fiafraíonn an t-oifigeach cá gcónóidh an mac léinn, conas a mhaoineofar an cúrsa agus cathain a thosóidh sé.",
     question: "Conas ba cheart don mhac léinn freagairt?",
     law: "Meastar iontráil ag an teorainn. Ba cheart go léireodh doiciméid agus freagraí fíorchúrsa staidéir a bhfuil ullmhúchán déanta dó.",
-    plainLaw: "Tabhair fianaise fhírinneach faoin gcúrsa, airgeadas, árachas agus an chéad chóiríocht leat.", sourceLabel: "Seirbhís Inimirce na hÉireann",
+    plainLaw: "Tabhair fianaise fhírinneach faoin gcúrsa, airgeadas, árachas agus an chéad chóiríocht leat.", sourceLabel: "Immigration Service Delivery (ISD)",
     choices: {
       show: c("Freagair go fírinneach agus taispeáin fianaise ar an gcúrsa, íocaíocht, árachas, airgeadas agus cóiríocht.", "Tacaíonn na doiciméid leis an gcuspóir staidéir atá luaite.", "Is féidir leis an oifigeach an plean a thuiscint gan brath ar thoimhdí."),
       work: c("Abair gurb í obair lánaimseartha an príomhchuspóir.", "Tagann sé sin salach ar iarratas staidéir.", "Is cosúil go bhfuil cuspóir an taistil neamhréireach."),
@@ -302,7 +302,7 @@ const catalog = {
     scene: "Mothaíonn an t-aistriú uaigneach, agus braitheann an ball teaghlaigh ar an urraitheoir do gach doiciméad, coinne agus teagmháil shóisialta.",
     question: "Cén chéim a chruthaíonn níos mó slándála?",
     law: "Is féidir le himircigh eolas neamhspleách a lorg faoi inimirce, obair, sláinte, sábháilteacht agus seirbhísí áitiúla. Bíonn tacaíochtaí éigeandála agus speisialtóra ar fáil fós nuair a éiríonn caidrimh míshábháilte.",
-    plainLaw: "Coinnigh cóipeanna de do dhoiciméid féin agus foghlaim conas teacht ar sheirbhísí neamhspleácha.", sourceLabel: "Seirbhís Inimirce na hÉireann",
+    plainLaw: "Coinnigh cóipeanna de do dhoiciméid féin agus foghlaim conas teacht ar sheirbhísí neamhspleácha.", sourceLabel: "Immigration Service Delivery (ISD)",
     choices: {
       network: c("Coinnigh cóipeanna de dhoiciméid phearsanta agus ceangail le comhairle neamhspleách, seirbhísí pobail agus sláinte.", "Feabhsaíonn líonra tacaíochta níos leithne neamhspleáchas praiticiúil agus sábháilteacht.", "Is féidir leis an duine cinntí eolasacha a dhéanamh gan brath ar chaidreamh amháin do gach rud."),
       all: c("Lig don urraitheoir gach doiciméad agus pasfhocal a choinneáil.", "Ba cheart do dhaoine fásta rochtain shábháilte a choinneáil ar a n-eolas aitheantais agus cuntais féin.", "Éiríonn gach cinneadh praiticiúil spleách ar an urraitheoir."),
@@ -314,7 +314,7 @@ const catalog = {
     scene: "Deirtear le Adama go ráthóidh úsáid cathaoireach rothaí cosaint di nó go gcuirfidh sí cosc uirthi iarratas a dhéanamh lena mac.",
     question: "Cad ba cheart a cinneadh a threorú?",
     law: "Meastar éileamh cosanta de réir riosca aonair géarleanúna nó díobhála tromchúisí. D’fhéadfadh míchumas agus tuismitheoireacht aonair riachtanais speisialta ghlactha nó nós imeachta a chruthú, ach ní chinneann siad an t-éileamh astu féin.",
-    plainLaw: "Mínigh an fhíor-eagla filleadh agus aithin ar leithligh an tacaíocht is gá chun páirt shábháilte a ghlacadh sa phróiseas.", sourceLabel: "Comhairle Dídeanaithe na hÉireann: iarratais tar éis 12 Meitheamh 2026",
+    plainLaw: "Mínigh an fhíor-eagla filleadh agus aithin ar leithligh an tacaíocht is gá chun páirt shábháilte a ghlacadh sa phróiseas.", sourceLabel: "Comhairle Dídeanaithe na hÉireann: iarratais ón 12 Meitheamh 2026 ar aghaidh",
     choices: {
       separate: c("Mínigh an riosca cosanta go fírinneach agus déan liosta ar leith de riachtanais soghluaisteachta, sláinte agus tuismitheoireachta.", "Coinníonn sé seo an t-éileamh dlíthiúil agus na riachtanais rochtana araon le feiceáil.", "Faigheann lucht cinnteoireachta an cuntas cosanta agus is féidir le foireann ghlactha tacaíocht phraiticiúil a aithint."),
       guarantee: c("Glac leis go ráthaíonn míchumas stádas dídeanaí go huathoibríoch.", "Ní hionann leochaileacht agus an tástáil dhlíthiúil ar chosaint.", "D’fhéadfadh nach míneofaí an eagla phearsanta filleadh mar is ceart."),
@@ -496,8 +496,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Conas a úsáidtear uimhir PSP do sheirbhísí poiblí agus idirbhearta oifigiúla. Ní cead inimirce í.",
   "Choose an immigration purpose": "Pointí tosaithe oifigiúla chun cuairt, obair, staidéar, cónaí in Éirinn nó teacht chun bheith le teaghlach a phleanáil.",
   "Immigration permission stamps": "Tuig cad a cheadaíonn agus a éilíonn an stampa atá taifeadta ar Chead Cónaithe Éireannach.",
-  "Applying for international protection": "Maidir le hiarratais tar éis an 12 Meitheamh 2026, seiceáil conas iarratas a dhéanamh agus conas dul go dtí Ionad Fáiltithe Citywest.",
-  "Applications made after 12 June 2026": "Eolas i dteanga shimplí faoin Acht um Chosaint Idirnáisiúnta 2026 agus na rialacha a bhaineann le hiarratais níos nuaí.",
+  "Applying for international protection": "Maidir le hiarratais ón 12 Meitheamh 2026 ar aghaidh, seiceáil conas iarratas a dhéanamh agus conas dul go dtí Ionad Fáiltithe Citywest.",
+  "Applications made on or after 12 June 2026": "Eolas i dteanga shimplí faoin Acht um Chosaint Idirnáisiúnta 2026 agus na rialacha a bhaineann le hiarratais níos nuaí.",
   "Accommodation and reception supports": "Eolas faoi chóiríocht IPAS, seirbhísí, leas cónaitheoirí agus gearáin.",
   "Vulnerability and accommodation needs": "Conas is féidir le hiarratasóirí riachtanais mhíchumais, shláinte, thuismitheoireachta agus speisialta ghlactha eile a aithint, agus conas a mheasann IPAS ábhair imní cóiríochta.",
   "Independent legal and practical support": "Seirbhísí eolais, abhcóideachta, dlí, tithíochta, fostaíochta, óige agus athlonnaithe.",

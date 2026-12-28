@@ -2,10 +2,36 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "authorityHeading": "Serikali na taasisi zilizoanzishwa kwa sheria",
+  "independentHeading": "Ushauri na usaidizi kutoka mashirika huru",
   "protectionGuidance": {
+    "tara": {
+      "title": "Rufaa za ulinzi – maombi ya tarehe 12 Juni 2026 au baadaye",
+      "description": "Ikiwa uliomba ulinzi wa kimataifa tarehe hii au baadaye, wasilisha rufaa kwa TARA. Angalia tarehe ya mwisho katika barua ya uamuzi na upate ushauri wa kisheria mara moja."
+    },
+    "ipat": {
+      "title": "Rufaa za ulinzi – maombi ya kabla ya tarehe 12 Juni 2026",
+      "description": "Ikiwa uliomba ulinzi wa kimataifa kabla ya tarehe hii, wasilisha rufaa kwa IPAT. Angalia tarehe ya mwisho katika barua ya uamuzi na upate ushauri wa kisheria mara moja."
+    },
+    "pps": {
+      "title": "Omba nambari ya PPS mtandaoni",
+      "description": "Tumia MyWelfare kuangalia nyaraka unazohitaji na jinsi ya kuomba nambari binafsi ya huduma za umma (PPS)."
+    },
+    "permits": {
+      "title": "Taarifa mpya kuhusu vibali vya ajira",
+      "description": "Kabla ya kuomba, angalia mabadiliko ya kiwango cha chini cha mshahara, kazi zinazostahili kibali na masharti mengine."
+    },
+    "citizenship": {
+      "title": "Uraia baada ya kupata ulinzi wa kimataifa",
+      "description": "Kwa maombi ya uraia kuanzia tarehe 8 Desemba 2025, waliopewa ulinzi wa kimataifa kwa kawaida wanahitaji miaka mitano ya ukaaji unaohesabika. Angalia vipindi vinavyohesabiwa."
+    },
+    "equality": {
+      "title": "Ubaguzi katika huduma na makazi",
+      "description": "Angalia sheria za usawa (Equal Status Acts), ikiwemo ulinzi kwa jamii za Travellers na Roma, jinsi ya kumjulisha mtoa huduma na muda wa kuwasilisha malalamiko."
+    },
     "temporary": {
       "title": "Ulinzi wa muda kwa watu wanaokimbia kutoka Ukraine",
-      "description": "Angalia ni nani anayeweza kuomba ulinzi huu nchini Ireland na ni ushahidi gani ambao wewe na familia yako mnaweza kuhitaji kuwasilisha."
+      "description": "Unaomba kuanzia tarehe 5 Agosti 2026? Angalia ushahidi wa kuonyesha kuwa uliruhusiwa kuondoka Ukraine na jinsi kupata ulinzi wa muda awali katika nchi nyingine ya EU kunavyoathiri ustahiki wako."
     },
     "renewal": {
       "title": "Kuhuisha kadi ya IRP kwa walio na ulinzi wa muda",
@@ -13,7 +39,7 @@ const copy: LearningCopy = {
     },
     "labour": {
       "title": "Ruhusa ya kuingia katika soko la ajira kwa waombaji wa ulinzi wa kimataifa",
-      "description": "Unasubiri uamuzi? Angalia lini unaweza kuomba ruhusa ya kufanya kazi, nyaraka unazohitaji na jinsi ya kuhuisha ruhusa hiyo."
+      "description": "Unaweza kuomba baada ya miezi mitano. Ikiwa hujapata uamuzi wa kwanza ndani ya miezi sita na unatimiza masharti mengine, unaweza kustahili. Subiri upate ruhusa kabla ya kuanza kazi."
     },
     "temporaryWork": {
       "title": "Kufanya kazi ukiwa na ulinzi wa muda",
@@ -21,7 +47,7 @@ const copy: LearningCopy = {
     },
     "family": {
       "title": "Kuungana tena na familia kwa waliopewa ulinzi wa kimataifa",
-      "description": "Ikiwa una hadhi ya mkimbizi au umepewa ulinzi wa nyongeza (subsidiary protection), angalia nani anaweza kuja kuishi nawe, muda wa kusubiri, hali zinazoweza kuruhusu msamaha wa masharti na jinsi ya kutuma ombi."
+      "description": "Kwa familia iliyo nje ya nchi, kwa kawaida unahitaji kusubiri miaka miwili tangu ulipopewa ulinzi. Chini ya kifungu cha 206, wadhamini walioomba ulinzi wakiwa watoto bila mwandamani wanaweza kuomba msamaha wa sharti hili. Kwa mahusiano yaliyoanza baada ya kuingia nchini, hakuna msamaha wa miaka miwili ya kusubiri."
     }
   },
   "movingGuide": {

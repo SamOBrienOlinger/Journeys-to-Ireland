@@ -323,7 +323,7 @@ const copy: LanguagePackCopy = {
     "Chagua madhumuni ya uhamiaji",
     "Mihuri ya ruhusa ya uhamiaji",
     "Kuomba ulinzi wa kimataifa",
-    "Maombi yaliyofanywa baada ya tarehe 12 Juni 2026",
+    "Maombi yaliyofanywa kuanzia tarehe 12 Juni 2026",
     "Makazi na misaada ya mapokezi",
     "Udhaifu na mahitaji ya makazi",
     "Msaada huru wa kisheria na wa vitendo",
@@ -347,7 +347,7 @@ const copy: LanguagePackCopy = {
     "Kazi, masomo, familia, usajili na ruhusa",
     "Aina za sasa za vibali, ustahiki na orodha za kazi",
     "Kuomba ulinzi wa kimataifa nchini Ireland",
-    "Haki na taratibu, zikiwemo za maombi baada ya tarehe 12 Juni 2026",
+    "Haki na taratibu, zikiwemo za maombi kuanzia tarehe 12 Juni 2026",
     "Haki za ajira na njia za kupata nafuu kazini"
   ],
   "engagement": {

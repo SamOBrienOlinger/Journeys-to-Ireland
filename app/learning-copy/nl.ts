@@ -1,10 +1,36 @@
 import type { LearningCopy } from './en';
 
 const copy = {
+  authorityHeading: "Overheid en wettelijke instanties",
+  independentHeading: "Onafhankelijk advies en ondersteuning",
   protectionGuidance: {
+    tara: {
+      title: "Beroep over internationale bescherming – aanvragen vanaf 12 juni 2026",
+      description: "Heb je op of na die datum internationale bescherming aangevraagd? Dan kun je bij TARA in beroep gaan. Controleer de termijn in de beslissingsbrief en vraag meteen juridisch advies.",
+    },
+    ipat: {
+      title: "Beroep over internationale bescherming – aanvragen vóór 12 juni 2026",
+      description: "Heb je vóór die datum internationale bescherming aangevraagd? Dan kun je bij IPAT in beroep gaan. Controleer de termijn in de beslissingsbrief en vraag meteen juridisch advies.",
+    },
+    pps: {
+      title: "Online een PPS-nummer aanvragen",
+      description: "Bekijk op MyWelfare welke documenten je nodig hebt en hoe je een persoonlijk nummer voor overheidsdiensten (PPS-nummer) aanvraagt.",
+    },
+    permits: {
+      title: "Wijzigingen in de regels voor arbeidsvergunningen",
+      description: "Controleer voor je aanvraag of het vereiste minimumloon, de lijst met beroepen die in aanmerking komen of andere vergunningsvoorwaarden zijn veranderd.",
+    },
+    citizenship: {
+      title: "Iers staatsburgerschap na internationale bescherming",
+      description: "Vraag je vanaf 8 december 2025 het Ierse staatsburgerschap aan en heb je internationale bescherming gekregen? Dan heb je doorgaans vijf jaar geldig verblijf nodig. Controleer welke verblijfsperioden meetellen.",
+    },
+    equality: {
+      title: "Discriminatie bij dienstverlening en huisvesting",
+      description: "Lees in de Equal Status Acts hoe onder meer Travellers en Roma worden beschermd. Bekijk hoe je de aanbieder op de hoogte brengt en binnen welke termijn je een klacht kunt indienen.",
+    },
     temporary: {
       title: "Tijdelijke bescherming voor mensen die uit Oekraïne vluchten",
-      description: "Ga na wie in Ierland een aanvraag kan indienen en welke bewijsstukken jij en je gezin mogelijk nodig hebben.",
+      description: "Dien je vanaf 5 augustus 2026 een aanvraag in? Bekijk hoe je bewijst dat je Oekraïne mocht verlaten en wat eerder verleende tijdelijke bescherming in een ander EU-land betekent voor je recht op bescherming.",
     },
     renewal: {
       title: "Je IRP-kaart vernieuwen bij tijdelijke bescherming",
@@ -12,7 +38,7 @@ const copy = {
     },
     labour: {
       title: "Toestemming voor toegang tot de arbeidsmarkt voor aanvragers van internationale bescherming",
-      description: "Wacht je op een beslissing? Bekijk wanneer je toestemming kunt aanvragen om te werken, welke documenten je nodig hebt en hoe je de toestemming kunt verlengen.",
+      description: "Na vijf maanden kun je een aanvraag indienen. Heb je binnen zes maanden geen eerste beslissing ontvangen en voldoe je aan de andere voorwaarden? Dan kom je mogelijk in aanmerking. Wacht tot je toestemming hebt voordat je gaat werken.",
     },
     temporaryWork: {
       title: "Werken met tijdelijke bescherming",
@@ -20,7 +46,7 @@ const copy = {
     },
     family: {
       title: "Gezinshereniging voor mensen die internationale bescherming hebben gekregen",
-      description: "Heb je de vluchtelingenstatus of subsidiaire bescherming? Bekijk welke gezinsleden bij je mogen komen wonen, welke wachttijden en uitzonderingen er kunnen gelden en hoe je een aanvraag indient.",
+      description: "Voor gezinsleden in het buitenland geldt meestal een wachttijd van twee jaar nadat je bescherming hebt gekregen. Als je als alleenstaande minderjarige bescherming hebt aangevraagd, kun je op grond van artikel 206 om vrijstelling vragen. Voor relaties die na binnenkomst in Ierland zijn ontstaan, is vrijstelling van die twee jaar uitgesloten.",
     },
   },
   movingGuide: {

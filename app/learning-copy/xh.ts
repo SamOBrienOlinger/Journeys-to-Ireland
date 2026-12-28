@@ -1,10 +1,36 @@
 import type { LearningCopy } from "./en";
 
 const copy = {
+  authorityHeading: "Urhulumente namaqumrhu asekwe ngumthetho",
+  independentHeading: "Iingcebiso nenkxaso ezizimeleyo",
   protectionGuidance: {
+    tara: {
+      title: "Izibheno zokhuseleko – izicelo zomhla we-12 kuJuni 2026 okanye emva koko",
+      description: "Ukuba wafaka isicelo sokhuseleko lwamazwe ngamazwe ngalo mhla okanye emva koko, bhena kwi-TARA. Jonga umhla wokugqibela kwileta yesigqibo uze ufune ingcebiso yezomthetho ngoko nangoko."
+    },
+    ipat: {
+      title: "Izibheno zokhuseleko – izicelo zangaphambi komhla we-12 kuJuni 2026",
+      description: "Ukuba wafaka isicelo sokhuseleko lwamazwe ngamazwe ngaphambi kwalo mhla, bhena kwi-IPAT. Jonga umhla wokugqibela kwileta yesigqibo uze ufune ingcebiso yezomthetho ngoko nangoko."
+    },
+    pps: {
+      title: "Faka isicelo senombolo ye-PPS kwi-intanethi",
+      description: "Sebenzisa i-MyWelfare ukuze ubone amaxwebhu owafunayo nendlela yokufaka isicelo senombolo yakho yeenkonzo zikarhulumente (PPS)."
+    },
+    permits: {
+      title: "Iindaba zamva nje ngeemvume zengqesho",
+      description: "Ngaphambi kokufaka isicelo, jonga utshintsho kowona mvuzo usezantsi ufunekayo, kwimisebenzi efanelekayo nakweminye imiqathango yemvume."
+    },
+    citizenship: {
+      title: "Ubumi emva kokufumana ukhuseleko lwamazwe ngamazwe",
+      description: "Kwizicelo zobumi ezifakwe ukususela ngomhla wesi-8 kuDisemba 2025, abo bafumene ukhuseleko lwamazwe ngamazwe badla ngokufuna iminyaka emihlanu yokuhlala ebalwayo. Jonga ukuba ngawaphi amaxesha abalwayo."
+    },
+    equality: {
+      title: "Ucalucalulo kwiinkonzo nakwizindlu",
+      description: "Jonga imithetho yokulingana (Equal Status Acts), kuquka ukhuseleko lwabantu beTravellers namaRoma, indlela yokwazisa umboneleli wenkonzo nemida yexesha lokufaka isikhalazo."
+    },
     temporary: {
       title: "Ukhuseleko lwethutyana kubantu ababaleka eUkraine",
-      description: "Jonga ukuba ngubani onokufaka isicelo eIreland nokuba bubuphi ubungqina eninokufuneka nibunike wena nosapho lwakho."
+      description: "Ufaka isicelo ukususela ngomhla wesi-5 kuAgasti 2026? Jonga ubungqina obufunekayo bokuba wawuvunyelwe ukuphuma eUkraine nokuba ukufumana ukhuseleko lwethutyana ngaphambili kwelinye ilizwe le-EU kukuchaphazela njani ukufaneleka kwakho."
     },
     renewal: {
       title: "Ukuhlaziya ikhadi le-IRP xa unokhuseleko lwethutyana",
@@ -12,7 +38,7 @@ const copy = {
     },
     labour: {
       title: "Imvume yokungena kwimarike yezabasebenzi kubantu abafaka izicelo zokhuseleko lwamazwe ngamazwe",
-      description: "Usalinde isigqibo? Jonga ukuba ungasifaka nini isicelo semvume yokusebenza, ngawaphi amaxwebhu owafunayo nokuba ungayihlaziya njani loo mvume."
+      description: "Ungafaka isicelo emva kweenyanga ezintlanu. Ukuba awusifumananga isigqibo sokuqala kwiinyanga ezintandathu yaye uyayifeza eminye imiqathango, usenokufaneleka. Linda ufumane imvume ngaphambi kokuba usebenze."
     },
     temporaryWork: {
       title: "Ukusebenza xa unokhuseleko lwethutyana",
@@ -20,7 +46,7 @@ const copy = {
     },
     family: {
       title: "Ukumanyana kwakhona neentsapho kubantu abafumene ukhuseleko lwamazwe ngamazwe",
-      description: "Ukuba wamkelwe njengembacu okanye ufumene ukhuseleko olongezelelweyo (subsidiary protection), jonga ukuba ngubani onokuza kuhlala nawe, ixesha lokulinda, iimeko onokuxolelwa kuzo kweminye imiqathango nendlela yokufaka isicelo."
+      description: "Ukuba usapho lungaphandle kwelizwe, ixesha lokulinda lidla ngokuba yiminyaka emibini ukususela ekufumaneni ukhuseleko. Phantsi kwecandelo 206, abaxhasi abafaka isicelo sokhuseleko besengabantwana abangakhatshwanga banokucela ukuxolelwa kulo mqathango. Akukho kuxolelwa ekulindeni iminyaka emibini kubudlelwane obaqala emva kokungena kweli lizwe."
     }
   },
   movingGuide: {

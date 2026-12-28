@@ -1,10 +1,36 @@
 import type { LearningCopy } from './en';
 
 const copy = {
+  authorityHeading: "Governo e organismos criados por lei",
+  independentHeading: "Aconselhamento e apoio independentes",
   protectionGuidance: {
+    tara: {
+      title: "Recursos em matéria de proteção – pedidos a partir de 12 de junho de 2026",
+      description: "Se pediu proteção internacional a partir dessa data, apresente o recurso ao TARA. Verifique o prazo na carta de decisão e procure de imediato aconselhamento jurídico.",
+    },
+    ipat: {
+      title: "Recursos em matéria de proteção – pedidos anteriores a 12 de junho de 2026",
+      description: "Se pediu proteção internacional antes dessa data, apresente o recurso ao IPAT. Verifique o prazo na carta de decisão e procure de imediato aconselhamento jurídico.",
+    },
+    pps: {
+      title: "Pedir um número PPS online",
+      description: "Consulte o MyWelfare para saber de que documentos precisa e como pedir um número pessoal de serviços públicos (PPS).",
+    },
+    permits: {
+      title: "Novidades sobre as autorizações de trabalho",
+      description: "Antes de apresentar o pedido, verifique as alterações à remuneração mínima exigida, às profissões elegíveis e às restantes condições da autorização.",
+    },
+    citizenship: {
+      title: "Nacionalidade irlandesa após a concessão de proteção internacional",
+      description: "Para pedidos de nacionalidade apresentados a partir de 8 de dezembro de 2025, os beneficiários de proteção internacional precisam, em regra, de cinco anos de residência contabilizável. Verifique que períodos contam.",
+    },
+    equality: {
+      title: "Discriminação nos serviços e na habitação",
+      description: "Consulte as leis sobre a igualdade de tratamento (Equal Status Acts), incluindo a proteção das comunidades Traveller e Roma. Verifique como notificar o prestador e quais os prazos para apresentar queixa.",
+    },
     temporary: {
       title: "Proteção temporária para quem foge da Ucrânia",
-      description: "Verifique quem pode pedir proteção temporária na Irlanda e que comprovativos poderão ser necessários para si e para a sua família.",
+      description: "Vai apresentar o pedido a partir de 5 de agosto de 2026? Verifique como provar que tinha autorização para sair da Ucrânia e como a proteção temporária já concedida noutro país da UE pode afetar a sua elegibilidade.",
     },
     renewal: {
       title: "Renovação do cartão IRP ao abrigo da proteção temporária",
@@ -12,7 +38,7 @@ const copy = {
     },
     labour: {
       title: "Autorização de acesso ao mercado de trabalho para requerentes de proteção internacional",
-      description: "Está à espera de uma decisão? Verifique quando pode pedir autorização para trabalhar, de que documentos precisa e como renovar a autorização.",
+      description: "Pode apresentar o pedido após cinco meses. Se não receber uma primeira decisão no prazo de seis meses e cumprir as restantes condições, poderá obter autorização. Aguarde a autorização antes de começar a trabalhar.",
     },
     temporaryWork: {
       title: "Trabalhar ao abrigo da proteção temporária",
@@ -20,7 +46,7 @@ const copy = {
     },
     family: {
       title: "Reagrupamento familiar para beneficiários de proteção internacional",
-      description: "Se tem o estatuto de refugiado ou beneficia de proteção subsidiária, saiba quem se pode juntar a si, que períodos de espera e exceções se podem aplicar e como apresentar o pedido.",
+      description: "Para familiares no estrangeiro, a espera habitual é de dois anos após a concessão de proteção. Quem pediu proteção enquanto menor não acompanhado pode solicitar uma dispensa ao abrigo do artigo 206.º. Não há dispensa dos dois anos para relações iniciadas após a entrada na Irlanda.",
     },
   },
   movingGuide: {

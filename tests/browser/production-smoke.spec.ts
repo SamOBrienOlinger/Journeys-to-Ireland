@@ -46,7 +46,7 @@ test("homepage, Information Hub and Elena explanation render from root-path modu
         expect(publishedCount).toBeGreaterThanOrEqual(40);
         await expect(page.locator(".result-count")).toHaveText("Showing " + publishedCount + " resources");
       } else {
-        await expect(page.locator(selector)).toHaveCount(45);
+        await expect(page.locator(selector)).toHaveCount(51);
         for (const url of Object.values(protectionUrls)) {
           await expect(page.locator(`.resource-card a[href="${url}"]`)).toHaveCount(1);
         }

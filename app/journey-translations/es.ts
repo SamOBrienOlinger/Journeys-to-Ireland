@@ -15,8 +15,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "Cómo se utiliza el número PPS para los servicios públicos y los trámites oficiales. No es una autorización de inmigración.",
   "Choose an immigration purpose": "Puntos de partida oficiales para visitar Irlanda, trabajar, estudiar, vivir allí o reunirse con familiares.",
   "Immigration permission stamps": "Entender qué permite y exige la categoría de autorización, denominada «Stamp», que figura en el permiso de residencia irlandés.",
-  "Applying for international protection": "Para solicitudes posteriores al 12 de junio de 2026, consulta cómo presentar la solicitud y cómo llegar al centro de acogida de Citywest.",
-  "Applications made after 12 June 2026": "Información en lenguaje claro sobre la Ley de Protección Internacional de 2026 y las normas aplicables a las solicitudes más recientes.",
+  "Applying for international protection": "Para solicitudes presentadas a partir del 12 de junio de 2026, consulta cómo presentar la solicitud y cómo llegar al centro de acogida de Citywest.",
+  "Applications made on or after 12 June 2026": "Información en lenguaje claro sobre la Ley de Protección Internacional de 2026 y las normas aplicables a las solicitudes más recientes.",
   "Accommodation and reception supports": "Información sobre alojamiento de IPAS, servicios, bienestar de las personas residentes y reclamaciones.",
   "Vulnerability and accommodation needs": "Cómo pueden las personas solicitantes identificar necesidades relacionadas con discapacidad, salud, crianza y otras necesidades especiales de acogida, y cómo se consideran los problemas de alojamiento.",
   "Independent legal and practical support": "Servicios de información, defensa de derechos, asistencia jurídica, vivienda, empleo, juventud y reasentamiento.",
@@ -73,7 +73,7 @@ const catalog = {
     question: "¿Qué debería hacer?",
     law: "Un visado permite viajar hasta la frontera; un agente de inmigración decide la entrada. Los documentos justificativos deben demostrar el propósito real y los preparativos del viaje.",
     plainLaw: "Lleva pruebas veraces y coherentes del empleo, de la autorización y de la primera dirección.",
-    sourceLabel: "Servicio Irlandés de Inmigración",
+    sourceLabel: "Immigration Service Delivery (ISD)",
     choices: {
       answer: { label: "Responder con sinceridad y mostrar el permiso, el visado si hace falta, el contrato y los datos del alojamiento.", feedback: "Las pruebas claras y coherentes respaldan el motivo declarado del viaje.", consequence: "El agente puede evaluar el traslado por trabajo con los documentos adecuados." },
       tourism: { label: "Decir que son solo vacaciones para evitar preguntas sobre el trabajo.", feedback: "La explicación debe coincidir con el motivo real y con los documentos.", consequence: "La información contradictoria puede causar dificultades graves en la frontera." },
@@ -185,7 +185,7 @@ const catalog = {
     question: "¿Qué principio debe guiar el siguiente paso?",
     law: "La protección internacional está destinada a quienes temen persecución o afrontan un riesgo real de sufrir daños graves. Cada solicitud se evalúa según sus hechos particulares y la ley aplicable cuando se presenta.",
     plainLaw: "Cuenta tu propia historia con sinceridad y obtén información jurídica confidencial lo antes posible.",
-    sourceLabel: "Irish Refugee Council: solicitudes posteriores al 12 de junio de 2026",
+    sourceLabel: "Irish Refugee Council: solicitudes presentadas a partir del 12 de junio de 2026",
     choices: {
       truth: { label: "Conservar pruebas personales cuando sea seguro, decir la verdad y buscar información jurídica fiable.", feedback: "La solicitud de protección debe basarse en el relato propio de la persona.", consequence: "El caso comienza con información exacta y apoyo adecuado." },
       copy: { label: "Copiar una historia que funcionó para otra persona.", feedback: "La información inventada o copiada puede perjudicar gravemente la credibilidad.", consequence: "El proceso puede centrarse en las contradicciones en lugar de en el temor real." },
@@ -283,7 +283,7 @@ const catalog = {
     question: "¿Cómo debe responder el estudiante?",
     law: "La entrada se evalúa en la frontera. Los documentos y las respuestas deben demostrar un plan de estudios auténtico y preparado.",
     plainLaw: "Lleva pruebas veraces del curso, los medios económicos, el seguro y el primer alojamiento.",
-    sourceLabel: "Servicio Irlandés de Inmigración",
+    sourceLabel: "Immigration Service Delivery (ISD)",
     choices: {
       show: { label: "Responder con sinceridad y presentar pruebas del curso, el pago, el seguro, los medios económicos y el alojamiento.", feedback: "Los documentos respaldan el propósito de estudios declarado.", consequence: "El agente puede comprender el plan sin depender de suposiciones." },
       work: { label: "Decir que el propósito principal es trabajar a tiempo completo.", feedback: "Eso contradice una solicitud de estudios.", consequence: "El motivo del viaje parece incoherente." },
@@ -381,7 +381,7 @@ const catalog = {
     question: "¿Qué paso aporta mayor seguridad?",
     law: "Las personas migrantes pueden buscar información independiente sobre inmigración, trabajo, salud, seguridad y servicios locales. Los apoyos de emergencia y especializados siguen disponibles cuando las relaciones se vuelven inseguras.",
     plainLaw: "Guarda copias de tus propios documentos y aprende a contactar con servicios independientes.",
-    sourceLabel: "Servicio Irlandés de Inmigración",
+    sourceLabel: "Immigration Service Delivery (ISD)",
     choices: {
       network: { label: "Guardar copias de los documentos personales y contactar con asesoramiento independiente, servicios comunitarios y de salud.", feedback: "Una red de apoyo más amplia mejora la independencia práctica y la seguridad.", consequence: "La persona puede tomar decisiones informadas sin depender de una sola relación para todo." },
       all: { label: "Dejar que la persona patrocinadora guarde todos los documentos y contraseñas.", feedback: "Las personas adultas deben conservar un acceso seguro a su propia identificación y a la información de sus cuentas.", consequence: "Cada decisión práctica pasa a depender de la persona patrocinadora." },
@@ -395,7 +395,7 @@ const catalog = {
     question: "¿Qué debería orientar su decisión?",
     law: "Una solicitud de protección se evalúa según el riesgo individual de persecución o daños graves. La discapacidad y la crianza en solitario pueden generar necesidades especiales de acogida o de procedimiento, pero no determinan por sí solas el resultado de la solicitud.",
     plainLaw: "Explica el temor real a regresar e identifica por separado los apoyos necesarios para participar de forma segura en el proceso.",
-    sourceLabel: "Irish Refugee Council: solicitudes posteriores al 12 de junio de 2026",
+    sourceLabel: "Irish Refugee Council: solicitudes presentadas a partir del 12 de junio de 2026",
     choices: {
       separate: { label: "Explicar con sinceridad el riesgo que fundamenta la solicitud de protección y hacer una lista separada de las necesidades de movilidad, salud y crianza.", feedback: "Así quedan visibles tanto el fundamento jurídico de la solicitud como las necesidades de acceso.", consequence: "Quienes deciden reciben el relato que fundamenta la protección, mientras que el personal de acogida puede identificar apoyos prácticos." },
       guarantee: { label: "Suponer que la discapacidad garantiza automáticamente el estatuto de refugiada.", feedback: "La vulnerabilidad y los criterios jurídicos de protección no son lo mismo.", consequence: "El temor personal a regresar podría no quedar debidamente explicado." },

@@ -36,7 +36,7 @@ const catalog = {
     "question": "旅客应该怎么做？",
     "law": "签证允许持有人前往边境；是否准许入境由移民官决定。证明文件应说明真实的出行目的和安排。",
     "plainLaw": "携带真实、一致的工作、许可和最初住址的证明材料。",
-    "sourceLabel": "爱尔兰移民服务局",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "answer": { "label": "如实回答，并出示就业许可、签证（如需）、合同和住宿资料。", "feedback": "清楚、一致的证据能够支持所陈述的出行目的。", "consequence": "移民官可以根据正确的文件评估这次工作行程。" },
       "tourism": { "label": "为避免被问及工作，声称只是来度假。", "feedback": "陈述应与真实目的和文件相符。", "consequence": "相互矛盾的信息可能在边境造成严重困难。" },
@@ -148,7 +148,7 @@ const catalog = {
     "question": "下一步应遵循什么原则？",
     "law": "国际保护面向害怕遭受迫害或确实面临严重伤害风险的人。每份申请均根据个人事实，以及提出申请时适用的法律进行评估。",
     "plainLaw": "如实讲述自己的经历，并尽早获取保密的法律信息。",
-    "sourceLabel": "爱尔兰难民委员会：2026年6月12日之后提出的申请",
+    "sourceLabel": "爱尔兰难民委员会：2026年6月12日或之后提出的申请",
     "choices": {
       "truth": { "label": "在安全的情况下保留个人证据，如实陈述，并寻求可靠的法律信息。", "feedback": "保护申请必须基于当事人本人的经历。", "consequence": "案件从准确的信息和适当的支持开始。" },
       "copy": { "label": "照搬一个曾帮助别人成功的故事。", "feedback": "编造或借用的信息可能严重损害可信度。", "consequence": "程序可能转而关注矛盾之处，而不是真实的恐惧。" },
@@ -246,7 +246,7 @@ const catalog = {
     "question": "学生应该如何回答？",
     "law": "是否准许入境在边境进行评估。文件和回答应证明学生确实准备开展学习，并已做好安排。",
     "plainLaw": "携带真实的课程、资金、保险和最初住宿证明。",
-    "sourceLabel": "爱尔兰移民服务局",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "show": { "label": "如实回答，并出示课程、付款、保险、资金和住宿证明。", "feedback": "这些文件支持所陈述的学习目的。", "consequence": "移民官能够理解计划，而不必依赖猜测。" },
       "work": { "label": "说主要目的是全职工作。", "feedback": "这与学习签证申请相矛盾。", "consequence": "出行目的显得前后不一致。" },
@@ -344,7 +344,7 @@ const catalog = {
     "question": "哪一步能带来更大的保障？",
     "law": "移民可以独立获取移民、工作、健康、安全和本地服务信息。当关系变得不安全时，仍可获得紧急和专业支持。",
     "plainLaw": "保留自己的文件副本，并了解如何联系独立服务。",
-    "sourceLabel": "爱尔兰移民服务局",
+    "sourceLabel": "Immigration Service Delivery (ISD)",
     "choices": {
       "network": { "label": "保留个人文件副本，并联系独立咨询、社区和医疗服务。", "feedback": "更广泛的支持网络可以增强实际生活中的独立性和安全。", "consequence": "当事人可以作出知情决定，不必把一切都寄托于单一关系。" },
       "all": { "label": "让担保人保管所有文件和密码。", "feedback": "成年人应能安全取用自己的身份和账户信息。", "consequence": "每个实际决定都变得依赖担保人。" },
@@ -358,7 +358,7 @@ const catalog = {
     "question": "她应根据什么作出决定？",
     "law": "保护申请根据个人遭受迫害或严重伤害的风险评估。残障和单亲身份可能带来特殊接待或程序需求，但本身并不决定申请结果。",
     "plainLaw": "说明真实的返回恐惧，并另行指出安全参与程序所需的支持。",
-    "sourceLabel": "爱尔兰难民委员会：2026年6月12日之后提出的申请",
+    "sourceLabel": "爱尔兰难民委员会：2026年6月12日或之后提出的申请",
     "choices": {
       "separate": { "label": "如实说明保护风险，并单独列出行动、健康和育儿需求。", "feedback": "这样既能清楚呈现法律申请，也能呈现无障碍需求。", "consequence": "决定人员收到保护陈述，接待工作人员则可确定实际支持。" },
       "guarantee": { "label": "认为残障会自动保证获得难民身份。", "feedback": "脆弱处境与保护的法律判断标准不是一回事。", "consequence": "个人对返回原居地的恐惧可能未得到充分解释。" },
@@ -570,8 +570,8 @@ export const resourceDescriptions: Record<string, string> = {
   "Personal Public Service number": "了解个人公共服务号码（PPS）如何用于公共服务和官方事务。它不是移民居留许可。",
   "Choose an immigration purpose": "查找来爱尔兰访问、工作、学习、生活或与家人团聚的官方起点。",
   "Immigration permission stamps": "了解爱尔兰居留证上的签注允许哪些活动，以及附带哪些要求。",
-  "Applying for international protection": "如在2026年6月12日之后申请，请查看申请步骤和前往 Citywest 接待中心的路线。",
-  "Applications made after 12 June 2026": "以浅显语言说明《2026年国际保护法》及适用于较新申请的规定。",
+  "Applying for international protection": "如在2026年6月12日或之后申请，请查看申请步骤和前往 Citywest 接待中心的路线。",
+  "Applications made on or after 12 June 2026": "以浅显语言说明《2026年国际保护法》及适用于较新申请的规定。",
   "Accommodation and reception supports": "有关IPAS住宿、服务、住户福利和投诉的信息。",
   "Vulnerability and accommodation needs": "申请人如何说明残障、健康、育儿及其他特殊接待需求，以及住宿问题如何得到考虑。",
   "Independent legal and practical support": "信息、权益倡导、法律、住房、就业、青年和重新安置服务。",

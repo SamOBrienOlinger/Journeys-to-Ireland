@@ -15,7 +15,11 @@ test.describe("GitHub Pages homepage without JavaScript", () => {
     ]);
     await expect(fallback.getByRole("button")).toHaveCount(0);
     const sources = fallback.locator("#official-guidance a");
-    await expect(sources).toHaveCount(10);
+    await expect(sources).toHaveCount(16);
+    for (const url of Object.values(protectionUrls)) {
+      await expect(fallback.locator(`#official-guidance a[href="${url}"]`)).toHaveCount(1);
+    }
+    await expect(fallback.getByRole("heading", { name: "Independent advice and support" })).toBeVisible();
     for (const link of await sources.all()) {
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute("href", /^https:\/\//);

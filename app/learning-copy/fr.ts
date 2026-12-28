@@ -1,10 +1,36 @@
 import type { LearningCopy } from './en';
 
 const copy = {
+  authorityHeading: "Gouvernement et organismes créés par la loi",
+  independentHeading: "Conseils et soutien indépendants",
   protectionGuidance: {
+    tara: {
+      title: "Recours en matière de protection – demandes à partir du 12 juin 2026",
+      description: "Si vous avez demandé la protection internationale à partir de cette date, adressez votre recours à TARA. Vérifiez le délai dans la lettre de décision et demandez immédiatement un avis juridique.",
+    },
+    ipat: {
+      title: "Recours en matière de protection – demandes avant le 12 juin 2026",
+      description: "Si vous avez demandé la protection internationale avant cette date, adressez votre recours à l’IPAT. Vérifiez le délai dans la lettre de décision et demandez immédiatement un avis juridique.",
+    },
+    pps: {
+      title: "Demander un numéro PPS en ligne",
+      description: "Consultez MyWelfare pour connaître les documents à fournir et la procédure à suivre pour obtenir un numéro personnel de services publics (PPS).",
+    },
+    permits: {
+      title: "Évolution des règles sur les permis de travail",
+      description: "Avant de déposer votre demande, vérifiez les changements concernant le salaire minimum requis, les professions admissibles et les autres conditions du permis.",
+    },
+    citizenship: {
+      title: "Nationalité irlandaise après l’octroi de la protection internationale",
+      description: "Pour les demandes de naturalisation déposées à partir du 8 décembre 2025, les bénéficiaires de la protection internationale doivent généralement justifier de cinq ans de résidence admissible. Vérifiez quelles périodes sont prises en compte.",
+    },
+    equality: {
+      title: "Discrimination dans les services et le logement",
+      description: "Consultez les lois sur l’égalité de traitement (Equal Status Acts), notamment les protections accordées aux Travellers et aux Roms. Vérifiez comment avertir le prestataire et dans quel délai déposer plainte.",
+    },
     temporary: {
       title: "Protection temporaire pour les personnes qui fuient l’Ukraine",
-      description: "Vérifiez qui peut faire une demande en Irlande et quels justificatifs vous et votre famille pourriez devoir fournir.",
+      description: "Vous déposez une demande à partir du 5 août 2026 ? Vérifiez comment prouver que vous aviez le droit de quitter l’Ukraine et si une protection temporaire déjà accordée dans un autre pays de l’UE affecte votre admissibilité.",
     },
     renewal: {
       title: "Renouvellement de la carte IRP au titre de la protection temporaire",
@@ -12,7 +38,7 @@ const copy = {
     },
     labour: {
       title: "Autorisation d’accès au marché du travail pour les demandeurs de protection internationale",
-      description: "Vous attendez une décision ? Vérifiez quand vous pouvez demander l’autorisation de travailler, quels documents fournir et comment renouveler cette autorisation.",
+      description: "Vous pouvez déposer une demande après cinq mois. Si vous n’avez pas reçu de première décision dans les six mois et remplissez les autres conditions, vous pourriez obtenir l’autorisation. Attendez de la recevoir avant de travailler.",
     },
     temporaryWork: {
       title: "Travailler sous protection temporaire",
@@ -20,7 +46,7 @@ const copy = {
     },
     family: {
       title: "Regroupement familial pour les bénéficiaires de la protection internationale",
-      description: "Si vous avez le statut de réfugié ou bénéficiez de la protection subsidiaire, vérifiez qui peut vous rejoindre, les délais d’attente, les exceptions possibles et les démarches à suivre.",
+      description: "Pour les proches à l’étranger, le délai habituel est de deux ans après l’octroi de la protection. Les personnes qui ont demandé la protection en tant que mineurs non accompagnés peuvent solliciter une dérogation au titre de l’article 206. Aucune dérogation à ce délai n’est possible pour les relations nouées après l’entrée en Irlande.",
     },
   },
   movingGuide: {

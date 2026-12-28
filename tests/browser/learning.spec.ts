@@ -215,15 +215,15 @@ test("Priya keeps professional and tax guidance while moving guides join the tra
   await page.locator(".completion-actions a").click();
   await expect(page).toHaveURL((url) => url.pathname.endsWith("/resources/") && url.searchParams.get("topic") === "work" && url.searchParams.get("lang") === "en" && url.hash === "#resource-browser");
   await expect(page.locator(".topic-tabs").getByRole("button", { name: "Work", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".resource-card")).toHaveCount(10);
+  await expect(page.locator(".resource-card")).toHaveCount(11);
   await page.locator(".topic-tabs").getByRole("button", { name: "Study", exact: true }).click();
   await expect(page.locator(".resource-card")).toHaveCount(3);
   await page.locator(".topic-tabs").getByRole("button", { name: en.movingGuide.arrivalTopic, exact: true }).click();
-  await expect(page.locator(".resource-card")).toHaveCount(6);
+  await expect(page.locator(".resource-card")).toHaveCount(7);
   await expect(page.locator(".resource-grid").getByRole("heading", { name: en.movingGuide.resources.beforeArrival.title, exact: true })).toBeVisible();
   await page.locator(".topic-tabs").getByRole("button", { name: "All information", exact: true }).click();
-  await expect(page.locator(".resource-card")).toHaveCount(45);
-  await expect(page.locator(".result-count")).toContainText("45");
+  await expect(page.locator(".resource-card")).toHaveCount(51);
+  await expect(page.locator(".result-count")).toContainText("51");
 
   await page.locator(".resources-nav > .language-control select").selectOption("fr");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
@@ -241,7 +241,7 @@ test("Priya keeps professional and tax guidance while moving guides join the tra
     await expect(card.locator("a")).toHaveAttribute("href", href);
   }
   await search.fill("");
-  await expect(page.locator(".resource-card")).toHaveCount(45);
+  await expect(page.locator(".resource-card")).toHaveCount(51);
 });
 
 async function expectReadableWidth(page: Page, width: number, selector: string) {
@@ -275,7 +275,7 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     await expect(openGuide).toBeFocused();
     await expect(page.locator(".topic-picker select")).toHaveValue("arrival");
     await expect(page.locator('.topic-picker span[aria-hidden="true"]')).toHaveText(copy.movingGuide.arrivalTopic);
-    await expect(page.locator(".resource-card")).toHaveCount(6);
+    await expect(page.locator(".resource-card")).toHaveCount(7);
     const firstWeek = page.locator(".first-week-checklist");
     await expect(firstWeek).not.toHaveAttribute("open", "");
     await firstWeek.locator(":scope > summary").click();
@@ -298,8 +298,7 @@ test("moving guide links and localized search remain usable on narrow RTL screen
     const metadata = card.locator(".source-review-details");
     if (await metadata.getAttribute("open") === null) await metadata.locator(":scope > summary").click();
     await expect(card.locator(".source-details")).toBeVisible();
-    await expect(card.locator(".source-details")).toContainText(copy.sourceUndated);
-    await expect(card.locator("time")).toHaveCount(0);
+    await expect(card.locator(".source-details time")).toHaveAttribute("datetime", "2026-12-28");
     await expectReadableWidth(page, width, ".resource-card, .resource-card h3, .source-details");
   }
 });

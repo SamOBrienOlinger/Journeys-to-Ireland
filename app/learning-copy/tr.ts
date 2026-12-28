@@ -2,10 +2,36 @@
 import type { LearningCopy } from "./en";
 
 const copy: LearningCopy = {
+  "authorityHeading": "Devlet kurumları ve kanunla kurulmuş kuruluşlar",
+  "independentHeading": "Bağımsız danışmanlık ve destek",
   "protectionGuidance": {
+    "tara": {
+      "title": "Koruma kararına itiraz – 12 Haziran 2026 tarihinde veya sonrasında başvuranlar",
+      "description": "Bu tarihte veya daha sonra uluslararası koruma başvurusu yaptıysan itiraz için TARA’ya başvur. Karar mektubundaki son tarihi kontrol et ve hemen hukuki danışmanlık al.",
+    },
+    "ipat": {
+      "title": "Koruma kararına itiraz – 12 Haziran 2026’dan önce başvuranlar",
+      "description": "Bu tarihten önce uluslararası koruma başvurusu yaptıysan itiraz için IPAT’a başvur. Karar mektubundaki son tarihi kontrol et ve hemen hukuki danışmanlık al.",
+    },
+    "pps": {
+      "title": "İnternetten PPS numarası başvurusu",
+      "description": "Kişisel Kamu Hizmeti (PPS) numarasına nasıl başvuracağını ve gereken belgeleri MyWelfare üzerinden öğren.",
+    },
+    "permits": {
+      "title": "Çalışma izinleriyle ilgili güncellemeler",
+      "description": "Başvurmadan önce asgari ücret şartı, izin kapsamındaki meslekler ve diğer koşullardaki değişiklikleri kontrol et.",
+    },
+    "citizenship": {
+      "title": "Uluslararası koruma aldıktan sonra vatandaşlık",
+      "description": "8 Aralık 2025’ten itibaren yapılan vatandaşlık başvurularında uluslararası koruma alanlardan genellikle beş yıllık geçerli ikamet süresi istenir. Hangi dönemlerin sayıldığını kontrol et.",
+    },
+    "equality": {
+      "title": "Hizmetlerde ve konutta ayrımcılık",
+      "description": "Equal Status Acts kapsamındaki hakları, özellikle İrlandalı Gezginler (Travellers) ve Romanlara sağlanan korumayı, hizmet sağlayıcıya nasıl bildirim yapılacağını ve şikâyet sürelerini incele.",
+    },
     "temporary": {
       "title": "Ukrayna’dan kaçanlar için geçici koruma",
-      "description": "İrlanda’da kimlerin başvurabileceğini ve ailenle birlikte hangi belgeleri sunman gerekebileceğini öğren.",
+      "description": "5 Ağustos 2026 veya sonrasında mı başvuruyorsun? Ukrayna’dan ayrılmana izin verildiğini hangi belgelerle göstereceğini ve daha önce başka bir AB ülkesinde geçici koruma almanın uygunluğunu nasıl etkilediğini kontrol et.",
     },
     "renewal": {
       "title": "Geçici koruma kapsamında IRP kartı yenileme",
@@ -13,7 +39,7 @@ const copy: LearningCopy = {
     },
     "labour": {
       "title": "Uluslararası koruma başvuru sahipleri için işgücü piyasasına erişim izni",
-      "description": "Başvurunun sonuçlanmasını mı bekliyorsun? Çalışabilmek için ne zaman izin başvurusunda bulunabileceğini, hangi belgelerin gerektiğini ve iznini nasıl yenileyeceğini öğren.",
+      "description": "Beş ay sonra başvurabilirsin. Altı ay içinde ilk kararı almadıysan ve diğer koşulları karşılıyorsan izin alabilirsin. Çalışmaya başlamadan önce izninin çıkmasını bekle.",
     },
     "temporaryWork": {
       "title": "Geçici koruma kapsamında çalışma",
@@ -21,7 +47,7 @@ const copy: LearningCopy = {
     },
     "family": {
       "title": "Uluslararası koruma alan kişiler için aile birleşimi",
-      "description": "Mülteci veya ikincil koruma statüsündeysen hangi aile üyelerinin yanına gelebileceğini, bekleme sürelerini, olası istisnaları ve nasıl başvuracağını öğren.",
+      "description": "Yurt dışındaki aile üyeleri için bekleme süresi genellikle koruma verildikten sonra iki yıldır. Refakatsiz çocukken koruma başvurusu yapan sponsorlar 206. madde uyarınca muafiyet isteyebilir. Ülkeye girişten sonra başlayan ilişkilerde iki yıllık bekleme süresinden muafiyet yoktur.",
     },
   },
   "movingGuide": {
