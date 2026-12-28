@@ -19,6 +19,8 @@
   </a>
 </p>
 
+<p align="center"><sub>Live homepage preview · <a href="https://journeystoireland.socialfabricsoftware.com/">Explore the deployed site</a> · Reviewed 18 December 2026</sub></p>
+
 <p align="center">
   <strong>12 fictional people</strong> &nbsp; · &nbsp;
   <strong>5 stages per journey</strong> &nbsp; · &nbsp;
