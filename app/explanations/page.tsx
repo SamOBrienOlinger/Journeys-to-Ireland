@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ExternalLink, Search } fr
 import { LanguageControl, localCharacter, localRoute, localStep, ui, useLanguage } from "../i18n";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { BrandMark } from "../brand-mark";
+import { FooterCredits } from "../footer-credits";
 import { FooterTagline } from "../footer-tagline";
 import { MobileNavigation } from "../mobile-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
@@ -86,6 +87,14 @@ export default function ExplanationPage() {
       </article>
     </div> : route === null ? <section className="explanation-empty"><p>{copy.invalidBody}</p><div className="explanation-actions"><a className="primary-button" href={href("../search/")}>{searchText[language].nav}</a><a className="quiet-button" href={journeyHref}>{t.journeys}</a></div></section> : null}
 
-    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="journeys" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+    <footer className="site-footer">
+      <div className="site-footer-content">
+        <FooterTagline siteName={t.siteName} text={t.tagline} />
+        <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="journeys" />
+        <FooterCredits language={language} rootPrefix="../">
+          <a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a>
+        </FooterCredits>
+      </div>
+    </footer>
   </main>;
 }

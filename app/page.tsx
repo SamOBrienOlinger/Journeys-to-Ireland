@@ -30,6 +30,7 @@ import { JourneyInsight, JourneyRecap } from "./journey-learning-panels";
 import { resourceTopicForRoute } from "./journey-learning";
 import { usePageMotion } from "./use-page-motion";
 import { BrandMark } from "./brand-mark";
+import { FooterCredits } from "./footer-credits";
 import { FooterTagline } from "./footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks, type HomeSectionTarget } from "./footer-navigation";
 import { factNavLabel, factUi } from "./fact-or-fiction/locales";
@@ -595,7 +596,15 @@ export default function Home() {
           </section>
         </div>
         <InlineBackToTop language={language} />
-        <footer className="site-footer journey-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="journeys" onHomeNavigation={navigateHomeSection} /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+        <footer className="site-footer journey-footer">
+          <div className="site-footer-content">
+            <FooterTagline siteName={t.siteName} text={t.tagline} />
+            <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="journeys" onHomeNavigation={navigateHomeSection} />
+            <FooterCredits language={language} rootPrefix="">
+              <a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a>
+            </FooterCredits>
+          </div>
+        </footer>
       </main>
     );
   }
@@ -768,6 +777,14 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="home" /><p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+    <footer className="site-footer">
+      <div className="site-footer-content">
+        <FooterTagline siteName={t.siteName} text={t.tagline} />
+        <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="" currentPage="home" />
+        <FooterCredits language={language} rootPrefix="">
+          <a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software</a>
+        </FooterCredits>
+      </div>
+    </footer>
   </main>;
 }

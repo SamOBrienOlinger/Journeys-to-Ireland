@@ -8,6 +8,7 @@ import {
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
 import { BrandMark } from "../brand-mark";
+import { FooterCredits } from "../footer-credits";
 import { FooterTagline } from "../footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel } from "../fact-or-fiction/locales";
@@ -194,11 +195,14 @@ export default function SiteSearchPage() {
         </>
       )}
     </section>
-    <footer className="site-footer"><div className="site-footer-content">
-      <FooterTagline siteName={shared.siteName} text={shared.tagline} />
-      <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="search" />
-      <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software<ExternalLink size={15} aria-hidden="true" /></a></p>
-      <p className="site-footer-copyright">{shared.copyright}</p>
-    </div></footer>
+    <footer className="site-footer">
+      <div className="site-footer-content">
+        <FooterTagline siteName={shared.siteName} text={shared.tagline} />
+        <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="search" />
+        <FooterCredits language={language} rootPrefix="../">
+          <a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noreferrer">Social Fabric Software<ExternalLink size={15} aria-hidden="true" /></a>
+        </FooterCredits>
+      </div>
+    </footer>
   </main>;
 }

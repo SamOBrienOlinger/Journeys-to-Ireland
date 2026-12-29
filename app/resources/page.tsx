@@ -15,6 +15,7 @@ import { MobileNavigation } from "../mobile-navigation";
 import { resourceDescription } from "../journey-translations";
 import { learningCopy } from "../learning-copy";
 import { BrandMark } from "../brand-mark";
+import { FooterCredits } from "../footer-credits";
 import { FooterTagline } from "../footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factNavLabel, factUi } from "../fact-or-fiction/locales";
@@ -303,7 +304,15 @@ export default function ResourcesPage() {
 
     <InlineBackToTop language={language} />
 
-    <footer className="site-footer"><div className="site-footer-content"><FooterTagline siteName={t.siteName} text={t.tagline} /><FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="resources" /><p><a href="https://www.socialfabricsoftware.com/" target="_blank" rel="noreferrer">Social Fabric Software</a></p><p className="site-footer-copyright">{t.copyright}</p></div></footer>
+    <footer className="site-footer">
+      <div className="site-footer-content">
+        <FooterTagline siteName={t.siteName} text={t.tagline} />
+        <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="resources" />
+        <FooterCredits language={language} rootPrefix="../">
+          <a href="https://www.socialfabricsoftware.com/" target="_blank" rel="noreferrer">Social Fabric Software</a>
+        </FooterCredits>
+      </div>
+    </footer>
   </main>;
 }
 

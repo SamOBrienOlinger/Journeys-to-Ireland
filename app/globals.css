@@ -473,6 +473,17 @@ label:has([role="radio"]:focus-visible),
   font-weight: 700;
   text-underline-offset: 3px;
 }
+.footer-credits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.footer-credits > div { display: grid; gap: 8px; min-width: 0; }
+.footer-qr { flex: none; cursor: zoom-in; border-radius: 6px; }
+.footer-qr img { display: block; border-radius: inherit; }
+.footer-qr:is(:hover, :focus-visible) { outline: 3px solid #8be4d5; outline-offset: 3px; }
 .site-footer-copyright { font-size: .82rem !important; color: #bfaab1 !important; }
 
 /* Shared footer site navigation and keyboard-accessible return-to-top control. */
