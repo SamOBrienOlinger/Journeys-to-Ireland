@@ -9,6 +9,7 @@ import {
 import { LanguageControl, ui, useLanguage } from "../i18n";
 import { MobileNavigation } from "../mobile-navigation";
 import { BrandMark } from "../brand-mark";
+import { FooterCredits } from "../footer-credits";
 import { FooterTagline } from "../footer-tagline";
 import { FooterNavigation, InlineBackToTop, primarySiteLinks } from "../footer-navigation";
 import { factEntries, evidenceSources, editorialCheckDate, type FactTopic } from "./facts";
@@ -201,11 +202,14 @@ export default function FactOrFictionPage() {
         <a href="https://github.com/SamOBrienOlinger/My-New-Life-in-Ireland/issues" target="_blank" rel="noopener noreferrer">{shared.siteName}: {t.share}<ExternalLink size={16} aria-hidden="true" /></a>
       </details>
     </section>
-    <footer className="site-footer"><div className="site-footer-content">
-      <FooterTagline siteName={shared.siteName} text={shared.tagline} />
-      <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="facts" />
-      <p><a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noopener noreferrer">Social Fabric Software</a></p>
-      <p className="site-footer-copyright">{shared.copyright}</p>
-    </div></footer>
+    <footer className="site-footer">
+      <div className="site-footer-content">
+        <FooterTagline siteName={shared.siteName} text={shared.tagline} />
+        <FooterNavigation language={language} navigationLanguage={navigationLanguage} rootPrefix="../" currentPage="facts" />
+        <FooterCredits language={language} rootPrefix="../">
+          <a href="https://samobrienolinger.github.io/SamOBrienOlinger/" target="_blank" rel="noopener noreferrer">Social Fabric Software</a>
+        </FooterCredits>
+      </div>
+    </footer>
   </main>;
 }

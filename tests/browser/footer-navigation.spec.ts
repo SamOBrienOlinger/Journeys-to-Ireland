@@ -61,6 +61,23 @@ test("footer navigation matches the mobile menu on every public page and Back to
   });
 });
 
+test("the footer QR stays square beside the credits and links to the full-size image", async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const src = new URL("images/journeys-to-ireland-qr.svg", baseURL).href;
+  for (const url of ["./", "./explanations/?character=elena&stage=3"]) {
+    await page.goto(url);
+    const link = page.getByRole("link", { name: "Journeys to Ireland – Enlarge QR code" });
+    await expect(link).toBeVisible();
+    const image = link.locator("img");
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+    await expect(image).toHaveJSProperty("src", src);
+    await expect(link).toHaveJSProperty("href", src);
+    await expect(image).toHaveCSS("width", "82px");
+    await expect(image).toHaveCSS("height", "82px");
+    expect(await page.locator(".footer-credits").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});
+
 test("footer offers keyboard-accessible links with 44px targets and an accessible top button", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("./resources/");
